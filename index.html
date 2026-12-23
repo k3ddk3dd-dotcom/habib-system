@@ -57,7 +57,6 @@ h5{font-size:12.5px;margin:0 0 4px;color:#cbd5e1}
 .btnRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .live{color:#22c55e;font-weight:800;font-size:13px}.live.rest{color:#f59e0b}.live.off{color:#ef4444}
 .n{unicode-bidi:isolate;direction:ltr}.nr{unicode-bidi:isolate;direction:rtl}.nw{white-space:nowrap}
-.topW{margin:6px 0 2px;color:#fcd34d;font-size:12.5px;line-height:1.7}
 .flashUp{color:#22c55e}.flashDn{color:#ef4444}
 .gatesBox{margin-top:8px}
 .gatesBox>summary{cursor:pointer;list-style:none;line-height:2}
@@ -85,7 +84,6 @@ h5{font-size:12.5px;margin:0 0 4px;color:#cbd5e1}
 .wallRow .l1{display:flex;justify-content:space-between;gap:8px}
 .ptR{border:1px solid #1e2a3d;border-radius:10px;padding:8px 10px;margin-top:8px;background:rgba(0,0,0,.22);font-size:12.5px;line-height:1.75}
 .ptR.win{border-color:#166534}.ptR.loss{border-color:#7f1d1d}.ptR.on{border-color:#1d4ed8}
-.lk{background:none;border:0;padding:5px 7px;margin:-5px -7px;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-decoration:underline dotted #64748b;text-underline-offset:4px;border-radius:6px;min-height:0;min-width:0}
 .ptH{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between}
 .ptO{font-weight:800;font-size:13.5px}
 .ptS{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
@@ -172,7 +170,6 @@ details.sec[open]>summary{margin-bottom:8px}
 <header class="top">
   <div class="hdr"><span class="brand">🦅 منظومة حبيب الأسطورية</span><span class="hdrR"><span id="liveDot" class="live off" title="حالة البيانات">● جاري الاتصال</span><span class="muted n" id="timeNow">—</span><button class="btn2 sm" id="refreshBtn" title="تحديث كامل للعملة المعروضة" aria-label="تحديث كامل">↻</button></span></div>
   <div class="muted" id="dataWarn"></div>
-  <div class="topW" id="topWarn"></div>
   <div class="tabs" id="tabs"></div>
   <div class="addRow"><input id="symIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DOGE"><button class="tab" id="symAdd">➕ إضافة</button><span class="muted">الترشيح على <span class="n">15m</span> مع اتجاه <span class="n">1H</span> و<span class="n">4H</span></span></div>
 </header>
@@ -266,7 +263,7 @@ details.sec[open]>summary{margin-bottom:8px}
   <div class="muted" id="sizeNote">—</div>
   <details class="inf" data-inf="set"><summary>ⓘ شرح</summary></details>
 </details>
-<div class="muted foot">الأسعار من Binance Futures. النسب مقاسة على سنة <span class="n">2026</span> للـ<span class="n">12</span> عملة (إلا المكتوب غير كذا) — مو وعد بالنجاح.<br>الإصدار <span class="n">10</span></div>
+<div class="muted foot">الأرقام من Binance Futures، والنسب المقاسة من سنة <span class="n">2026</span> على الـ12 عملة — مو وعد بالنجاح.</div>
 <div class="toast" id="toast"></div>
 <script>
 'use strict';
@@ -300,7 +297,7 @@ const C={btcAtrMin:0.02,band:0.015,cvdWin:3e5,kLim:300,kMax:300,depthLim:1000,ri
   jMax:1000,sgMs:30,capLive:3e4,capBk:12e4,
   oiEvery:3e5,infoTTL:6*36e5,feeDefM:0.02,feeDefT:0.05,
   // الرادار وحدود Binance
-  maxSyms:12,startGap:1500,jobGap:700,wBudget:1200,subChunk:50,subGap:300,alertKeep:10*6e4,liveMs:1e4,deadMs:2e4,alertMax:6};
+  maxSyms:12,startGap:1500,jobGap:700,wBudget:1200,subChunk:50,subGap:300,alertKeep:10*6e4,alertMax:6};
 
 // ===================== أدوات =====================
 const $=id=>document.getElementById(id);
@@ -403,7 +400,7 @@ function lsObj(k){try{const o=JSON.parse(lsGet(k,'{}'));return o&&typeof o==='ob
 const GS={act:lsGet('kfoo.card.sym','BTCUSDT'),list:loadSyms(),edit:false,radar:lsGet('kfoo.card.radar','1')!=='0',
   bal:+lsGet('kfoo.card.bal','0'),risk:+lsGet('kfoo.card.risk','0.5'),openSec:lsObj('kfoo.card.open'),jdim:lsGet('kfoo.card.jdim','m'),ctf:(v=>['5m','15m','1h','4h'].includes(v)?v:'15m')(lsGet('kfoo.card.ctf','15m')),osc:(v=>['wt','rsi','macd'].includes(v)?v:'wt')(lsGet('kfoo.card.osc','wt')),ptf:(v=>PT_F[v]?v:'all')(lsGet('kfoo.card.ptf','all')),ptp:(v=>PT_P[v]?v:'d7')(lsGet('kfoo.card.ptp','d7')),ptN:20,xc:lsGet('kfoo.card.xc','1')!=='0',
   lastCtxAt:0,sgBusy:false,sgAt:0,
-  reqId:0,wsPub:null,wsMkt:null,rcPub:0,rcMkt:0,pubFails:0,mktFails:0,pubMsgAt:0,mktMsgAt:0,mktRxAt:0,pubEverOpen:false,mktEverOpen:false,sockStart:Date.now(),
+  reqId:0,wsPub:null,wsMkt:null,rcPub:0,rcMkt:0,pubFails:0,mktFails:0,pubMsgAt:0,mktMsgAt:0,pubEverOpen:false,mktEverOpen:false,sockStart:Date.now(),
   pubSubs:new Set(),mktSubs:new Set(),subQ:[],subT:0,
   info:null,infoErr:null,infoLoading:false,fundInt:{},fundIntOk:false,
   fees:{m:+lsGet('kfoo.card.feeM',C.feeDefM),t:+lsGet('kfoo.card.feeT',C.feeDefT),bnb:lsGet('kfoo.card.feeBnb','0')==='1'},
@@ -414,7 +411,7 @@ const GS={act:lsGet('kfoo.card.sym','BTCUSDT'),list:loadSyms(),edit:false,radar:
 const G={};for(const k of Object.keys(GS))Object.defineProperty(G,k,{get(){return GS[k]},set(v){GS[k]=v},enumerable:true});
 if(!(G.fees.m>=0&&G.fees.m<=0.2))G.fees.m=C.feeDefM;if(!(G.fees.t>=0&&G.fees.t<=0.2))G.fees.t=C.feeDefT;
 if(!(isFinite(G.bal)&&G.bal>=0&&G.bal<=1e9))G.bal=0;
-if(!(isFinite(G.risk)&&G.risk>0&&G.risk<=10))G.risk=0.5;
+if(!(isFinite(G.risk)&&G.risk>0&&G.risk<=10))G.risk=1;
 function allSyms(){return G.list}
 if(!allSyms().includes(G.act))G.act=BTC;
 function feeNow(){const k=G.fees.bnb?0.9:1;return {maker:G.fees.m*k,taker:G.fees.t*k}}
@@ -570,7 +567,7 @@ function openMkt(){
     // بعد انقطاع: نكمّل الصفقات والشموع لكل عملة بالدور (عشان ما نضغط على حد الطلبات)
     if(re){for(const m of liveMs())queueJob(m);if(btcCtxStreams().length)for(const tf of BTC_TF)loadBtcK(tf).catch(()=>{})}};
   ws.onmessage=e=>{
-    if(ws!==G.wsMkt)return;G.mktMsgAt=Date.now();let m;try{m=JSON.parse(e.data)}catch(_){return}if(m&&m.data)G.mktRxAt=G.mktMsgAt;
+    if(ws!==G.wsMkt)return;G.mktMsgAt=Date.now();let m;try{m=JSON.parse(e.data)}catch(_){return}
     const d=m&&m.data;if(!d||!d.e)return;
     if(d.e==='forceOrder'){const o=d.o,M=o&&MK.get(o.s);if(M&&M.running){offs(d.E);inM(M,()=>onLiq(o,d.E))}hiddenTick();return}
     const sy=d.s||(d.k&&d.k.s),M=MK.get(sy);
@@ -859,7 +856,7 @@ async function fullLoad(manual){
 async function pollTick(){
   const M=S,now=Date.now();if(M.polling||document.hidden||now<G.backoffUntil||now-M.lastPoll<C.pollMs||now-G.sockStart<4000)return;
   const mOpen=G.wsMkt&&G.wsMkt.readyState===1,pOpen=G.wsPub&&G.wsPub.readyState===1;
-  const needMkt=!mOpen||now-(G.mktRxAt||G.sockStart)>C.deadMs;
+  const needMkt=!mOpen||now-G.mktMsgAt>60000;
   const needPub=!M.book.chain&&(!pOpen||(!M.snapInflight&&!M.snap&&now-M.lastSnapAt>5000));
   M.pollMode={pub:needPub,mkt:needMkt};if(!needMkt&&!needPub)return;
   M.polling=true;M.lastPoll=now;const sess=M.sess;const jobs=[];
@@ -874,7 +871,7 @@ async function pollTick(){
 }
 function watchdog(now){
   if(G.wsPub&&G.wsPub.readyState===1&&now-G.pubMsgAt>60000){openPub()}
-  if(G.wsMkt&&G.wsMkt.readyState===1&&now-G.mktMsgAt>C.deadMs){openMkt()}
+  if(G.wsMkt&&G.wsMkt.readyState===1&&now-G.mktMsgAt>60000){openMkt()}
 }
 
 // ===================== الرادار: تشغيل كل العملات بنفس المحرك =====================
@@ -1105,7 +1102,7 @@ function analyze(){
   const A={now,sNow,sym:S.sym,tf:'15m',act:isAct()};
   const price=S.price!=null?S.price:(k15&&k15.length?k15[k15.length-1].c:null);A.price=price;
   const mOpen=!!(G.wsMkt&&G.wsMkt.readyState===1);
-  A.mktOpen=mOpen;A.mktLive=mOpen&&S.mktDataAt>0&&now-G.mktRxAt<C.liveMs;A.pubLive=!!(G.wsPub&&G.wsPub.readyState===1&&B.chain);
+  A.mktOpen=mOpen;A.mktLive=mOpen&&S.mktDataAt>0&&now-G.mktMsgAt<60000;A.pubLive=!!(G.wsPub&&G.wsPub.readyState===1&&B.chain);
   A.priceFresh=A.mktLive||(S.pollMode.mkt&&now-S.lastPollOk<8000);
   A.bookFresh=B.has&&(B.chain||now-B.at<8000);
   // الترشيح ووضع الشروط على آخر شمعة 15m مغلقة
@@ -1604,16 +1601,12 @@ function xcTxt(x){return x?XC_IDS.map(id=>xcOne(id,x.r[id])).join(' • '):''}
 //  V 📊 شمعة حجم: حجم ≥ 3× متوسط 20 شمعة وجسمها ≥ نص ATR باتجاه 1H و 4H
 //  P ⚡ بداية انفجار: حركة ≥ 1.8 ATR خلال 5 دقائق بحجم ≥ 8× المعتاد، مع 1H و 4H مو عكسها
 // الستوب ورا دعم/مقاومة أو حد قناة • الأهداف قبل المستويات المقابلة دائماً (ما فيه هدف بمضاعف ولا نسبة: بدون مستوى للهدف 1 ما فيه ترشيح) • ترشيح واحد لكل عملة ويبقى ثابت لين الهدف أو الستوب
-// rv = رقم نسخة القواعد: ينكتب مع كل ترشيح عشان ما تختلط نتائج قواعد مختلفة
-const SG={rv:10,win:300,edge:0.15,mn:3,vr:3,body:0.5,mv:1.8,vk:8,wait:{A:30,V:30,P:10},minRisk:1.2,buf:0.3,minR:2,maxR:5,sw:2,tw:3,r1:1,rr:1.5,r2:2,maxT:4,pBuf:0.1,maxMin:2880,slip:0.01,backMs:48*36e5,cap:3};
+const SG={win:300,edge:0.15,mn:3,vr:3,body:0.5,mv:1.8,vk:8,wait:{A:30,V:30,P:10},minRisk:1.2,buf:0.3,minR:2,maxR:5,sw:2,tw:3,r1:1,r2:2,maxT:4,pBuf:0.1,maxMin:2880,slip:0.01,backMs:48*36e5,cap:3};
 const SG_TF={m1:'1m',k5:'5m',k15:'15m',k1h:'1h',k4h:'4h'};
 const SG_NM={A:'ارتداد القناة + دايفرجنس',V:'شمعة حجم مع الاتجاه',P:'بداية انفجار'},SG_IC={A:'📐',V:'📊',P:'⚡'};
-// نتيجة القواعد على سنة 2026 (12 عملة، كل أيام الأسبوع، 3 صفقات كحد أقصى بنفس الوقت، بعد الرسوم): [عدد الصفقات، وصلت هدف 1 %، متوسط الصافي % من حجم الصفقة] • القواعد انختارت على نفس السنة
-// over = اللي طلعت فوق الحد • we = السبت والأحد (UTC) لحالها • low = متوسط أسوأ شهر (lowM = رقمه) • dd = أسوأ نزول متراكم (بعدد مرات مبلغ المخاطرة)
-// نفس القواعد على سنتين ما انبنت عليها: [السنة، عدد الصفقات، وصلت هدف 1 %، متوسط الصافي %، أسوأ نزول (بعدد مرات مبلغ المخاطرة)] • 2024 بدون HYPE (ما كانت موجودة)
-const SG_Y=[[2025,894,32.3,-0.12,56],[2024,951,29.1,-0.24,91]];
-const SG_WARN='⚠️ للتجربة بدون فلوس حقيقية: ما ثبت إنها تربح — كسبت في 2026 وخسرت في 2024 و2025';
-const SG_M={all:[848,35.8,0.17],A:[334,38.3,0.18],V:[279,34.8,0.31],P:[235,33.6,-0.02],dec:[60,38.3,0.43],over:[433,36.7,0.24],we:[211,30.8,-0.15],low:-0.56,lowM:4,streak:19,dd:33};
+// نتيجة القواعد على سنة 2026 (12 عملة، 3 صفقات كحد أقصى بنفس الوقت، بعد الرسوم): [عدد الصفقات، وصلت هدف 1 %، متوسط الصافي % من حجم الصفقة] • القواعد انختارت على يناير–نوفمبر
+// over = اللي طلعت فوق الحد • low = متوسط أسوأ شهر (مارس) • dd = أسوأ نزول متراكم (بعدد مرات مبلغ المخاطرة)
+const SG_M={all:[1014,44.8,0.1],A:[461,43.2,-0.03],V:[320,47.5,0.43],P:[233,44.2,-0.09],dec:[78,41,-0.11],over:[659,49.2,0.56],low:-0.23,streak:11,dd:24};
 // آخر شمعة أغلقت قبل te
 function sgIdx(a,te){let lo=0,hi=a.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(a[m].T<te){r=m;lo=m+1}else hi=m-1}return r}
 // قمة/قاع: أعلى/أدنى من 5 قبلها و 3 بعدها • لو تكرر نفس السعر بالضبط بعدها (قمة مزدوجة) تنحسب مرة وحدة وما تضيع
@@ -1680,12 +1673,9 @@ function sgAim(x,d,c,sl,risk,sls){
   const a=x.a,T=[];for(const z of sgLv(x)){if(z.w<SG.sw)continue;const t=d*((d>0?z.lo:z.hi)-c)/a-0.1;if(t>0)T.push([t,z])}
   T.sort((p,q)=>p[0]-q[0]);const pick=(lo,hi)=>{const ok=t=>t[0]>=lo&&t[0]<=hi;return T.find(t=>t[1].w>=SG.tw&&ok(t))||T.find(ok)};
   const t1=pick(SG.r1*risk,SG.maxT*risk);if(!t1)return {no:'tgt'};
-  // الهدف والستوب ما يتحركون: لو مستوى الهدف أقرب من مرة ونص مسافة الستوب نترك الصفقة
-  if(t1[0]<SG.rr*risk)return {no:'near'};
   const t2=pick(Math.max(t1[0]+0.6*risk,SG.r2*risk),SG.maxT*2*risk);
   return {d,e:c,a,sl,risk,tp1:c+d*t1[0]*a,tp2:t2?c+d*t2[0]*a:null,sls,s1:t1[1].s,s2:t2?t2[1].s:null};
 }
-// الترشيح يشتغل كل أيام الأسبوع • السبت والأحد (UTC) للتنبيه بس إن السيولة أقل
 function sgWeekend(te){const w=Math.floor(te/864e5+4)%7;return w===0||w===6}
 const sgRisk=p=>p.risk*p.a/p.e*100;
 // نتيجة الفحص عند إغلاق 15m: {m,p} ترشيح • أو {why} السبب
@@ -1694,7 +1684,7 @@ function sgAV(x){
   const c=sgCh(x);let m=null;
   if(c&&c.k===2&&c.dir===d&&(d>0?x.l-c.lo:c.hi-x.h)<=SG.edge*(c.hi-c.lo)){const v=sgDv(x)[d];if(Math.max(v.R,v.H)>=SG.mn)m='A'}
   if(!m&&x.vr>=SG.vr&&d*(x.c-x.o)/x.a>SG.body)m='V';
-  if(!m)return {why:'trig'};
+  if(!m)return {why:'trig'};if(sgWeekend(x.te))return {why:'wk',m};
   const p=sgPlan(x,d);if(p.no)return {why:p.no,m};if(sgRisk(p)<SG.minRisk)return {why:'fee',m};
   return {m,p};
 }
@@ -1713,8 +1703,8 @@ function sgMove(H,i,a){
 function sgP(H,i,x){
   const m=H.m1;if(i<6||m[i-5].t!==m[i].t-3e5||Math.abs(m[i].c-m[i-5].c)<SG.mv*x.a)return {why:'move'};
   const z=sgMove(H,i,x.a);if(!z||z.v==null||!(z.v>=SG.vk))return {why:'vol'};
-  const d=z.mv>0?1:-1;let b=d>0?Infinity:-Infinity;for(let q=i-5;q<=i;q++)b=d>0?Math.min(b,m[q].l):Math.max(b,m[q].h);
-  if(x.tr1!==d||x.tr4===-d)return {why:'trend',d,z};
+  const d=z.mv>0?1:-1,te=m[i].T+1;let b=d>0?Infinity:-Infinity;for(let q=i-5;q<=i;q++)b=d>0?Math.min(b,m[q].l):Math.max(b,m[q].h);
+  if(x.tr1!==d||x.tr4===-d)return {why:'trend',d,z};if(sgWeekend(te))return {why:'wk',d,z};
   const p=sgPlanP(x,d,m[i].c,b);if(p.no)return {why:p.no,d,z};if(sgRisk(p)<SG.minRisk)return {why:'fee',d,z};
   return {m:'P',p,z};
 }
@@ -1799,7 +1789,7 @@ function sgCheck(x){
 // يقول «حركة كبيرة محتملة» مو اتجاهها
 const BM={b:-1.244,base:22.8,hot:45,h:[-0.19,-0.137,-0.177,-0.255,-0.184,-0.096,-0.023,0.023,-0.054,-0.309,-0.187,-0.118,-0.03,0.06,0.416,0.786,1.163,1.395,1.514,1.367,0.921,0.431,0.122,-0.117,-0.177,-0.202,-0.204,-0.37,-0.376,-0.541,-0.508,-0.632,-0.678,-0.566,-0.499,-0.617,-0.665,-0.545,-0.438,-0.276,-0.224,-0.159,-0.149,-0.199,-0.294,-0.525,-0.487,-0.359],w:[-0.082,-0.083,-0.229,0.205,0.675,0.391,0.159,-0.181,0.937,0.564,0.276,-0.484],lv:0.256,lv2:-0.048,q:0.118,wd:-0.173,lc:-0.361};
 // دقة التنبيه (≥ 45%): كم مرة صارت فعلاً حركة ≥ 3 ATR • share = كم من الوقت يكون شغال
-const BM_M={tr:54,va:53,ho:50,first:43,share:6.4,trend:56};
+const BM_M={tr:54,va:53,ho:50,share:6.4,trend:56};
 function boomOf(k,te){
   const e=exploOf(k),t=tzNow('America/New_York',te);if(!t||!(e.vr>0)||!(e.comp>0)||e.bbwPct==null)return null;
   const h=Math.floor(t.m/30),wk=t.wd===0||t.wd===6,l=Math.log(clamp(e.vr,0.2,8)),c=Math.log(clamp(e.comp,0.4,2.5));
@@ -1928,11 +1918,11 @@ function sgOn(k,p,x,r){
   p.x={t1:x.tr1,t4:x.tr4,vr:+x.vr.toFixed(2),bd:+((x.c-x.o)/x.a).toFixed(2),bm:bm?Math.round(bm.p):null};
   if(v){p.x.dk=R?'R':'H';p.x.dn=R?v.nR:v.nH;p.x.eg=+((p.d>0?x.l-c.lo:c.hi-x.h)/(c.hi-c.lo)).toFixed(3)}
   if(r.z){p.x.mv=+r.z.mv.toFixed(2);p.x.v=+r.z.v.toFixed(1)}
-  p.rv=SG.rv;p.bk=serverNow()-p.te>9e4?1:0;whyCtx(p,x);
+  p.bk=serverNow()-p.te>9e4?1:0;whyCtx(p,x);
   const i=J.L.findIndex(q=>q.id===p.id);if(i>=0){p.ok=J.L[i].ok;J.L[i]=p}else J.L.push(p);
   J.ver++;J.need=true;
 }
-function sgChanged(p){J.ver++;J.need=true;const t=p.tx||p.t1||p.tf;if(p.ok===1&&serverNow()-t<9e4)notifySig(p,p.st)}
+function sgChanged(p){J.ver++;J.need=true;const t=p.tx||p.t1||p.tf;if(p.ok===1&&p.st!=='nf'&&serverNow()-t<9e4)notifySig(p,p.st)}
 
 // ===================== حد 3 صفقات بنفس الوقت =====================
 // ينتظر الدخول = محجوز له مكان • القرار بالترتيب الزمني بعد ما توصل كل العملات لنفس الدقيقة ← نفس النتيجة لو الصفحة مفتوحة أو انحسبت بعدين
@@ -1994,10 +1984,10 @@ function whyCtx(p,x){
 const WY={
   btc0:'BTC تحركت عكس الصفقة',vol0:'حركة قوية بحجم عالي ضدها',near:'قربت من الهدف ثم رجعت',trd:'اتجاه 1H انقلب',imm:'ما تحركت معنا من البداية',chop:'تذبذبت ثم ضربت الستوب',
   btc1:'BTC مشت مع الصفقة',vol1:'حركة قوية بحجم عالي معها',fast:'انطلقت من الدخول بدون نزول يذكر',hard:'قربت من الستوب ثم مشت',calm:'مشت مع الاتجاه بهدوء',
-  flat:'انتهت 48 ساعة بدون هدف ولا ستوب',nf:'السعر ما رجع لسعر الدخول'
+  flat:'السوق راكد خلال 48 ساعة',nf:'السعر ما رجع لسعر الدخول'
 };
 // على صفقات 2026: كم % من الخسارة والربح صارت فيها BTC عكس/مع الصفقة (العملات غير BTC) • imm = خسائر ما تحركت معنا من البداية • a4 = ستوبات رجع السعر بعدها ووصل الهدف خلال 4 س
-const WY_M={btc0:[50,2],btc1:[6,67],imm:53,a4:2};
+const WY_M={btc0:[49,1],btc1:[6,61],imm:51,a4:3};
 // b = حركة BTC من الترشيح للنتيجة (بوحدة ATR 15m لـ BTC، موجب = مع الصفقة) • v = حجم شمعة النتيجة (أضعاف) • t = اتجاه 1H وقتها
 // الترتيب مهم: أول سبب = السبب الرئيسي • الحدود متجربة على صفقات 2026
 function whyCodes(p,b,v,t){
@@ -2054,15 +2044,14 @@ function sgOrphans(now){
 // ===================== النتائج والإحصائيات =====================
 function sgStat(p,sNow){
   if(p.st==='pend')return {t:'⏳ ينتظر السعر يوصل الدخول'+(sNow?' (باقي '+N(fcd(sgEnd(p)-sNow))+')':''),c:'gold'};
-  if(p.st==='in')return {t:'🟢 السعر وصل الدخول — ننتظر هدف 1 أو الستوب',c:'blue'};
+  if(p.st==='in')return {t:'🟢 دخلت — ننتظر هدف 1 أو الستوب',c:'blue'};
   if(p.st==='half')return {t:'🎯 وصلت هدف 1 — الستوب صار على الدخول وننتظر هدف 2',c:'green'};
   if(p.st==='nf')return {t:'⏹️ ما وصلها السعر — انتهت مدة الدخول',c:'muted'};
   return p.out==='sl'?{t:'❌ ضربت الستوب',c:'red'}:p.out==='t1'?{t:'✅ وصلت الهدف',c:'green'}:p.out==='t2'?{t:'✅✅ وصلت هدف 1 وهدف 2',c:'green'}:p.out==='be'?{t:'✅ وصلت هدف 1 ثم رجعت للدخول',c:'green'}:p.t1!=null?{t:'✅ وصلت هدف 1 ثم انتهت المدة (48 س)',c:'green'}:{t:'⌛ انتهت المدة (48 س) بدون هدف ولا ستوب',c:'muted'};
 }
 // الصافي كنسبة من حجم الصفقة
 const sgPc=p=>p.R*sgRk(p);
-// فوق الحد (ok = 0): تظهر في فلترها وفي «شغالة» للمراقبة، وما تنحسب بالنتائج
-function ptIn(p,f){if(f==='x')return p.ok===0;if(f==='live')return p.ok!=null&&sgOpen(p);return p.ok===1&&(f==='all'||(f==='win'?p.t1!=null:f==='sl'?p.out==='sl':f==='nf'?p.st==='nf':false))}
+function ptIn(p,f){if(f==='x')return p.ok===0;return p.ok===1&&(f==='all'||(f==='live'?sgOpen(p):f==='win'?p.t1!=null:f==='sl'?p.out==='sl':f==='nf'?p.st==='nf':false))}
 // محسومة = وصلت هدف 1 أو ضربت الستوب أو انتهت مدتها • الصافي للمنتهية فقط
 function ptSummary(L){
   const s={n:L.length,live:0,nf:0,win:0,t2:0,sl:0,to:0,end:0,rk:0,pc:0,bk:0};
@@ -2103,17 +2092,15 @@ function oldLog(){
 function oldClear(){if(!oldLog()||!window.confirm('مسح سجل الطريقة القديمة؟ ما يمكن التراجع.'))return;lsSet(OKEY,'[]');J.old=null;J.ver++;toast('انمسح السجل القديم')}
 function csvCell(v){if(v==null)return '';const s=String(v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function jCsv(){
-  const X=J.L.filter(p=>p.ok!=null);if(!X.length){toast('السجل فاضي');return}
+  if(!J.L.length){toast('السجل فاضي');return}
   const ts=x=>x?fdt(new Date(x)):'';
-  const H=['id','time','symbol','model','side','entry','stop','target1','target2','atr','risk_pct','stop_source','target1_source','target2_source','status','result','filled_time','target1_time','end_time','net_pct','computed_later','counted','reason','reason_codes','best_move_pct','worst_move_pct','btc_move_pct','btc_move_atr','exit_volume_x','trend_1h_at_result','target_hit_4h_after','trend_1h','trend_4h','volume_x','divergence_kind','divergence_n','divergence_names','channel_edge','move_5m_atr','move_volume_x','big_move_prob','target1_vs_stop','trend_15m','move_24h_pct','rsi_15m','adx_1h','divergence_against','channel_1h_pos','atr_pct','btc_trend_1h','btc_trend_4h','btc_price','funding_8h_pct','whales_with','flow_with','rules','now_pct'];
+  const H=['id','time','symbol','model','side','entry','stop','target1','target2','atr','risk_pct','stop_source','target1_source','target2_source','status','result','filled_time','target1_time','end_time','net_pct','computed_later','counted','reason','reason_codes','best_move_pct','worst_move_pct','btc_move_pct','btc_move_atr','exit_volume_x','trend_1h_at_result','target_hit_4h_after','trend_1h','trend_4h','volume_x','divergence_kind','divergence_n','divergence_names','channel_edge','move_5m_atr','move_volume_x','big_move_prob','target1_vs_stop','trend_15m','move_24h_pct','rsi_15m','adx_1h','divergence_against','channel_1h_pos','atr_pct','btc_trend_1h','btc_trend_4h','btc_price','funding_8h_pct','whales_with','flow_with'];
   const L=[H.join(',')];
   const pm=(p,m)=>p.mf==null?'':(m*sgRk(p)).toFixed(3);
-  // الشغالة: نتيجتها لو انقفلت الآن
-  const nw=p=>{const M=MK.get(p.s);return sgOpen(p)&&p.st!=='pend'&&M&&M.price!=null?(sgNowR(p,M.price)*sgRk(p)).toFixed(3):''};
-  for(const p of X){const x=p.x||{},y=p.y||{};L.push([p.id,ts(p.te),p.s,p.m,p.d>0?'buy':'sell',p.e,p.sl,p.p1,p.p2,p.a,sgRk(p).toFixed(3),p.ss?sgSrc(p.ss):'',p.s1?sgSrc(p.s1):'',p.s2?sgSrc(p.s2):'',p.st,p.out||'',ts(p.tf),ts(p.t1),ts(p.tx),p.R!=null?sgPc(p).toFixed(3):'',p.bk?1:0,p.ok,y.g?WY[y.g[0]]:'',y.g?y.g.join('|'):'',pm(p,p.mf),pm(p,-p.ma),y.bt,y.b,y.v,y.t,y.a4,x.t1,x.t4,x.vr,x.dk||'',x.dn?x.dn.length:'',x.dn?x.dn.join('|'):'',x.eg,x.mv,x.v,x.bm,sgRR(p).toFixed(2),x.t15,x.m24,x.rsi,x.adx,x.dvo,x.c1,x.at,x.b1,x.b4,x.b0,x.fr,x.wh,x.cv,p.rv,nw(p)].map(csvCell).join(','))}
+  for(const p of J.L){const x=p.x||{},y=p.y||{};L.push([p.id,ts(p.te),p.s,p.m,p.d>0?'buy':'sell',p.e,p.sl,p.p1,p.p2,p.a,sgRk(p).toFixed(3),p.ss?sgSrc(p.ss):'',p.s1?sgSrc(p.s1):'',p.s2?sgSrc(p.s2):'',p.st,p.out||'',ts(p.tf),ts(p.t1),ts(p.tx),p.R!=null?sgPc(p).toFixed(3):'',p.bk?1:0,p.ok,y.g?WY[y.g[0]]:'',y.g?y.g.join('|'):'',pm(p,p.mf),pm(p,-p.ma),y.bt,y.b,y.v,y.t,y.a4,x.t1,x.t4,x.vr,x.dk||'',x.dn?x.dn.length:'',x.dn?x.dn.join('|'):'',x.eg,x.mv,x.v,x.bm,sgRR(p).toFixed(2),x.t15,x.m24,x.rsi,x.adx,x.dvo,x.c1,x.at,x.b1,x.b4,x.b0,x.fr,x.wh,x.cv].map(csvCell).join(','))}
   const blob=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'});
   const d=new Date(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='habib-signals-'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+'.csv';
-  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('تم تصدير '+X.length+' ترشيح');
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('تم تصدير '+J.L.length+' ترشيح');
 }
 function jClear(){
   const n=J.L.filter(p=>!sgOpen(p)).length;if(!n){toast('ما فيه ترشيحات منتهية');return}
@@ -2214,17 +2201,15 @@ function posSize(p){
   const bal=G.bal,risk=G.risk;if(!(bal>0)||!(risk>0)||!p)return null;const o=sgOuts(p),dist=Math.abs(p.e-p.sl);if(!(dist>0)||!(o.sl<0))return null;
   const riskUsd=bal*risk/100;let qty=riskUsd/(-o.sl*dist);const st=S.step;
   if(st>0){qty=Math.floor(qty/st+1e-9)*st;qty=+qty.toFixed(Math.min(12,S.stepDp!=null?S.stepDp:8))}
-  const nq=qty*p.e,u=qty*dist,one=p.p2==null,half=one?qty:st>0?Math.floor(qty/2/st+1e-9)*st:qty/2,hf=qty>0?half/qty:0.5,whole=!one&&(!(half>0)||(S.minQty!=null&&half<S.minQty));
-  return {riskUsd,qty,half:+half.toFixed(Math.min(12,S.stepDp!=null?S.stepDp:8)),notional:nq,lev:nq/bal,loss:-o.sl*u,one,whole,winB:one?o.t1*u:whole?sgNet(p,p.p1,0)*u:(hf*sgNet(p,p.p1,0)+(1-hf)*sgNet(p,p.e,1))*u,win2:one||whole?null:(hf*sgNet(p,p.p1,0)+(1-hf)*sgNet(p,p.p2,0))*u,fullOk:qty>0&&(S.minQty==null||qty>=S.minQty)&&(S.minNotional==null||nq>=S.minNotional),minQtyOk:S.minQty==null||(qty>=S.minQty&&half>=S.minQty),minNotOk:S.minNotional==null||nq>=S.minNotional};
+  const nq=qty*p.e,u=qty*dist,one=p.p2==null,half=one?qty:st>0?Math.floor(qty/2/st+1e-9)*st:qty/2;
+  return {riskUsd,qty,half:+half.toFixed(Math.min(12,S.stepDp!=null?S.stepDp:8)),notional:nq,lev:nq/bal,loss:-o.sl*u,one,winB:(one?o.t1:o.be)*u,win2:one?null:o.t2*u,minQtyOk:S.minQty==null||(qty>=S.minQty&&half>=S.minQty),minNotOk:S.minNotional==null||half*p.p1>=S.minNotional};
 }
 function sizeLine(p){
-  const z=posSize(p);if(!z)return '';// ما كتب رصيده: ما نتكلم عن المبلغ
+  const z=posSize(p);if(!z)return '<div class="muted">💰 الحجم: أدخل رصيدك في ⚙️ الإعدادات</div>';
   const qd=Math.min(12,S.stepDp!=null?S.stepDp:6);
-  if(!z.fullOk)return '<div class="warn">💰 مخاطرة '+N(G.risk+'%')+' = '+N(fusd2(z.riskUsd))+' ما تكفي لأقل حجم تقبله Binance لهذي العملة'+(S.minNotional!=null?' ('+N('$'+S.minNotional)+')':'')+'</div>';
-  let h='<div class="info">💰 مخاطرة '+N(G.risk+'%')+' = '+N(fusd2(z.riskUsd))+' ← الكمية '+N(z.qty.toFixed(qd))+' '+short(S.sym)+' (قيمة '+N(fusd2(z.notional))+')'+(z.one?'':z.whole?'':' • عند هدف 1 تطلع '+N(z.half.toFixed(qd)))
-    +'<br>ستوب '+N('−'+fusd2(z.loss))+(z.one?' • الهدف '+N('+'+fusd2(z.winB)):z.whole?' • هدف 1 بالكل '+N('+'+fusd2(z.winB)):' • هدف 1 ثم رجوع '+N('+'+fusd2(z.winB))+' • الهدفين '+N('+'+fusd2(z.win2)))+' <span class="muted">(بعد الرسوم)</span>';
-  if(z.whole)h+='<br><span class="wa">⚠️ الكمية ما تنقسم نصين — اطلع بالكل عند هدف 1</span>';
-  else if(!z.one&&S.minNotional!=null&&z.half*p.p1<S.minNotional)h+='<br><span class="muted">عند الخروج بالنص فعّل Reduce-Only</span>';
+  let h='<div class="info">💰 مخاطرة '+N(G.risk+'%')+' = '+N(fusd2(z.riskUsd))+' ← الكمية '+N(z.qty.toFixed(qd))+' '+short(S.sym)+' (قيمة '+N(fusd2(z.notional))+')'+(z.lev>1?' • تحتاج رافعة '+N('≥ '+(Math.ceil(z.lev*10)/10)+'×'):'')+(z.one?'':' • عند هدف 1 تطلع '+N(z.half.toFixed(qd)))
+    +'<br>ستوب '+N('−'+fusd2(z.loss))+(z.one?' • الهدف '+N('+'+fusd2(z.winB)):' • هدف 1 ثم رجوع '+N('+'+fusd2(z.winB))+' • الهدفين '+N('+'+fusd2(z.win2)))+' <span class="muted">(بعد الرسوم)</span>';
+  if(!z.minQtyOk||!z.minNotOk)h+='<br><span class="wa">⚠️ '+(z.one?'الكمية':'نص الكمية')+' أقل من حد Binance ('+[!z.minQtyOk?'أقل كمية '+N(S.minQty):'',!z.minNotOk?'أقل قيمة '+N('$'+S.minNotional):''].filter(Boolean).join(' • ')+') — '+(z.one?'زِد المخاطرة أو الرصيد':'اطلع كامل عند هدف 1، أو زِد الرصيد')+'</span>';
   return h+'</div>';
 }
 // ليش ترشحت
@@ -2243,11 +2228,11 @@ function tgtRow(cls,lb,px,dp,p,done){return '<div class="tgt '+cls+(done?' tDone
 // ثبتت أرقامه لحظة ترشيحه: ما تتغير ولا يختفي لين الهدف أو الستوب
 function posPanel(p,A){
   const d=p.d,dp=edp(p),px=A.price,sNow=A.sNow,o=sgOuts(p),rk=sgRk(p),Rt=x=>N(fpct(x*rk)),one=p.p2==null,half=p.st==='half';
-  let h='<div class="warn" style="margin:0 0 6px">'+'⚠️ متابعة فقط، بدون فلوس حقيقية</div>';const late=p.st==='in'&&sNow<sgEnd(p),mx=p.tf?p.tf+SG.maxMin*6e4:0;
-  if(p.st==='pend'){const left=sgEnd(p)-sNow;h+='<div class="stp gold">⏳ حط أمر معلّق (Limit) عند سعر الدخول — صالح لين '+N(ptHM(sgEnd(p)))+' (باقي '+N(fcd(left))+') <span class="muted">ما تنفّذ لين وقتها؟ الغِه من Binance</span></div>'}
-  else{const st=sgStat(p);h+='<div class="stp '+st.c+'">'+st.t+' <span class="muted">• وصل الدخول '+ptAt(p.tf)+(half?' • هدف 1 '+ptAt(p.t1):'')+' • آخر وقت للخروج '+ptAt(mx)+'</span></div>'}
+  let h='';
+  if(p.st==='pend'){const left=sgEnd(p)-sNow;h+='<div class="stp gold">⏳ حط أمر معلّق (Limit) عند سعر الدخول — صالح '+N(fcd(left))+' <span class="muted">وبعدها ينلغي الترشيح لو ما وصله السعر</span></div>'}
+  else{const st=sgStat(p);h+='<div class="stp '+st.c+'">'+st.t+' <span class="muted">• وصل الدخول '+ptAt(p.tf)+(half?' • هدف 1 '+ptAt(p.t1):'')+'</span></div>'}
   if(p.bk)h+='<div class="warn" style="margin:6px 0">🕐 ترشحت والصفحة مقفلة'+(p.st==='pend'?'':' — فات وقت دخولها، للمتابعة بس')+'</div>';
-  else if(p.st!=='pend')h+='<div class="muted">'+(late?'ما لحقت؟ تقدر تحط نفس الأمر المعلّق لين '+N(ptHM(sgEnd(p)))+' — لا تدخل بسعر السوق. الغِه لو ما تنفّذ، أو لو وصل السعر الهدف أو الستوب.':'فات وقت الدخول — لا تلحق السعر، وأي أمر معلّق لها الغِه.')+'</div>';
+  else if(p.st!=='pend')h+='<div class="muted">ما دخلت معها؟ لا تلحق السعر — انتظر الترشيح الجاي.</div>';
   h+=tgtRow('tE','الدخول'+(px!=null&&p.st==='pend'?srcTxt('السعر الآن يبعد '+N(fpct((px-p.e)/p.e*100))):''),p.e,dp,p)
     +tgtRow('t1','🎯 '+(one?'الهدف — اطلع بالكل':'هدف 1 — اطلع بنص الكمية')+srcTxt('قبل '+sgSrc(p.s1)),p.p1,dp,p,p.t1!=null)
     +(one?'':tgtRow('t2','🎯 هدف 2 — الباقي'+srcTxt('قبل '+sgSrc(p.s2)),p.p2,dp,p,p.out==='t2'))
@@ -2271,7 +2256,6 @@ function posNotes(p,A){
   if(lq&&(d>0?lq.longCascade:lq.shortCascade))W.push('تصفيات '+(d>0?'لونق':'شورت')+' قوية الآن ('+N(fusd(d>0?lq.l2:lq.s2))+' خلال دقيقتين)');
   for(const x of A.dvL||[])if(x.d===-d)W.push('طلع '+dvTxt(x)+' عكسها');
   if(c&&c.wk)W.push('السبت والأحد السيولة أقل');
-  if(S.t24&&S.t24.q>0&&S.t24.q<6e7)W.push('سيولة العملة قليلة ('+N(fusd(S.t24.q))+' باليوم)');
   return W;
 }
 // ليش ما فيه ترشيح: من نتيجة آخر إغلاق 15m
@@ -2281,12 +2265,12 @@ function whyNone(A){
   if(!A.ready)return g.more||A.sNow-g.st.te>18e4?'جاري حساب الساعات اللي فاتت... '+N(ptHM(g.st.te)):'بانتظار إغلاق آخر شمعة...';
   if(!l||l.why==='data'||!c)return 'شموع '+tfN('15m')+' أو '+tfN('1h')+' أو '+tfN('4h')+' ناقصة';
   const nm=l.m?SG_IC[l.m]+' '+SG_NM[l.m]:'',o=A.wpos;
-  if(o)return o.ok==null?'لحظة — نرتب الفرص بين العملات...':'👁️ عندها صفقة «فوق الحد» شغالة ('+(o.d>0?'شراء':'بيع')+') — خطوطها على الشارت وتفاصيلها في السجل. طلعت وفيه '+N(SG.cap)+' صفقات قبلها، فما تنحسب';
+  if(o)return o.ok==null?'طلعت فرصة — نقارنها بباقي العملات...':'طلعت فرصة '+sideS(o.d)+' '+SG_IC[o.m]+' '+ptAt(o.te)+' بس وصلنا الحد ('+N(SG.cap)+' صفقات شغالة). ما نرشحها، ونسجل نتيجتها للدراسة';
+  if(l.why==='wk')return 'تحقق '+nm+' بس اليوم سبت أو أحد (UTC) — ما نرشح فيها';
   if(l.why==='plan')return 'تحقق '+nm+' بس ما فيه دعم أو مقاومة قوية بمسافة مناسبة للستوب';
-  if(l.why==='near')return 'تحقق '+nm+' بس الهدف قريب: أقل من مرة ونص مسافة الستوب — ما تستاهل المخاطرة';
   if(l.why==='tgt')return 'تحقق '+nm+' بس ما فيه دعم أو مقاومة قدام السعر تصلح هدف';
   if(l.why==='fee')return 'تحقق '+nm+' بس الستوب قريب (أقل من '+N(SG.minRisk+'%')+') والرسوم تاكل الربح';
-  if(l.why==='trend'||!c.d||!c.ok4)return 'اتجاه '+tfN('1h')+' '+trendName(c.tr1)+' و'+tfN('4h')+' '+trendName(c.tr4)+' — لازم الاثنين بنفس الاتجاه (⚡ يكفيها '+tfN('4h')+' ما يكون عكسها)';
+  if(l.why==='trend'||!c.d||!c.ok4)return 'اتجاه '+tfN('1h')+' '+trendName(c.tr1)+' و'+tfN('4h')+' '+trendName(c.tr4)+' — لازم الاثنين بنفس الاتجاه';
   return 'الاتجاه '+(c.d>0?'صاعد — ننتظر فرصة شراء':'هابط — ننتظر فرصة بيع')+': ارتداد من القناة مع دايفرجنس، أو شمعة بحجم عالي';
 }
 function chkRows(c){
@@ -2309,7 +2293,7 @@ function renderDecision(A){
     plan=posPanel(p,A);
   }else{
     dec='<span class="gold">⏸️ ما فيه ترشيح الآن</span>';why=A.price==null?'بانتظار أول سعر...':whyNone(A);
-    const e=sgLastEnd(S.sym);if(e&&sNow-e.tx<864e5){const st=sgStat(e);plan='<div class="info">آخر ترشيح: '+sideS(e.d)+' '+SG_IC[e.m]+' '+ptAt(e.te)+' ← <span class="'+st.c+'">'+st.t+'</span>'+(e.R!=null?' '+pTxt(sgPc(e)):'')+(!e.bk&&sNow-e.tx<36e5&&(e.st==='nf'||e.out==='to')?'<br><b class="gold">⚠️ '+(e.st==='nf'?'لو حطيت الأمر المعلّق، الغِه من Binance الآن':'لو دخلتها، اقفلها بسعر السوق والغِ أوامرها')+'</b>':'')+whyLine(e)+'</div>'}
+    const e=sgLastEnd(S.sym);if(e&&sNow-e.tx<864e5){const st=sgStat(e);plan='<div class="info">آخر ترشيح: '+sideS(e.d)+' '+SG_IC[e.m]+' '+ptAt(e.te)+' ← <span class="'+st.c+'">'+st.t+'</span>'+(e.R!=null?' '+pTxt(sgPc(e)):'')+whyLine(e)+'</div>'}
   }
   setHTML('decision',dec);setHTML('decWhy',why);setHTML('plan',plan);
   const W=p?posNotes(p,A):[];setHTML('warns',W.length?'<div class="warn">للعلم (ما تلغي الترشيح):<br>⚠️ '+W.join('<br>⚠️ ')+'</div>':'');
@@ -2326,7 +2310,7 @@ function dirBoxHTML(A){
   const c=A.chk;let h='<b>🧭 الاتجاه</b><br>';
   if(!A.mtfReady)return h+'<span class="muted">بانتظار الشموع</span>';
   const f=tf=>{const x=A.mtf.find(q=>q.tf===tf);return tfN(tf)+' '+arrow(x.dir)+' '+trendName(x.dir)};
-  h+=f('4h')+'<br>'+f('1h')+'<br>'+f('15m')+'<br><span class="muted">'+(c&&c.ok4?'المسموح الآن: '+(c.d>0?'شراء بس':'بيع بس'):'ما نرشح لين يتفق '+tfN('1h')+' و'+tfN('4h')+' (إلا ⚡)')+'</span>';
+  h+=f('4h')+'<br>'+f('1h')+'<br>'+f('15m')+'<br><span class="muted">'+(c&&c.ok4?'المسموح الآن: '+(c.d>0?'شراء بس':'بيع بس'):'ما نرشح لين يتفق '+tfN('1h')+' و'+tfN('4h'))+'</span>';
   return h;
 }
 // احتمال حركة كبيرة خلال ساعتين (الحجم مو الاتجاه)
@@ -2348,7 +2332,7 @@ function srHTML(A){
 // اللي يصير الآن: حركة قوية بحجم عالي • حيتان • موجة تصفيات
 function eventHTML(A){
   const L=[],m=A.mv,w=A.whales,q=A.liq;
-  if(m){const y={trend:'عكس اتجاه 1H أو 4H',near:'الهدف قريب مقارنة بالستوب',plan:'بداية الحركة قريبة من السعر',tgt:'ما فيه مستوى قدام يصلح هدف',fee:'الستوب قريب والرسوم تاكله'}[m.why];L.push('<div class="dvL '+(m.d>0?'green':'red')+'">⚡ '+(m.d>0?'بامب':'دامب')+' قبل '+N(fcd(A.sNow-m.te))+': '+N((m.mv>=0?'+':'')+m.mv.toFixed(1)+' ATR')+' خلال 5 د بحجم '+N('×'+m.v.toFixed(0))+(y?' <span class="muted">— ما ترشح: '+y+'</span>':'')+'</div>')}
+  if(m){const y={trend:'عكس اتجاه 1H أو 4H',wk:'سبت أو أحد',plan:'بداية الحركة قريبة من السعر',tgt:'ما فيه مستوى قدام يصلح هدف',fee:'الستوب قريب والرسوم تاكله'}[m.why];L.push('<div class="dvL '+(m.d>0?'green':'red')+'">⚡ '+(m.d>0?'بامب':'دامب')+' قبل '+N(fcd(A.sNow-m.te))+': '+N((m.mv>=0?'+':'')+m.mv.toFixed(1)+' ATR')+' خلال 5 د بحجم '+N('×'+m.v.toFixed(0))+(y?' <span class="muted">— ما ترشح: '+y+'</span>':'')+'</div>')}
   if(w&&w.thr!=null&&(w.nB+w.nS)>=2&&Math.abs(w.imb)>=0.3)L.push('<div class="dvL '+(w.imb>0?'green':'red')+'">🐋 '+whaleLabel(w).t+' (آخر 5 د): شراء '+N(fusd(w.wB))+' • بيع '+N(fusd(w.wS))+'</div>');
   if(q&&(q.longCascade||q.shortCascade))L.push('<div class="dvL '+(q.longCascade?'red':'green')+'">💥 موجة تصفيات '+(q.longCascade?'لونق '+N(fusd(q.l2)):'شورت '+N(fusd(q.s2)))+' خلال دقيقتين</div>');
   return L.join('');
@@ -2567,7 +2551,7 @@ function ptRow(p){
     if(p.st==='done')tl+=' ← بعد '+fspanP(p.tx-(p.t1!=null&&p.out!=='t1'?p.t1:p.tf))+' '+{sl:'⛔ ستوب',t1:'🎯 الهدف',be:'↩️ رجع للدخول',t2:'🎯2',to:'⌛ انتهت المدة'}[p.out];
   }
   const M=MK.get(p.s),now=sgOpen(p)&&p.st!=='pend'&&M&&M.price!=null?sgNowR(p,M.price)*sgRk(p):null;
-  return '<div class="ptR '+cls+'"><div class="ptH"><span>'+(MK.has(p.s)?'<button class="lk n" data-lg="'+p.s+'" title="افتح '+p.s+'">'+short(p.s)+'</button>':'<b class="n">'+short(p.s)+'</b>')+' '+sideS(p.d)+' <span class="muted">'+SG_IC[p.m]+' '+SG_NM[p.m]+'</span>'+(p.bk?' <span title="ترشحت والصفحة مقفلة">🕐</span>':'')+(p.ok===0?' <span class="tag">👁️ فوق الحد</span>':'')+'</span><span class="muted">'+ptDay(p.te)+'</span></div>'
+  return '<div class="ptR '+cls+'"><div class="ptH"><span><b class="n">'+short(p.s)+'</b> '+sideS(p.d)+' <span class="muted">'+SG_IC[p.m]+' '+SG_NM[p.m]+'</span>'+(p.bk?' <span title="ترشحت والصفحة مقفلة">🕐</span>':'')+'</span><span class="muted">'+ptDay(p.te)+'</span></div>'
     +'<div class="ptO '+st.c+'">'+st.t+(p.R!=null?' • '+pTxt(sgPc(p)):now!=null?' • الآن '+pTxt(now):'')+'</div>'+whyLine(p)
     +'<div>'+[['دخول',p.e],[p.p2==null?'الهدف':'هدف 1',p.p1],['هدف 2',p.p2],['ستوب',p.sl]].filter(x=>x[1]!=null).map(x=>'<span class="nw">'+x[0]+' '+px(x[1])+'</span>').join(' • ')+'</div>'
     +'<div class="muted">'+'الستوب ورا '+(p.ss?sgSrc(p.ss):'بداية الحركة')+' • '+(p.p2==null?'الهدف':'هدف 1')+' قبل '+sgSrc(p.s1)+(p.s2?' • هدف 2 قبل '+sgSrc(p.s2):'')+'</div><div class="muted">'+tl+'</div></div>';
@@ -2578,15 +2562,14 @@ function renderTrades(force){
   const key=[J.ver,G.ptf,G.ptp,G.ptN,Math.floor(Date.now()/1e4)].join('|');
   if(!force&&key===ptKey)return;ptKey=key;
   setHTML('ptTabs',Object.keys(PT_P).map(k=>'<button class="tab'+(G.ptp===k?' active':'')+'" data-ptp="'+k+'">'+PT_P[k]+'</button>').join('')+'<span class="chSep"></span>'+Object.keys(PT_F).map(k=>'<button class="tab'+(G.ptf===k?' active':'')+'" data-ptf="'+k+'">'+PT_F[k]+'</button>').join(''));
-  const now=serverNow(),A0=J.L.filter(p=>sgOpen(p)||now-p.te<=PT_MS[G.ptp]),s=ptSummary(A0.filter(p=>p.ok===1)),so=ptSummary(A0.filter(p=>p.ok===1&&!p.bk)),XL=A0.filter(p=>ptIn(p,'x')),nx=XL.length,nxo=XL.filter(sgOpen).length;
+  const now=serverNow(),A0=J.L.filter(p=>sgOpen(p)||now-p.te<=PT_MS[G.ptp]),s=ptSummary(A0.filter(p=>p.ok===1)),nx=A0.filter(p=>p.ok===0).length;
   let h='<div class="ptS"><div>ترشيحات<b class="n">'+s.n+'</b></div><div>🟢 شغالة<b class="n blue">'+s.live+'</b></div><div>✅ وصلت هدف<b class="n green">'+s.win+'</b><span class="muted">الهدف 2: '+N(s.t2)+'</span></div><div>❌ ستوب<b class="n red">'+s.sl+'</b></div></div>';
   if(s.n){
     h+='<div class="info">'+(s.dec?'وصلت هدف 1: <b>'+pctOf(s.win,s.dec)+'</b> ('+N(s.win)+' من '+N(s.dec)+' محسومة)'+smp(s.dec,100):'ما فيه صفقات محسومة بعد')
-      +(s.end?'<br>المجموع بعد الرسوم: <b>'+pTxt(s.pc)+'</b> من '+N(s.end)+' منتهية <span class="muted">(لو حجم كل صفقة '+N('$100')+' = '+N(usdS(s.pc))+')</span>'+(s.end>so.end?'<br><span class="muted">منها والصفحة مفتوحة: '+(so.end?pTxt(so.pc)+' من '+N(so.end):'ولا وحدة')+' • والصفحة مقفلة 🕐: '+pTxt(s.pc-so.pc)+' من '+N(s.end-so.end)+' (ما تقدر تدخلها)</span>':'')+(G.bal>0&&G.risk>0&&so.end?'<br>لو دخلت اللي طلعت والصفحة مفتوحة، على رصيدك ومخاطرة '+N(G.risk+'%')+': تقريباً <b>'+N(usdS(so.rk*G.bal*G.risk/100))+'</b>':''):'')
-      +(s.nf||s.to||s.bk?'<br><span class="muted">'+[s.nf?'⏹️ ما وصلها السعر '+N(s.nf):'',s.to?'⌛ بدون نتيجة '+N(s.to):'',s.bk?'🕐 ترشحت والصفحة مقفلة '+N(s.bk):''].filter(Boolean).join(' • ')+'</span>':'')+'</div>';
+      +(s.end?'<br>المجموع بعد الرسوم: <b>'+pTxt(s.pc)+'</b> من '+N(s.end)+' منتهية <span class="muted">(لو حجم كل صفقة '+N('$100')+' = '+N(usdS(s.pc))+')</span>'+(G.bal>0&&G.risk>0?'<br>على رصيدك ومخاطرة '+N(G.risk+'%')+': تقريباً <b>'+N(usdS(s.rk*G.bal*G.risk/100))+'</b>':''):'')
+      +(s.nf||s.to||s.bk||nx?'<br><span class="muted">'+[s.nf?'⏹️ ما وصلها السعر '+N(s.nf):'',s.to?'⌛ بدون نتيجة '+N(s.to):'',s.bk?'🕐 ترشحت والصفحة مقفلة '+N(s.bk):'',nx?'👁️ فوق الحد '+N(nx)+' (ما تنحسب)':''].filter(Boolean).join(' • ')+'</span>':'')+'</div>';
   }
-  if(nx)h+='<div class="muted" style="margin-top:4px">👁️ فوق الحد: '+N(nx)+(nxo?' (منها '+N(nxo)+' شغالة)':'')+' — للمراقبة، ما تنحسب</div>';
-  if(G.ptf==='x')h+='<div class="muted" style="margin-top:6px">👁️ فرص طلعت وفيه '+N(SG.cap)+' صفقات شغالة. تظهر هنا وفي ملف CSV وهي مفتوحة عشان تراقبها، بدون تنبيه وما تنحسب بالنتائج. لو دخلتها يصير عندك أكثر من '+N(SG.cap)+' صفقات، وغالباً كلها بنفس الاتجاه.</div>';
+  if(G.ptf==='x')h+='<div class="muted" style="margin-top:6px">👁️ فرص طلعت وفيه '+N(SG.cap)+' صفقات شغالة: ما نبهناك عنها ولا تنحسب بالنتائج، نسجلها عشان نعرف بعدين هل كانت أفضل من اللي اخترناها.</div>';
   setHTML('ptSum',h);
   const F=A0.filter(p=>ptIn(p,G.ptf)).sort((a,b)=>b.te-a.te),L=F.slice(0,G.ptN);
   setHTML('jList',L.length?L.map(ptRow).join(''):'<div class="muted" style="margin-top:8px">'+(J.L.length?'ما فيه ترشيحات بهذا الفلتر خلال '+PT_P[G.ptp]+'.':'ما فيه ترشيحات بعد — تنحفظ هنا تلقائياً.')+'</div>');
@@ -2600,7 +2583,7 @@ let jVerR=-1,jRendAt=0,jDimR='';
 function renderJournal(force){
   if(!force&&J.ver===jVerR&&G.jdim===jDimR&&Date.now()-jRendAt<5000)return;jVerR=J.ver;jDimR=G.jdim;jRendAt=Date.now();
   const St=jStats(G.jdim),all=St.all,m=SG_M.all,o=oldLog();
-  let h='<div class="info">المقاس على سنة '+N('2026')+' ('+N(m[0].toLocaleString('en-US'))+' صفقة، '+N(SG.cap)+' كحد أقصى بنفس الوقت): وصلت هدف 1 '+N(m[1].toFixed(0)+'%')+' • المتوسط '+pTxt(m[2])+' من حجم الصفقة بعد الرسوم<br>⚠️ على سنتين ما انبنت عليها القواعد: '+SG_Y.map(y=>N(y[0])+' متوسط '+pTxt(y[3])).join(' • ')+' — يعني ما ثبت إنها تربح</div>';
+  let h='<div class="info">المقاس على سنة '+N('2026')+' ('+N(m[0].toLocaleString('en-US'))+' صفقة، '+N(SG.cap)+' كحد أقصى بنفس الوقت): وصلت هدف 1 '+N(m[1].toFixed(0)+'%')+' • المتوسط '+pTxt(m[2])+' من حجم الصفقة بعد الرسوم</div>';
   if(!all.n)h+='<div class="muted" style="margin-top:6px">ما فيه ترشيحات محفوظة بعد.</div>';
   else{
     const tr=(lb,s,b)=>'<tr'+(b?' style="font-weight:800"':'')+'><td>'+lb+'</td><td>'+N(s.n)+'</td><td>'+(s.dec?pctOf(s.win,s.dec)+'<br><span class="muted">'+N(s.win+'/'+s.dec)+'</span>':'—')+'</td><td>'+(s.end?pTxt(s.pc/s.end):'—')+'</td><td>'+(s.end?pTxt(s.pc):'—')+'</td></tr>';
@@ -2608,7 +2591,7 @@ function renderJournal(force){
     const w=(t,x)=>x?'<div>'+t+': <b>'+WY[x.k]+'</b> ('+N(x.c)+' من '+N(x.n)+')</div>':'';
     if(St.lose||St.win)h+='<div class="info" style="margin-top:6px">'+w('❌ أكثر سبب للخسارة',St.lose)+w('✅ أكثر سبب للنجاح',St.win)+'</div>';
     if(St.over.dec)h+='<div class="muted" style="margin-top:4px">👁️ فوق الحد: '+N(St.over.dec)+' محسومة، وصلت هدف 1 '+pctOf(St.over.win,St.over.dec)+(St.over.end?' • متوسطها '+pTxt(St.over.pc/St.over.end):'')+'</div>';
-    if(all.dec<100)h+='<div class="muted" style="margin-top:4px">'+smp(all.dec,100)+' — وحتى بعدها نظرة أولية، الإثبات يحتاج صفقات أكثر بكثير</div>';
+    if(all.dec<100)h+='<div class="muted" style="margin-top:4px">'+smp(all.dec,100)+' — لا تحكم قبلها</div>';
   }
   if(o)h+='<div class="muted" style="margin-top:10px">الطريقة القديمة (الجدران): '+N(o.n)+' ترشيح • وصلها السعر '+N(o.hit)+' • هدف '+N(o.win)+' • ستوب '+N(o.sl)+' <button class="btn2" id="oldClr">🗑️ مسح القديم</button></div>';
   setHTML('jStats',h);
@@ -2619,15 +2602,15 @@ function renderSettings(){
   const f=feeNow();
   setHTML('feeNote','المعتمد: '+N('Maker '+f.maker.toFixed(4)+'%')+' • '+N('Taker '+f.taker.toFixed(4)+'%'));
   const set=(id,t,dis)=>{const b=$(id);if(!b)return;if(b.textContent!==t)b.textContent=t;if(dis!=null&&b.disabled!==dis)b.disabled=dis};
-  set('soundBtn',G.sound?(G.actx&&G.actx.state==='running'?'🔔 صوت + اهتزاز: شغال':'🔔 الصوت ينتظر: اضغط أي مكان بالصفحة'):'🔕 صوت + اهتزاز: إيقاف');
+  set('soundBtn',G.sound?'🔔 صوت + اهتزاز: شغال':'🔕 صوت + اهتزاز: إيقاف');
   set('radarBtn',G.radar?'📡 شغال':'📡 موقف');
   const wk='wakeLock' in navigator;set('wakeBtn',!wk?'☀️ إبقاء الشاشة شغالة: غير مدعوم هنا':G.wake?(G.wakeLock?'☀️ الشاشة تبقى شغالة ✓':'☀️ إبقاء الشاشة: ينتظر الصفحة'):'☀️ إبقاء الشاشة شغالة: إيقاف',!wk);
   const nt='Notification' in window;set('notifBtn',!nt?'🖥️ إشعارات النظام: غير مدعومة':G.notif?'🖥️ إشعارات النظام: شغالة':'🖥️ إشعارات النظام: إيقاف',!nt);
   const xo=$('xcOn');if(xo&&xo.checked!==G.xc)xo.checked=G.xc;
   setHTML('xcNote',!G.xc?'موقف':XC_IDS.map(id=>{const E=XC.ex[id],k=xcKbps(E);return XC_NM[id]+' '+(E.open?'متصل'+(k!=null?' (~'+N(k.toFixed(0))+' كيلوبايت/ث)':''):E.fails>=2?'ما قدرنا نتصل (ممكن محجوب بشبكتك) — نعيد المحاولة':'جاري الاتصال...')}).join(' • '));
   const ru=G.bal>0?G.bal*G.risk/100:0;
-  const dn=r=>(1-Math.pow(1-G.risk/100,r))*100,d0=dn(SG_M.dd),d1=dn(Math.max(...SG_Y.map(y=>y[4])));
-  setHTML('sizeNote',(G.bal>0?'المخاطرة لكل صفقة: '+N(fusd2(ru)):'أدخل رصيدك ونحسب حجم كل صفقة (يبقى في هذا المتصفح فقط)')+(G.risk>0?'<br><span class="'+(d1>=30?'wa':'muted')+'">'+(d1>=30?'⚠️ ':'')+'أسوأ نزول على هالمخاطرة: '+N('−'+d0.toFixed(0)+'%')+' في 2026، ووصل '+N('−'+d1.toFixed(0)+'%')+' في 2024'+(ru>0?'. يوم سيئ ممكن يكلفك '+N(fusd2(ru*6)):'')+'</span>':''));
+  const dn=r=>(1-Math.pow(1-G.risk/100,r))*100,d0=dn(SG_M.dd);
+  setHTML('sizeNote',(G.bal>0?'المخاطرة لكل صفقة: '+N(fusd2(ru)):'أدخل رصيدك ونحسب حجم كل صفقة (يبقى في هذا المتصفح فقط)')+(G.risk>0?'<br><span class="'+(d0>=30?'wa':'muted')+'">'+(d0>=30?'⚠️ ':'')+'أسوأ نزول بقياس 2026 على هالمخاطرة: تقريباً '+N('−'+d0.toFixed(0)+'%')+' من الرصيد</span>':''));
   setHTML('dgSet',N('Maker '+f.maker.toFixed(3)+'%')+' • '+N('Taker '+f.taker.toFixed(3)+'%')+(G.bal>0?' • مخاطرة '+N(G.risk+'%'):''));
 }
 function renderDigests(A){
@@ -2698,8 +2681,7 @@ function renderChart(A,force){
   const tf=G.ctf,k=S.k[tf];
   if(!k||k.length<30){setHTML('chNote','بانتظار شموع '+tfN(tf)+'...');return}
   const W=Math.max(280,Math.floor(cv.clientWidth||600)),last=k[k.length-1];
-  // خطوط الترشيح، أو صفقة «فوق الحد» للمراقبة
-  const ov=!A.pos&&A.wpos&&A.wpos.ok===0,pl=ov?A.wpos:A.pos,key=[S.sym,tf,G.osc,W,k.length,last.t,last.o,last.h,last.l,last.c,pl?pl.id+pl.st:'',A.row?A.row.te:''].join('|');
+  const pl=A.pos,key=[S.sym,tf,G.osc,W,k.length,last.t,last.o,last.h,last.l,last.c,pl?pl.id+pl.st:'',A.row?A.row.te:''].join('|');
   if(!force&&key===chKey&&Date.now()-chDrawAt<5000)return;
   if(!force&&Date.now()-chDrawAt<900&&key.split('|').slice(0,4).join('|')===chKey.split('|').slice(0,4).join('|'))return;
   chKey=key;chDrawAt=Date.now();
@@ -2720,7 +2702,7 @@ function renderChart(A,force){
   // شبكة + محور الأسعار (يمين)
   g.strokeStyle=cGrid;g.lineWidth=1;g.fillStyle=cM;g.textAlign='left';
   const yNow=A.price!=null?Y(A.price):null;   // لا نكتب رقم المحور تحت رقم السعر الحالي
-  for(let q=0;q<=4;q++){const p=lo+(hi-lo)*q/4,y=Y(p);g.beginPath();g.moveTo(0,y);g.lineTo(PW,y);g.stroke();if(yNow==null||Math.abs(y-yNow)>=16)g.fillText(fp(p),PW+4,clamp(y,7,H1-7))}
+  for(let q=0;q<=4;q++){const p=lo+(hi-lo)*q/4,y=Y(p);g.beginPath();g.moveTo(0,y);g.lineTo(PW,y);g.stroke();if(yNow==null||Math.abs(y-yNow)>=16)g.fillText(fp(p),PW+4,y)}
   // الدعوم والمقاومات القوية (وزن 3 وفوق) اللي تنبني عليها الأهداف: شريط خفيف بعرض الشارت
   if(A.row)for(const z of sgLv(A.row)){if(z.w<SG.tw||z.ch||z.hi<lo||z.lo>hi)continue;const y1=Y(Math.min(hi,z.hi)),y2=Y(Math.max(lo,z.lo));g.fillStyle='rgba(245,197,24,.13)';g.fillRect(0,y1-1.5,PW,Math.max(3,y2-y1+3))}
   // القناة
@@ -2773,7 +2755,6 @@ function renderChart(A,force){
   // الملاحظة تحت الشارت (نص عربي بالـ HTML عشان يطلع صح)
   const recent=shown.filter(z=>z.p.age<=DV_AGE);
   const nt=[];
-  if(ov)nt.push('<span class="gold">👁️ الخطوط لصفقة «فوق الحد» — للمراقبة، ما تنحسب</span>');
   if(ch)nt.push('القناة: '+(ch.dir>0?'<span class="green">صاعدة '+CH_KIND[ch.kind]+'</span>':ch.dir<0?'<span class="red">هابطة '+CH_KIND[ch.kind]+'</span>':'لا قناة واضحة')+' • '+N(ch.n)+' شمعة • '+'وضوحها '+N(Math.round(Math.abs(ch.r)*100)+'%')+' • لمسات '+N(ch.tU+'/'+ch.tL));
   if(recent.length)nt.push('آخر دايفرجنس: '+recent.map(z=>(z.reg?'عادي ':'مخفي ')+(z.bull?'<span class="green">إيجابي</span>':'<span class="red">سلبي</span>')+' ('+N(z.L.length)+': '+z.L.map(x=>N(DV_NM[x])).join('، ')+') — '+ageTxt(z.p.age)).join(' • '));
   if(dv&&dv.X&&dv.X.cvdBad[dv.n-1]>0)nt.push('<span class="gold">CVD غير متاح لبعض الشموع — مستبعد من العد فيها</span>');
@@ -2791,9 +2772,8 @@ function showIab(){
 }
 // ===================== ⓘ الشرح (مقفول افتراضياً) =====================
 // شرح كل قسم مرة وحدة عند فتح الصفحة • كل رقم مقاس يجي من نفس الثوابت اللي تستخدمها الصفحة (ما ينكتب باليد) فما يختلف النص عن الحساب
-const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function infoTexts(){
-  const P=(x,d)=>N(x.toFixed(d==null?1:d)+'%'),K=x=>N(x.toLocaleString('en-US')),ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>',Rr=x=>N(fpct(x)),dn=r=>N('−'+((1-Math.pow(1-0.01,r))*100).toFixed(0)+'%');
+  const P=(x,d)=>N(x.toFixed(d==null?1:d)+'%'),K=x=>N(x.toLocaleString('en-US')),ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>',Rr=x=>N(fpct(x)),dn=r=>N('−'+((1-Math.pow(1-0.005,r))*100).toFixed(0)+'%');
   const mr=(n,m)=>'<tr><td>'+n+'</td><td>'+K(m[0])+'</td><td>'+P(m[1],0)+'</td><td>'+Rr(m[2])+'</td></tr>',M=SG_M;
   const dv=tf=>{const y=DV_Y[tf],q=(n,a,b)=>'<tr><td>'+n+' '+tfN(tf)+'</td><td>'+P(a[0])+'</td><td>'+P(b)+'</td><td>'+K(a[1])+'</td></tr>';return q('إيجابي عادي',y.regL,y.base[0])+q('إيجابي مخفي',y.hidL,y.base[0])+q('سلبي عادي',y.regS,y.base[1])+q('سلبي مخفي',y.hidS,y.base[1])};
   return {
@@ -2803,18 +2783,16 @@ function infoTexts(){
         +SG_IC.V+' <b>'+SG_NM.V+':</b> شمعة '+tfN('15m')+' حجمها '+N('≥ ×'+SG.vr)+' متوسط 20 شمعة وجسمها '+N('≥ '+SG.body+' ATR')+'.<br>'
         +SG_IC.P+' <b>'+SG_NM.P+':</b> حركة '+N('≥ '+SG.mv+' ATR')+' خلال 5 دقائق بحجم '+N('≥ ×'+SG.vk)+' المعتاد (ننتبه لها كل دقيقة، ويكفي '+tfN('4h')+' ما يكون عكسها).',
       '<b>الثبات:</b> الأرقام تنكتب مرة وحدة وما تتغير، والترشيح ما يختفي لين الهدف أو الستوب. الجدران والحيتان وBTC تنبيه بس.',
-      '<b>الحد:</b> '+N(SG.cap)+' صفقات بنفس الوقت من كل العملات (اللي تنتظر الدخول محسوبة)، ووحدة لكل عملة. لو طلعت أكثر من فرصة بنفس الدقيقة ناخذ الأبعد هدفاً مقارنة بستوبها. الباقي 👁️ بدون تنبيه: تراقبه في السجل وملف CSV وهو شغال (فلتر «فوق الحد»)، وما ينحسب بالنتائج.',
+      '<b>الحد:</b> '+N(SG.cap)+' صفقات بنفس الوقت من كل العملات (اللي تنتظر الدخول محسوبة)، ووحدة لكل عملة. لو طلعت أكثر من فرصة بنفس الدقيقة ناخذ الأبعد هدفاً مقارنة بستوبها. الباقي 👁️ نسجل نتيجته للدراسة بدون تنبيه.',
       '<b>الدخول:</b> أمر معلّق عند سعر إغلاق الشمعة، صالح '+N(SG.wait.A)+' دقيقة ('+N(SG.wait.P)+' دقائق لبداية الانفجار). ما وصله السعر = انتهى الترشيح.',
       '<b>الستوب:</b> ورا أقرب دعم أو مقاومة أو حد قناة (مع هامش '+N(SG.buf+' ATR')+'). لو ما فيه مستوى بمسافة مناسبة ما نرشح. في بداية الانفجار: ورا بداية الحركة.',
-      '<b>الأهداف:</b> قبل دعم أو مقاومة أو حد قناة يبعد قد مسافة الستوب أو أكثر، ومكتوب جنب كل هدف من وين جاء. ممكن يكون فيه مستوى أقرب يوقف السعر قبل الهدف. لو الهدف أقرب من '+N('1.5×')+' مسافة الستوب نترك الصفقة (ما نحرك الهدف ولا الستوب).',
+      '<b>الأهداف:</b> دائماً قبل دعم أو مقاومة أو حد قناة قدام السعر، ومكتوب جنب كل هدف من وين جاء. لو ما فيه مستوى يصلح هدف (يعطي على الأقل قد مسافة الستوب) ما نرشح.',
       '<b>الخروج:</b> نص الكمية عند هدف 1 وتنقل الستوب للدخول، والباقي عند هدف 2. لو ما فيه مستوى ثاني يصير هدف واحد وتطلع عنده بالكل. أقصى مدة '+N(SG.maxMin/60)+' ساعة.',
       '<b>النسب</b> كلها من حجم الصفقة بدون رافعة. مثال: دخلت بـ '+N('$100')+' ورافعة '+N('10×')+' = حجم '+N('$1000')+'، ونتيجة '+N('+2%')+' = '+N('+$20')+'.',
-      '<b>المقاس على 2026</b> (12 عملة، '+N(SG.cap)+' صفقات كحد أقصى، بعد الرسوم والانزلاق):<table class="tbl"><tr><th style="width:44%">النموذج</th><th>صفقات</th><th>وصلت هدف 1</th><th>المتوسط</th></tr>'+mr(SG_IC.A+' '+SG_NM.A,M.A)+mr(SG_IC.V+' '+SG_NM.V,M.V)+mr(SG_IC.P+' '+SG_NM.P,M.P)+mr('<b>الكل</b>',M.all)+mr('ديسمبر لحاله',M.dec)+mr('👁️ فوق الحد',M.over)+SG_Y.map(y=>mr('<b>⚠️ سنة '+y[0]+'</b>',[y[1],y[2],y[3]])).join('')+'</table>المتوسط = صافي كل صفقة من حجمها. القواعد انختارت على 2026، ولما جربناها على 2024 و2025 خسرت. يعني <b>ما ثبت إنها تربح</b>.',
-      '<b>المخاطر:</b> مع حد '+N(SG.cap)+' صفقات ربح 2026 صغير وممكن يكون صدفة. أسوأ شهر فيها ('+MON[M.lowM-1]+') متوسطه '+Rr(M.low)+' للصفقة، وصارت '+N(M.streak)+' خسارة ورا بعض. أسوأ نزول متراكم بمخاطرة '+N('1%')+' بكل صفقة: '+dn(M.dd)+' من الرصيد في 2026، و'+SG_Y.map(y=>dn(y[4])+' في '+y[0]).join('، و')+' (تقريباً).',
-      '<b>الثلاث صفقات مثل رهان واحد:</b> غالباً كلها شراء أو كلها بيع، فممكن تخسر مع بعض. أسوأ يوم بكل سنة كان مثل '+N('6')+' ستوبات كاملة: لو الستوب الواحد يكلفك '+N('$5')+' = '+N('$30')+' بيوم واحد.',
-      '<b>🔥 حركة كبيرة:</b> احتمال '+N('3 ATR')+' أو أكثر بأي اتجاه خلال ساعتين، من وقت اليوم والحجم وضيق الحركة. لما يصير '+N(BM.hot+'%')+' أو أكثر ينبهك: أول تنبيه صح تقريباً '+P(BM_M.first,0)+' (ومتوسط كل الشموع المنبّهة '+P(BM_M.va,0)+')، والمعتاد '+P(BM.base,0)+'. ما يعرف الاتجاه.',
-      'نرشح كل أيام الأسبوع. السبت والأحد (UTC) في 2026: '+K(M.we[0])+' صفقة متوسطها '+Rr(M.we[2])+'، وفي 2024 أضعف وفي 2025 أحسن — ما لها نمط ثابت.',
-      'القياس يفترض إن الأمر المعلّق ينحط فور الترشيح. لو تأخرت دقيقة يفوتك بعض الصفقات الرابحة. والنتائج ما تشمل رسوم التمويل (Funding).',
+      '<b>المقاس على 2026</b> (12 عملة، '+N(SG.cap)+' صفقات كحد أقصى، بعد الرسوم والانزلاق):<table class="tbl"><tr><th style="width:44%">النموذج</th><th>صفقات</th><th>وصلت هدف 1</th><th>المتوسط</th></tr>'+mr(SG_IC.A+' '+SG_NM.A,M.A)+mr(SG_IC.V+' '+SG_NM.V,M.V)+mr(SG_IC.P+' '+SG_NM.P,M.P)+mr('<b>الكل</b>',M.all)+mr('ديسمبر لحاله',M.dec)+mr('👁️ فوق الحد',M.over)+'</table>المتوسط = صافي كل صفقة من حجمها. القواعد انختارت على يناير–نوفمبر. ديسمبر للتحقق، بس عينته قليلة وقاعدة الأهداف تعدلت بعد ما شفناه، فما يعتبر إثبات.',
+      '<b>المخاطر:</b> مع حد '+N(SG.cap)+' صفقات متوسط الربح صغير وممكن يكون صدفة. أسوأ شهر (مارس) متوسطه '+Rr(M.low)+' للصفقة، وصارت '+N(M.streak)+' خسارة ورا بعض. أسوأ نزول متراكم تقريباً '+dn(M.dd)+' من الرصيد لو مخاطرتك '+N('0.5%')+' بكل صفقة. خلها '+N('0.5%')+' أو أقل.',
+      '<b>🔥 حركة كبيرة:</b> احتمال '+N('3 ATR')+' أو أكثر بأي اتجاه خلال ساعتين، من وقت اليوم والحجم وضيق الحركة. لما يصير '+N(BM.hot+'%')+' أو أكثر ينبهك: صح '+P(BM_M.va,0)+' من المرات (ديسمبر '+P(BM_M.ho,0)+') والمعتاد '+P(BM.base,0)+'. ما يعرف الاتجاه.',
+      'السبت والأحد (UTC) ما نرشح — السيولة أقل.',
       'قاعدة حسابية وليست ضمان للنجاح.'
     ]),
     radar:ul([
@@ -2867,9 +2845,9 @@ function infoTexts(){
     j:ul([
       '<b>المجموع</b> = جمع نسب الصفقات: لو دخلت كل وحدة بحجم '+N('$100')+' والمجموع '+N('+5%')+' = ربحت '+N('+$5')+'.',
       '<b>📝 سبب النتيجة:</b> ينكتب لكل صفقة بعد ما تنتهي بدقائق: حركة BTC، قوة الحجم، اتجاه '+tfN('1h')+'، وكم مشت معنا وضدنا. بعد 4 ساعات نشوف هل السعر رجع ووصل الهدف بعد الستوب. هو السبب المرجّح من الأرقام، مو أكيد.',
-      '<b>من صفقات 2026:</b> BTC تحركت عكس الصفقة في '+N(WY_M.btc0[0]+'%')+' من الخسائر و'+N(WY_M.btc0[1]+'%')+' من الرابحة. '+N(WY_M.imm+'%')+' من الخسائر ما تحركت معنا من البداية. و'+N(WY_M.a4+'%')+' من الستوبات رجع السعر بعدها ووصل الهدف خلال '+N('4')+' ساعات. حركة BTC هنا بعد الدخول، فما تنفع فلتر قبله.',
+      '<b>من صفقات 2026:</b> BTC تحركت عكس الصفقة في '+N(WY_M.btc0[0]+'%')+' من الخسائر و'+N(WY_M.btc0[1]+'%')+' من الرابحة. '+N(WY_M.imm+'%')+' من الخسائر ما تحركت معنا من البداية. و'+N(WY_M.a4+'%')+' بس من الستوبات رجع السعر بعدها ووصل الهدف، يعني الستوب مو ضيق.',
       '<b>للدراسة بعدين:</b> «تصدير CSV» فيه سبب كل نتيجة وأكثر من 20 معلومة عن وقت الدخول (BTC، التمويل، الحيتان، القناة، المؤشرات). أرسل الملف وقت ما تبي ندرسها.',
-      'قسّمها حسب النموذج أو العملة أو الوقت عشان تعرف وش اللي يمشي معك. '+N('100')+' صفقة نظرة أولية بس، والإثبات يحتاج صفقات أكثر بكثير.'
+      'قسّمها حسب النموذج أو العملة أو الوقت عشان تعرف وش اللي يمشي معك. لا تحكم قبل '+N('100')+' صفقة منتهية.'
     ]),
     set:ul([
       'الرسوم الافتراضية = VIP0 في Binance Futures ('+N('0.0200% / 0.0500%')+'). الدخول والأهداف Maker، والستوب Taker مع انزلاق '+N(SG.slip+'%')+'.',
@@ -2878,7 +2856,7 @@ function infoTexts(){
     ])
   };
 }
-function renderInfo(){setText('topWarn',SG_WARN);const T=infoTexts();for(const el of document.querySelectorAll('details.inf[data-inf]')){const h=T[el.dataset.inf];if(h)el.insertAdjacentHTML('beforeend','<div class="infB">'+h+'</div>')}}
+function renderInfo(){const T=infoTexts();for(const el of document.querySelectorAll('details.inf[data-inf]')){const h=T[el.dataset.inf];if(h)el.insertAdjacentHTML('beforeend','<div class="infB">'+h+'</div>')}}
 
 // ===================== الرادار: بطاقة لكل عملة مرتبة حسب الأهمية =====================
 // البطاقات ثابتة (ما نعيد بناءها إلا لما تتغير قائمة العملات) وكل بطاقة تتحدث لحالها، والترتيب بـ CSS order عشان الضغط ما يضيع
@@ -2892,7 +2870,7 @@ function radarState(m){
   if(!A.ready)return {k:'calc',A};
   const c=A.chk;if(!c)return {k:'data',A};
   // قريبة = الاتجاه والقناة تمام وباقي شرط واحد (لمس الحد أو الدايفرجنس)
-  return {k:c.np>=4?'near':'wait',A,np:c.np};
+  return {k:c.np>=4&&!c.wk?'near':'wait',A,np:c.np};
 }
 const BADGE={pend:'bd bPend',near:'bd bNear'};
 // الترتيب: ينتظر الدخول • شغالة • قريبة • انتظار (الأكثر شروط متحققة أول) • بيانات ناقصة • تحميل • بالدور • خطأ
@@ -2912,8 +2890,8 @@ function radarCard(m,s,st){
   }else{
     const c=A.chk;
     h+=st.k==='calc'?'<span class="muted">جاري الحساب...</span>':st.k==='data'?'<span class="muted">بيانات ناقصة</span>':st.k==='near'?'<span class="gold">قريبة '+(c.d>0?'شراء':'بيع')+'</span>':'<span class="muted">انتظار</span>';
+    if(A.wpos&&A.wpos.ok===0)h+=' <span class="muted" title="طلعت فرصة وفيه 3 صفقات شغالة — نسجل نتيجتها للدراسة فقط">👁️ فوق الحد</span>';
     if(c)h+='<br>'+tfN('1h')+' '+arrow(c.tr1)+' '+tfN('4h')+' '+arrow(c.tr4)+' <span class="muted">• 📐 '+N(c.np+'/5')+'</span>';
-    const o=A.wpos;if(o&&o.ok===0)h+='<br><span class="muted" title="فوق الحد: للمراقبة، ما تنحسب">👁️ '+(o.d>0?'شراء':'بيع')+(o.st==='pend'?' تنتظر الدخول':A.price!=null?' '+pTxt(sgNowR(o,A.price)*sgRk(o)):'')+'</span>';
   }
   const f=[],b=A.boom,w=A.whales;
   if(b&&b.hot)f.push('<span title="حركة كبيرة محتملة خلال ساعتين">🔥 '+N(b.p.toFixed(0)+'%')+'</span>');
@@ -2943,13 +2921,13 @@ function renderRadar(force){
     const el=$('rr_'+s);if(el){const o=String(radarOrder(st));if(el.style.order!==o)el.style.order=o}
     setHTML('rc_'+s,radarCard(m,s,st));
   }
-  const nLive=sgLiveN(),nBk=J.L.filter(p=>p.ok===1&&p.bk&&sgOpen(p)).length,nQ=syms.length-nRun,open=G.wsMkt&&G.wsMkt.readyState===1;
-  setHTML('radarNote','نراقب '+N(nRun)+' من '+N(syms.length)+(nQ?' • بالدور '+N(nQ)+(open?'':' (تنتظر رجوع البث)'):'')+(nPend?' • <span class="gold">تنتظر الدخول '+N(nPend)+'</span>':'')+(nUp+nDn?' • شغالة '+N(nUp+nDn)+' ('+[nUp?'<span class="green">شراء '+N(nUp)+'</span>':'',nDn?'<span class="red">بيع '+N(nDn)+'</span>':''].filter(Boolean).join(' • ')+')':'')+(nLive>=SG.cap?'<br><span class="gold">🔒 وصلنا الحد ('+N(nLive+' / '+SG.cap)+') — ما نرشح جديد لين تنتهي وحدة'+(nBk?' • '+N(nBk)+' منها ترشحت والصفحة مقفلة':'')+'</span>':''));
+  const nLive=sgLiveN(),nQ=syms.length-nRun,open=G.wsMkt&&G.wsMkt.readyState===1;
+  setHTML('radarNote','نراقب '+N(nRun)+' من '+N(syms.length)+(nQ?' • بالدور '+N(nQ)+(open?'':' (تنتظر رجوع البث)'):'')+(nPend?' • <span class="gold">تنتظر الدخول '+N(nPend)+'</span>':'')+(nUp+nDn?' • شغالة '+N(nUp+nDn)+' ('+[nUp?'<span class="green">شراء '+N(nUp)+'</span>':'',nDn?'<span class="red">بيع '+N(nDn)+'</span>':''].filter(Boolean).join(' • ')+')':'')+(nLive>=SG.cap?'<br><span class="gold">🔒 وصلنا الحد ('+N(nLive+' / '+SG.cap)+') — ما نرشح جديد لين تنتهي وحدة</span>':''));
 }
 
 // ===================== التنبيهات وعنوان الصفحة =====================
 const BASE_TITLE=document.title;let flashUntil=0,flashTxt='';
-function ensureAudio(){try{if(!G.actx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)G.actx=new AC()}if(G.actx&&G.actx.state!=='running'&&G.actx.state!=='closed')G.actx.resume().catch(()=>{})}catch(_){}}
+function ensureAudio(){try{if(!G.actx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)G.actx=new AC()}if(G.actx&&G.actx.state==='suspended')G.actx.resume()}catch(_){}}
 function beep(dir){
   try{ensureAudio();const ctx=G.actx;if(!ctx)return;const t0=ctx.currentTime+0.02;const fr=dir>0?[660,880]:[660,440];
     fr.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=t0+i*0.18;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.17)})}catch(_){}
@@ -2957,9 +2935,9 @@ function beep(dir){
 function buzz(dir){try{if(navigator.vibrate)navigator.vibrate(dir>0?[120,80,120]:[320])}catch(_){}}
 // k: new ترشيح جديد • in وصل الدخول • half هدف 1 • done انتهت
 const sigTxt=p=>(p.d>0?'شراء ':'بيع ')+short(p.s)+'\u200F '+SG_IC[p.m];
-function sigEv(p,k){return k==='new'?'ترشيح جديد':k==='in'?'السعر وصل الدخول':k==='nf'?'انتهت مدة الدخول — الغِ الأمر لو ما تنفّذ':k==='half'?'وصلت هدف 1 — انقل الستوب للدخول':p.out==='sl'?'ضربت الستوب':p.out==='t1'?'وصلت الهدف':p.out==='t2'?'وصلت هدف 2':p.out==='be'?'رجعت للدخول بعد هدف 1':'انتهت 48 ساعة — اقفلها بسعر السوق والغِ أوامرها'}
+function sigEv(p,k){return k==='new'?'ترشيح جديد':k==='in'?'السعر وصل الدخول':k==='half'?'وصلت هدف 1 — انقل الستوب للدخول':p.out==='sl'?'ضربت الستوب':p.out==='t1'?'وصلت الهدف':p.out==='t2'?'وصلت هدف 2':p.out==='be'?'رجعت للدخول بعد هدف 1':'انتهت المدة'}
 function notifySig(p,k){
-  const t=sigTxt(p)+' — '+sigEv(p,k)+(p.bk&&k!=='new'?' (ترشحت والصفحة مقفلة — لو ما دخلتها تجاهل)':'');flashTxt=t;flashUntil=Date.now()+20000;
+  const t=sigTxt(p)+' — '+sigEv(p,k);flashTxt=t;flashUntil=Date.now()+20000;
   G.radarAt=0;if(p.s!==G.act)pushAlert(p,k);toast((k==='new'?'🔔 ':'')+t);
   if(G.sound){beep(k==='done'&&p.out==='sl'?-1:p.d);buzz(p.d)}
   sysNotify(p,k);renderTitle();
@@ -3038,7 +3016,7 @@ function buildCopy(){
   if(A.ch)L.push('القنوات: '+CH_TF.map(tf=>{const c=A.ch[tf];return TFL[tf]+' '+(!c?'—':(c.dir>0?'صاعدة':c.dir<0?'هابطة':'لا قناة')+(c.brk>0?' (كسر فوق)':c.brk<0?' (كسر تحت)':c.pos!=null?' '+Math.round(c.pos*100)+'%':''))}).join(' • '));
   if(A.sel)L.push('أقوى جدار (معلومة): '+(A.sel.side==='bid'?'شراء ':'بيع ')+fusd(A.sel.usd)+' عند '+fp(A.sel.price)+(A.xc?' • '+stripTags(xcTxt(A.xc)):''));
   const w=A.whales;if(w&&w.thr!=null&&(w.nB+w.nS))L.push('الحيتان آخر 5 د: شراء '+fusd(w.wB)+' • بيع '+fusd(w.wS));
-  L.push(SG_WARN);return L.join('\n');
+  L.push('ملاحظة: قاعدة حسابية وليست ضماناً للنجاح');return L.join('\n');
 }
 async function copyCard(){
   const txt=buildCopy();let ok=false;
@@ -3156,7 +3134,7 @@ function tick(force){
   if(!document.hidden||force===true){if(act.A)render(act.A);else renderTrades();renderRadar(force===true)}
 }
 document.addEventListener('click',e=>{
-  if(G.sound)ensureAudio();
+  if(G.sound&&!G.actx)ensureAudio();
   const t=e.target;if(!t||!t.closest)return;
   const rc=t.closest('[data-go]');if(rc){goSym(rc.dataset.go);return}
   const b=t.closest('button');if(!b)return;
@@ -3164,7 +3142,6 @@ document.addEventListener('click',e=>{
   if(b.dataset.dis){dismissAlerts(b.dataset.dis);return}
   if(b.dataset.del){delSym(b.dataset.del);return}
   if(b.dataset.sym){switchSym(b.dataset.sym);return}
-  if(b.dataset.lg){goSym(b.dataset.lg);return}
   if(b.dataset.ctf){if(CHART_TF.includes(b.dataset.ctf)&&G.ctf!==b.dataset.ctf){G.ctf=b.dataset.ctf;lsSet('kfoo.card.ctf',G.ctf);const m=actM();if(m&&m.A)inM(m,()=>renderChart(m.A,true))}return}
   if(b.dataset.osc){if(OSC[b.dataset.osc]&&G.osc!==b.dataset.osc){G.osc=b.dataset.osc;lsSet('kfoo.card.osc',G.osc);const m=actM();if(m&&m.A)inM(m,()=>renderChart(m.A,true))}return}
   if(b.dataset.ptf){if(PT_F[b.dataset.ptf]){G.ptf=b.dataset.ptf;G.ptN=20;lsSet('kfoo.card.ptf',G.ptf);renderTrades(true)}return}
@@ -3195,7 +3172,7 @@ window.HABIB=window.KFOO={get S(){return actM()},G,MK,J,C,JD,inM,actM,allSyms,sy
   pickWall,scoreWall,wallDef,wallQ,absorb,updWalls,wClear,wNew,median,analyze,stepMarket,ctxAnalyze,calcVP,calcVWAP,dwLevels,bbwSeries,bbwPctOf,exploOf,marketState,liqEst,srOf,placeTxt,sessInfo,tzNow,
   onDepth,tryAdopt,bookFromSnap,applyEv,onAgg,mergeTrades,onKline,putCandle,parseK,buildCopy,setTick,roundTick,fpct,fp,posSize,dropBook,
   regLog,channelOf,chPos,chAll,emaV,dvSeries,pivIdx,divOf,dvNow,dvTxt,DV_IND,DV_Y,CH_TF,flowOf,latInfo,syncTime,renderChart,calcSq,sqTxt,SQ_M,pctBelow,XC,xcEval,xcCheck,xcBase,xcByCands,xcSync,
-  SG,SG_NM,SG_M,SG_Y,SG_WARN,sgIdx,sgRow,sgAV,sgP,sgLv,sgPlan,sgNew,sgTouch,sgBar,sgRun,sgCheck,sgNet,sgOuts,sgNowR,sgSrc,sgStat,sgStep,sgRR,sgRk,capStep,capFull,capFront,capSort,whyCtx,whyCodes,whyEnd,whyAfter,whyStep,WY,WY_M,WIN_W,whyLine,sgTick,sgSync,sgLoad,sgPos,sgOrphans,BM,BM_M,boomOf,
+  SG,SG_NM,SG_M,sgIdx,sgRow,sgAV,sgP,sgLv,sgPlan,sgNew,sgTouch,sgBar,sgRun,sgCheck,sgNet,sgOuts,sgNowR,sgSrc,sgStat,sgStep,sgRR,sgRk,capStep,capFull,capFront,capSort,whyCtx,whyCodes,whyEnd,whyAfter,whyStep,WY,WY_M,WIN_W,whyLine,sgTick,sgSync,sgLoad,sgPos,sgOrphans,BM,BM_M,boomOf,
   jSave,jLoad,jParse,jValid,jStats,ptSummary,ptIn,renderTrades,renderJournal,tick,radarState,radarOrder,LS_OK,DEF_SYMS,cleanSyms,setList,delSym,defSyms,infoTexts,notifySig,switchSym};
 renderInfo();jLoad();initSettings();syncMarkets();S=actM();renderTabs();placeholders();renderAlerts();showIab();openPub();openMkt();
 setInterval(tick,C.tickMs);wakeOn();
