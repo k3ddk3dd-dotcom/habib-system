@@ -63,19 +63,19 @@ h5{font-size:12.5px;margin:0 0 4px;color:#cbd5e1}
 .gatesBox>summary::-webkit-details-marker{display:none}
 .gch{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;margin:1px 2px;border:1px solid #334155;white-space:nowrap}
 .gch.ok{border-color:#166534;color:#86efac;background:rgba(34,197,94,.08)}.gch.no{border-color:#991b1b;color:#fca5a5;background:rgba(239,68,68,.1)}
-.ctx3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ctx3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .chHd{margin:10px 0 4px;font-weight:800;font-size:13px}
 .ch4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .chB{background:rgba(0,0,0,.28);border:1px solid #1e2a3d;border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
 .chB.up{border-color:rgba(34,197,94,.55)}.chB.dn{border-color:rgba(239,68,68,.55)}.chB small{color:#94a3b8;font-size:11px}
 .dvL{margin-top:6px;font-size:12.5px;line-height:1.7;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid #1e2a3d}
 .dvL.green{border-color:rgba(34,197,94,.6)}.dvL.red{border-color:rgba(239,68,68,.6)}.dvL.blue{border-color:rgba(43,127,255,.6)}
-.chW{position:relative;margin:6px 0;background:#0b1220;border:1px solid #1e2a3d;border-radius:10px;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.chW{position:relative;margin:6px 0;background:#0b1220;border:1px solid #1e2a3d;border-radius:10px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
 .chCv{display:block;width:100%;height:424px}
 .chOv{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
 .chRd{display:flex;align-items:center;gap:8px;min-height:30px;font-size:13px;line-height:1.7}.chRd>span{flex:1;min-width:0}
-.blRow{display:flex;gap:6px;align-items:center;margin:4px 0}
-.blRow input{flex:0 1 150px;min-width:90px;padding:8px 11px;border-radius:10px;border:1px solid #2a3a52;background:#0b1322;color:#e8ecf3;font:inherit;font-size:16px;direction:ltr;text-align:left}
+.blRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.blRow input{flex:1 1 76px;min-width:76px;max-width:150px;width:0;padding:8px 11px;border-radius:10px;border:1px solid #2a3a52;background:#0b1322;color:#e8ecf3;font:inherit;font-size:16px;direction:ltr;text-align:left}
 .blBt{border-color:#a16207;background:#2a2008;color:#f5c518;font-weight:700}
 .blL{display:flex;gap:6px;flex-wrap:wrap}.blC{display:inline-flex;align-items:center;border:1px solid #a16207;border-radius:999px;background:#1a1608;margin-bottom:4px}
 .blC button{border:0;background:transparent;color:#e8ecf3;font:inherit;font-size:12.5px;padding:5px 4px 5px 10px;cursor:pointer}.blC button+button{color:#94a3b8;font-size:16px;line-height:1;padding:5px 6px 5px 10px}.blC button *{pointer-events:none}
@@ -175,7 +175,29 @@ details.sec[open]>summary{margin-bottom:8px}
 .vpr.va .vb{background:#2b7fff}.vpr.poc .vb{background:#f5c518}
 .vpr.cur{color:#f5c518;font-weight:800}
 .foot{margin:6px 2px 30px;line-height:1.7}
-@media(max-width:760px){.ch4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.big{font-size:26px}.ctx3{grid-template-columns:1fr}.mtf{gap:4px}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}body{padding:8px}}
+.doN{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid #334155;background:rgba(15,23,42,.75);margin:4px 0 8px;line-height:1.55}
+.doN>div{flex:1;min-width:0}.doN b{font-size:16.5px}.doI{font-size:21px;line-height:1}.doS{display:block;font-size:13px;color:#cbd5e1}
+.doN.dY{border-color:#f5c518;background:#2a2008}.doN.dR{border-color:#ef4444;background:#3a0f12}.doN.dG{border-color:#22c55e;background:#0f2a1a}.doN.dB{border-color:#2b7fff;background:#0a2a4a}
+.doB{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.doB .btn2{padding:11px 8px;font-size:15px;font-weight:800}.btn2.yes{border-color:#166534;color:#86efac}
+.trn{border:1px solid #1e2a3d;background:rgba(0,0,0,.28);border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.75}.trn.bad{border-color:#7f1d1d}
+.trR{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}.trR b{font-size:15.5px}
+.srb{position:relative;height:12px;border-radius:99px;margin:12px 10px 8px;background:linear-gradient(90deg,#22c55e 0%,#334155 50%,#ef4444 100%)}
+.srb i{position:absolute;top:-4px;width:20px;height:20px;margin-right:-10px;border-radius:50%;background:#f5c518;border:3px solid #fff}
+.srL{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.55}.srL>div:last-child{text-align:left}
+.rdR{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1a2536;font-size:13.5px;line-height:1.6}.rdR>span:first-child{flex:1;min-width:0}.rdR .btn2.sm,.doN .btn2.sm{font-size:13px;padding:6px 10px}.rdR>b{min-width:16px;text-align:center}
+.chps{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.chp{border:1px solid #334155;border-radius:999px;background:transparent;color:#94a3b8;font:inherit;font-size:13px;padding:7px 12px;cursor:pointer}
+#rgChips .chp:not(.nt):not(.on){text-decoration:line-through;color:#7c8aa0}.chp.on{border-color:#166534;background:#14532d;color:#86efac}.chp.nt.on{border-color:#1d4ed8;background:transparent;color:#93c5fd}#sndT .chp{color:#cbd5e1}
+.infRow{display:flex;flex-wrap:wrap;gap:0 8px}.infRow>.inf[open]{flex:1 0 100%}
+.rdChip{border:1px solid #2a3a52;border-radius:999px;background:#111a2a;color:#e8ecf3;font:inherit;font-size:12.5px;padding:4px 10px;cursor:pointer}
+.evBar{border:1px solid #1e2a3d;border-radius:14px;background:#0a1220;padding:3px 10px;margin-bottom:10px;font-size:13px}.evN{padding:6px 0}
+.evC,.evH{display:flex;align-items:center;justify-content:space-between;gap:8px}.evC .evR{flex:1;border:0}.evH{padding:4px 0}
+.evT{border:0;background:transparent;color:#60a5fa;font:inherit;font-size:12.5px;padding:7px 4px;cursor:pointer;white-space:nowrap}
+.evR{display:flex;align-items:center;gap:8px;width:100%;min-width:0;border:0;border-top:1px solid #1a2536;background:transparent;color:#e8ecf3;font:inherit;font-size:13px;line-height:1.6;padding:7px 0;cursor:pointer;text-align:right}.evR *{pointer-events:none}.evX{flex:1;min-width:0}
+.zBs{display:flex;gap:5px;margin-inline-start:auto}.zB{width:38px;height:38px;border:1px solid #2a3a52;border-radius:10px;background:#16233a;color:#f5c518;font:inherit;font-size:19px;font-weight:800;line-height:1;padding:0;cursor:pointer}.zB.on{border-color:#f5c518;background:#2a2008}
+.chW.grab{cursor:grabbing}
+#qSel[hidden]{display:none}#blBtn{white-space:nowrap}
+#bounceBox{grid-column:1/-1}
+@media(max-width:760px){.ch4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.big{font-size:26px}.ctx3{grid-template-columns:repeat(2,minmax(0,1fr))}.mtf{gap:4px}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}body{padding:8px}}
 @media(max-width:380px){.rgrid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -184,12 +206,13 @@ details.sec[open]>summary{margin-bottom:8px}
 <div id="iabBar" class="warn" style="display:none;margin:0 0 8px"></div>
 
 <header class="top">
-  <div class="hdr"><span class="brand">🦅 منظومة حبيب الأسطورية <span class="ver n">9.1</span></span><span class="hdrR"><span id="liveDot" class="live off" title="حالة البيانات">● جاري الاتصال</span><span class="muted n" id="timeNow">—</span><button class="btn2 sm" id="refreshBtn" title="تحديث كامل للعملة المعروضة" aria-label="تحديث كامل">↻</button></span></div>
+  <div class="hdr"><span class="brand">🦅 منظومة حبيب الأسطورية <span class="ver n">9.2</span></span><span class="hdrR"><button class="rdChip" id="rdChip" title="جاهز ينبهك؟" aria-label="جاهز ينبهك؟">🔔 …</button><span id="liveDot" class="live off" title="حالة البيانات">● جاري الاتصال</span><span class="muted n" id="timeNow">—</span><button class="btn2 sm" id="refreshBtn" title="تحديث كامل للعملة المعروضة" aria-label="تحديث كامل">↻</button></span></div>
   <div class="muted" id="dataWarn"></div>
   <div class="tabs" id="tabs"></div>
   <div class="addRow"><input id="symIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DOGE"><button class="tab" id="symAdd">➕ إضافة</button><span class="muted">الترشيح على <span class="n">15m</span> مع اتجاه <span class="n">1H</span> و<span class="n">4H</span></span></div>
 </header>
 <div id="alertBar" class="alertBar" aria-live="polite"></div>
+<div id="evBar" class="evBar"></div>
 
 <section class="card" id="decCard">
   <div class="pRow">
@@ -207,7 +230,7 @@ details.sec[open]>summary{margin-bottom:8px}
   <details class="gatesBox" id="gatesBox"><summary id="gateChips"></summary><ul class="chk" id="gates"></ul></details>
   <div id="warns"></div>
   <div id="evLine"></div>
-  <div class="ctx3"><div class="mini" id="dirBox">—</div><div class="mini" id="expBox">—</div><div class="mini" id="bounceBox">—</div></div>
+  <div class="ctx3"><div class="mini" id="bounceBox">—</div><div class="mini" id="dirBox">—</div><div class="mini" id="expBox">—</div></div>
   <div id="dvLine"></div>
   <div id="chRow"></div>
   <details class="inf" data-inf="card"><summary>ⓘ شرح</summary></details>
@@ -226,9 +249,16 @@ details.sec[open]>summary{margin-bottom:8px}
   <div class="rHead"><h3 style="margin:0">📡 الرادار</h3><button class="btn2" id="radarBtn">📡 الرادار</button></div>
   <div class="muted" id="radarNote" style="margin:6px 0">—</div>
   <div id="radar" class="rgrid"></div>
-  <div class="btnRow"><button class="btn2" id="soundBtn">🔕 صوت + اهتزاز: إيقاف</button><button class="btn2" id="wakeBtn">☀️ إبقاء الشاشة شغالة: إيقاف</button><button class="btn2" id="notifBtn">🖥️ إشعارات النظام: إيقاف</button></div>
   <details class="inf" data-inf="radar"><summary>ⓘ شرح</summary></details>
 </section>
+
+<details class="box sec" id="secRd" data-sec="rd" open><summary><span class="sT">🔔 جاهز ينبهك؟</span><span class="sD" id="dgRd"></span></summary>
+  <div id="rdyRows"></div>
+  <div class="chps" id="rgChips"></div>
+  <div class="set" id="qSel" hidden><span>🌙 ساكت من</span><select id="qA" aria-label="بداية وقت السكوت"></select><span>لين</span><select id="qZ" aria-label="نهاية وقت السكوت"></select></div>
+  <div class="muted">صفقتك المفتوحة ترن دايم • يرن والصفحة مفتوحة بس</div>
+  <div class="infRow"><details class="inf"><summary>▶ جرّب الأصوات</summary><div class="infB chps" id="sndT"></div></details><details class="inf" data-inf="rd"><summary>ⓘ شرح</summary></details></div>
+</details>
 
 <details class="box sec" id="secPT" data-sec="pt" open><summary><span class="sT">📋 الترشيحات ونتائجها</span><span class="sD" id="dgPT"></span></summary>
   <div class="tabs" id="ptTabs"></div>
@@ -243,7 +273,7 @@ details.sec[open]>summary{margin-bottom:8px}
   <div class="tabs" id="chTabs"></div>
   <div class="chW" id="chW"><canvas id="chCv" class="chCv" role="img" aria-label="شارت الشموع مع القناة والمستويات والدايفرجنس ومؤشر تحت"></canvas><canvas id="chOv" class="chOv" aria-hidden="true"></canvas></div>
   <div class="chRd"><span id="chRt"><span class="muted">👆 المس الشارت وتعرف السعر وكم يبعد</span></span><button class="btn2 sm" id="xhX" title="شيل العلامة" aria-label="شيل العلامة" hidden>×</button></div>
-  <div class="blRow"><input id="blIn" type="text" inputmode="decimal" autocomplete="off" placeholder="السعر" aria-label="سعر الجرس"><button class="btn2 blBt" id="blBtn">🔔 نبّهني هنا</button></div>
+  <div class="blRow"><input id="blIn" type="text" inputmode="decimal" autocomplete="off" placeholder="السعر" aria-label="سعر الجرس"><button class="btn2 blBt" id="blBtn">🔔 نبّهني هنا</button><span class="zBs"><button class="zB" id="zIn" title="كبّر الشموع" aria-label="كبّر الشموع">+</button><button class="zB" id="zOut" title="شموع أكثر" aria-label="شموع أكثر">−</button><button class="zB" id="zNow" title="رجوع لآخر شمعة" aria-label="رجوع لآخر شمعة">⇆</button></span></div>
   <div class="blL" id="blList"></div>
   <div class="muted" id="blNote"></div>
   <div class="muted" id="chNote" style="line-height:1.8">بانتظار الشموع...</div>
@@ -257,8 +287,7 @@ details.sec[open]>summary{margin-bottom:8px}
 </details>
 
 <details class="box sec" id="secLv" data-sec="lv" open><summary><span class="sT">📍 الدعوم والمقاومات</span><span class="sD" id="dgLv"></span></summary>
-  <div id="scenario" class="info" style="margin-top:0">بانتظار...</div>
-  <div id="zones" style="margin-top:8px">بانتظار...</div>
+  <div id="zones">بانتظار...</div>
   <div id="levels"></div>
   <details class="inf" data-inf="lv"><summary>ⓘ شرح</summary></details>
 </details>
@@ -293,7 +322,7 @@ details.sec[open]>summary{margin-bottom:8px}
   <div class="muted" id="sizeNote">—</div>
   <details class="inf" data-inf="set"><summary>ⓘ شرح</summary></details>
 </details>
-<div class="muted foot">الأرقام من Binance Futures، والنسب المقاسة من سنة <span class="n">2026</span> على الـ12 عملة — مو وعد بالنجاح.</div>
+<div class="muted foot" id="foot">الأرقام من Binance Futures — مو وعد بالربح.</div>
 <div class="toast" id="toast"></div>
 <script>
 'use strict';
@@ -329,7 +358,7 @@ const C={btcAtrMin:0.02,band:0.015,cvdWin:3e5,kLim:300,kMax:300,depthLim:1000,ri
   // الرادار وحدود Binance
   maxSyms:12,startGap:1500,jobGap:700,wBudget:1200,subChunk:50,subGap:300,alertKeep:10*6e4,alertMax:6,
   // 🔔 الأجراس • 🔥 الأكثر حركة
-  m24Late:10,bellMax:20,bellKeep:12*36e5,mvN:5,mvMs:3000,mvBase:12e4,mvSnap:15e3,mvWin:3e5};
+  deadMs:1e4,evMax:60,evN:3,m24Late:10,bellMax:20,bellKeep:12*36e5,mvN:5,mvMs:3000,mvBase:12e4,mvSnap:15e3,mvWin:3e5};
 
 // ===================== أدوات =====================
 const $=id=>document.getElementById(id);
@@ -340,7 +369,7 @@ const N=x=>'<span class="'+(/[\u0621-\u064A]/.test(x)?'nr':'n')+'">'+x+'</span>'
 // التخزين: localStorage + نسخة احتياطية في اسم التبويب (window.name) تبقى مع التحديث
 // السبب: كروم أحياناً يفتح الملف المحلي (file://) بعد التحديث بتخزين جديد فاضي — بدون الاحتياطية يختفي السجل والإعدادات
 // القراءة تأخذ الأحدث من النسختين (بوقت الكتابة) • السجل يندمج من النسختين صفقة صفقة
-const WNK=new Set(['kfoo.card.sym','kfoo.card.list','kfoo.card.feeM','kfoo.card.feeT','kfoo.card.feeBnb','kfoo.card.sound','kfoo.card.radar','kfoo.card.wake','kfoo.card.notif','kfoo.card.journal','kfoo.card.jclr','kfoo.card.bal','kfoo.card.risk','kfoo.card.open','kfoo.card.jdim','kfoo.card.ctf','kfoo.card.osc','kfoo.card.iab','kfoo.card.ptf','kfoo.card.ptp','kfoo.card.xc','kfoo.card.sig8','kfoo.card.bells']),LTS='kfoo.card.ts';
+const WNK=new Set(['kfoo.card.sym','kfoo.card.list','kfoo.card.feeM','kfoo.card.feeT','kfoo.card.feeBnb','kfoo.card.sound','kfoo.card.radar','kfoo.card.wake','kfoo.card.notif','kfoo.card.journal','kfoo.card.jclr','kfoo.card.bal','kfoo.card.risk','kfoo.card.open','kfoo.card.jdim','kfoo.card.ctf','kfoo.card.osc','kfoo.card.iab','kfoo.card.ptf','kfoo.card.ptp','kfoo.card.xc','kfoo.card.sig8','kfoo.card.bells','kfoo.card.ring','kfoo.card.ev']),LTS='kfoo.card.ts';
 const WN=(()=>{try{const o=JSON.parse(window.name);if(o&&o.kfoo===1&&o.d&&typeof o.d==='object'&&o.t&&typeof o.t==='object')return o}catch(_){}return {kfoo:1,d:{},t:{}}})();
 function lsRaw(k){try{return localStorage.getItem(k)}catch(_){return null}}
 function lsTs(){try{const o=JSON.parse(lsRaw(LTS)||'{}');return o&&typeof o==='object'?o:{}}catch(_){return {}}}
@@ -430,13 +459,13 @@ function cleanSyms(a){const o=[BTC];if(Array.isArray(a))for(const x of a)if(type
 function loadSyms(){try{const a=JSON.parse(lsGet('kfoo.card.list','null'));return Array.isArray(a)?cleanSyms(a):DEF_SYMS.slice()}catch(_){return DEF_SYMS.slice()}}
 function lsObj(k){try{const o=JSON.parse(lsGet(k,'{}'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(_){return {}}}
 const GS={act:lsGet('kfoo.card.sym','BTCUSDT'),list:loadSyms(),edit:false,radar:lsGet('kfoo.card.radar','1')!=='0',
-  bal:+lsGet('kfoo.card.bal','0'),risk:+lsGet('kfoo.card.risk','0.5'),openSec:lsObj('kfoo.card.open'),jdim:lsGet('kfoo.card.jdim','m'),ctf:(v=>['5m','15m','1h','4h'].includes(v)?v:'15m')(lsGet('kfoo.card.ctf','15m')),osc:(v=>['wt','rsi','macd'].includes(v)?v:'wt')(lsGet('kfoo.card.osc','wt')),ptf:(v=>PT_F[v]?v:'all')(lsGet('kfoo.card.ptf','all')),ptp:(v=>PT_P[v]?v:'d7')(lsGet('kfoo.card.ptp','d7')),ptN:20,xc:lsGet('kfoo.card.xc','1')!=='0',
+  bal:+lsGet('kfoo.card.bal','0'),risk:+lsGet('kfoo.card.risk','0.5'),openSec:lsObj('kfoo.card.open'),jdim:lsGet('kfoo.card.jdim','m'),ctf:(v=>['5m','15m','1h','4h'].includes(v)?v:'15m')(lsGet('kfoo.card.ctf','15m')),osc:(v=>['wt','rsi','macd'].includes(v)?v:'wt')(lsGet('kfoo.card.osc','wt')),ptf:(v=>PT_F[v]?v:'all')(lsGet('kfoo.card.ptf','all')),ptp:(v=>PT_P[v]?v:'d7')(lsGet('kfoo.card.ptp','d7')),ptN:3,xc:lsGet('kfoo.card.xc','1')!=='0',
   lastCtxAt:0,sgBusy:false,sgAt:0,
   reqId:0,wsPub:null,wsMkt:null,rcPub:0,rcMkt:0,pubFails:0,mktFails:0,pubMsgAt:0,mktMsgAt:0,pubEverOpen:false,mktEverOpen:false,sockStart:Date.now(),
   pubSubs:new Set(),mktSubs:new Set(),subQ:[],subT:0,
   info:null,infoNo:null,infoErr:null,infoLoading:false,fundInt:{},fundIntOk:false,
   fees:{m:+lsGet('kfoo.card.feeM',C.feeDefM),t:+lsGet('kfoo.card.feeT',C.feeDefT),bnb:lsGet('kfoo.card.feeBnb','0')==='1'},
-  sound:lsGet('kfoo.card.sound','0')==='1',actx:null,wake:lsGet('kfoo.card.wake','0')==='1',wakeLock:null,notif:lsGet('kfoo.card.notif','0')==='1',
+  sound:lsGet('kfoo.card.sound','0')==='1',actx:null,wake:lsGet('kfoo.card.wake','0')==='1',wakeLock:null,wkAt:0,notif:lsGet('kfoo.card.notif','0')==='1',
   clockOff:0,offN:0,backoffUntil:0,wLog:[],tTry:0,tOff:null,tRtt:null,tAt:0,tBusy:false,lat:[],
   btcK:{},btcPend:{},btcRefAt:{},btcAt:0,btcErr:{},lastBtcPoll:0,
   lastLoopAt:0,freezeAt:0,startQ:[],lastStartAt:0,jobQ:[],lastJobAt:0,alerts:[],radarAt:0};
@@ -458,7 +487,7 @@ function resetMarket(m){
   Object.assign(m,{k:{},kPend:{},kRefAt:{},kAt:0,book:emptyBook(),ring:[],snap:null,snapInflight:false,lastSnapAt:0,snapFails:0,resyncs:0,
     trades:[],lastAgg:0,lastTrade:null,trSeed:false,trRetry:0,price:null,prevPrice:null,priceAt:0,priceFromTicker:false,t24:null,
     walls:new Map(),selKey:null,tick:null,dp:null,dpK:null,infoTick:null,tickSrc:'',
-    errs:{},fatal:null,symWarn:null,mktDataAt:0,
+    errs:{},fatal:null,symWarn:null,mktDataAt:0,mktAt:0,reAt:0,
     liq:[],liqAt:0,liqSince:Date.now(),mark:null,oi:null,oiAt:0,oiInflight:false,
     A:null,lastAnaAt:0,wallsResetAt:0,loading:false,polling:false,lastPoll:0,lastPollOk:0,pollMode:{pub:false,mkt:false},
     sg:sgFresh(),chCache:{},dvCache:{},lastFull:0,lastFullMs:0,startedAt:0,
@@ -505,11 +534,11 @@ async function wWait(w){
 async function getJSON(path,noBackoff,own){
   if(!noBackoff&&Date.now()<G.backoffUntil)throw new ApiErr('backoff',0,0,'backoff');
   const w=wOf(path);if(w&&!own)await wWait(w);
-  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),8000);let r;
-  try{r=await fetch(REST+path,{signal:ctrl.signal,cache:'no-store'})}
-  catch(e){throw new ApiErr(e&&e.name==='AbortError'?'timeout':'net',0,0,'')}
+  // 8 ث لين يبدأ الرد + 20 ث لين يكمل: رد يوقف بالنص ينقطع وينعاد (قبل كان يعلق للأبد)
+  const ctrl=new AbortController();let to=setTimeout(()=>ctrl.abort(),8000),r,j=null;
+  try{r=await fetch(REST+path,{signal:ctrl.signal,cache:'no-store'});clearTimeout(to);to=setTimeout(()=>ctrl.abort(),20000);try{j=await r.json()}catch(e){if(ctrl.signal.aborted)throw e}}
+  catch(e){throw new ApiErr(ctrl.signal.aborted||(e&&e.name==='AbortError')?'timeout':'net',0,0,'')}
   finally{clearTimeout(to)}
-  let j=null;try{j=await r.json()}catch(_){}
   if(!r.ok||(j&&!Array.isArray(j)&&typeof j==='object'&&typeof j.code==='number'&&j.code<0)){
     if(r.status===429||r.status===418)G.backoffUntil=Date.now()+60000;
     throw new ApiErr('http',r.status,j&&j.code,j&&j.msg);
@@ -519,7 +548,7 @@ async function getJSON(path,noBackoff,own){
 }
 function errMsg(e){
   if(!e)return 'خطأ غير معروف';
-  if(e.kind==='timeout')return 'انتهت المهلة (8 ث) — الشبكة بطيئة أو محجوبة';
+  if(e.kind==='timeout')return 'انتهت المهلة — الشبكة بطيئة أو محجوبة';
   if(e.kind==='net')return 'تعذر الاتصال بـ fapi.binance.com — شبكة/حجب/مانع إعلانات';
   if(e.kind==='backoff')return 'إيقاف مؤقت بعد تجاوز حد الطلبات';
   if(e.kind==='parse')return 'رد غير مفهوم من Binance';
@@ -603,9 +632,9 @@ function openMkt(){
   ws.onmessage=e=>{
     if(ws!==G.wsMkt)return;G.mktMsgAt=Date.now();let m;try{m=JSON.parse(e.data)}catch(_){return}
     const d=m&&m.data;if(!d||!d.e)return;
-    if(d.e==='forceOrder'){const o=d.o,M=o&&MK.get(o.s);if(M&&M.running){offs(d.E);inM(M,()=>onLiq(o,d.E))}hiddenTick();return}
+    if(d.e==='forceOrder'){const o=d.o,M=o&&MK.get(o.s);if(M&&M.running){M.mktAt=Date.now();offs(d.E);inM(M,()=>onLiq(o,d.E))}hiddenTick();return}
     const sy=d.s||(d.k&&d.k.s),M=MK.get(sy);
-    if(M&&M.running){offs(d.E);inM(M,()=>{
+    if(M&&M.running){M.mktAt=Date.now();offs(d.E);inM(M,()=>{
       if(d.e==='aggTrade'){S.mktDataAt=Date.now();onAgg(d)}
       else if(d.e==='kline'){S.mktDataAt=Date.now();onKline(d.k,d.E)}
       else if(d.e==='24hrMiniTicker'){S.mktDataAt=Date.now();onMini(d)}
@@ -700,7 +729,9 @@ function requestSnap(){
 
 // ===================== الصفقات والشموع =====================
 function isAct(){return S===actM()}
-function onAgg(d){const t={a:d.a,T:d.T,p:+d.p,q:+d.q,m:!!d.m};if(!(t.p>0)||t.a<=S.lastAgg)return;S.trades.push(t);S.lastAgg=t.a;newTrade(t)}
+const nqOf=x=>{const q=+x.q,n=x.nq==null||x.nq===''?NaN:+x.nq;return n>=0&&n<=q?n:q};
+// nq = كمية الصفقة بدون أوامر RPI المخفية (ما تظهر بالدفتر، فما نقارنها بالجدار) • لو ما وصلت ناخذ الكمية كلها
+function onAgg(d){const t={a:d.a,T:d.T,p:+d.p,q:+d.q,m:!!d.m,k:nqOf(d)};if(!(t.p>0)||t.a<=S.lastAgg)return;S.trades.push(t);S.lastAgg=t.a;newTrade(t)}
 function newTrade(t){S.prevPrice=S.price;S.price=t.p;S.priceAt=Date.now();S.priceFromTicker=false;S.lastTrade=t;absorb(t);touchCandles(t);sgTick(t);if(BL.n)bellTrade(t);if(isAct())schedPrice()}
 // صفقة منفذة عند سعر جدار متتبع (البائع ضرب جدار الشراء أو المشتري ضرب جدار البيع)
 // نطابقها مع نقص الجدار: لو النقص وصل قبل الصفقة نخصمه، وإلا نحفظها «رصيد» 1.5 ث • رصيد ما قابله نقص = كمية انضربت والجدار ما نقص (مخفي أو يتعبى فوراً)
@@ -709,15 +740,16 @@ function absorb(t){
   for(const w of S.walls.values()){
     if(w.gone||lt<w.first-1000||Math.abs(t.p-w.price)>tol)continue;
     if(w.side==='bid'?!t.m:t.m)continue;
-    w.abs+=t.q;if(!live)continue;
-    let q=t.q;if(w.pend>0&&Math.abs(t.T-w.pendAt)<=C.matchMs){const f=Math.min(q,w.pend);w.pend-=f;q-=f;w.fillQ+=f;w.fills.push([t.T,f])}
+    const Q=t.k!=null?t.k:t.q;if(!(Q>0))continue;
+    w.abs+=Q;if(!live)continue;
+    let q=Q;if(w.pend>0&&Math.abs(t.T-w.pendAt)<=C.matchMs){const f=Math.min(q,w.pend);w.pend-=f;q-=f;w.fillQ+=f;w.fills.push([t.T,f])}
     if(q>1e-12){w.cred+=q;w.credAt=t.T}
   }
 }
 function touchCandles(t){for(const tf in S.k){const arr=S.k[tf];if(!arr||!arr.length)continue;const c=arr[arr.length-1];if(!c.x&&t.T>=c.t&&t.T<c.t+TF_MS[tf]){c.c=t.p;if(t.p>c.h)c.h=t.p;if(t.p<c.l)c.l=t.p}}}
 function mergeTrades(list){
   if(!Array.isArray(list)||!list.length)return;const have=new Set(S.trades.map(x=>x.a));const prev=S.lastAgg;const add=[];
-  for(const x of list){const t={a:x.a,T:x.T,p:+x.p,q:+x.q,m:!!x.m};if(t.p>0&&!have.has(t.a)){add.push(t);have.add(t.a)}}
+  for(const x of list){const t={a:x.a,T:x.T,p:+x.p,q:+x.q,m:!!x.m,k:nqOf(x)};if(t.p>0&&!have.has(t.a)){add.push(t);have.add(t.a)}}
   if(!add.length)return;S.trades=S.trades.concat(add).sort((a,b)=>a.a-b.a);
   const newer=add.filter(t=>t.a>prev).sort((a,b)=>a.a-b.a);for(const t of newer){absorb(t);touchCandles(t);sgTick(t);if(BL.n)bellTrade(t)}
   const last=S.trades[S.trades.length-1];if(last.a>prev){S.lastAgg=last.a;S.prevPrice=S.price;S.price=last.p;S.priceAt=Date.now();S.priceFromTicker=false;S.lastTrade=last;if(isAct())schedPrice()}
@@ -890,7 +922,7 @@ async function fullLoad(manual){
 async function pollTick(){
   const M=S,now=Date.now();if(M.polling||document.hidden||now<G.backoffUntil||now-M.lastPoll<C.pollMs||now-G.sockStart<4000)return;
   const mOpen=G.wsMkt&&G.wsMkt.readyState===1,pOpen=G.wsPub&&G.wsPub.readyState===1;
-  const needMkt=!mOpen||now-G.mktMsgAt>60000;
+  const needMkt=!mOpen||now-Math.max(M.mktAt,M.startedAt)>C.deadMs*1.5;
   const needPub=!M.book.chain&&(!pOpen||(!M.snapInflight&&!M.snap&&now-M.lastSnapAt>5000));
   M.pollMode={pub:needPub,mkt:needMkt};if(!needMkt&&!needPub)return;
   M.polling=true;M.lastPoll=now;const sess=M.sess;const jobs=[];
@@ -905,7 +937,10 @@ async function pollTick(){
 }
 function watchdog(now){
   if(G.wsPub&&G.wsPub.readyState===1&&now-G.pubMsgAt>60000){openPub()}
-  if(G.wsMkt&&G.wsMkt.readyState===1&&now-G.mktMsgAt>60000){openMkt()}
+  if(!G.wsMkt||G.wsMkt.readyState!==1)return;
+  if(now-G.mktMsgAt>30000){openMkt();return}
+  // عملة وحدة سكتت والباقي شغال: نعيد طلب بثها ونكمّل اللي فاتها (مرة بالدقيقة)
+  for(const m of MK.values()){if(!m.running||now-Math.max(m.mktAt,m.startedAt,m.reAt)<6e4)continue;m.reAt=now;G.subQ.push({ws:G.wsMkt,method:'SUBSCRIBE',params:mktStreamsOf(m)});queueJob(m);pumpSubs()}
 }
 
 // ===================== الرادار: تشغيل كل العملات بنفس المحرك =====================
@@ -1136,7 +1171,7 @@ function analyze(){
   const A={now,sNow,sym:S.sym,tf:'15m',act:isAct()};
   const price=S.price!=null?S.price:(k15&&k15.length?k15[k15.length-1].c:null);A.price=price;
   const mOpen=!!(G.wsMkt&&G.wsMkt.readyState===1);
-  A.mktOpen=mOpen;A.mktLive=mOpen&&S.mktDataAt>0&&now-G.mktMsgAt<60000;A.pubLive=!!(G.wsPub&&G.wsPub.readyState===1&&B.chain);
+  A.mktOpen=mOpen;A.mktLive=mOpen&&S.mktDataAt>0&&now-S.mktAt<C.deadMs;A.pubLive=!!(G.wsPub&&G.wsPub.readyState===1&&B.chain);
   A.priceFresh=A.mktLive||(S.pollMode.mkt&&now-S.lastPollOk<8000);
   A.bookFresh=B.has&&(B.chain||now-B.at<8000);
   // الترشيح ووضع الشروط على آخر شمعة 15m مغلقة
@@ -1849,10 +1884,12 @@ function jParse(s){
 const jRank=p=>(p.st==='done'||p.st==='nf'?4:p.st==='half'?3:p.st==='in'?2:1)+(p.y?(p.y.a4!=null?.4:.2):0);
 // تبويبين مفتوحين: قرار الحد اللي انكتب أول هو المعتمد
 const jOk=(a,b)=>{if(b.ok!=null&&a.ok!==b.ok)a.ok=b.ok};
+// نسختين من نفس الترشيح: جوابك الأحدث (دخلت أو لا) هو المعتمد
+function jU(a,b){const x=(b.ut||0)>(a.ut||0)?b:a;if(x.ut){a.u=b.u=x.u;a.ut=b.ut=x.ut}if(a.ak||b.ak)a.ak=b.ak=1;if(a.rg||b.rg)a.rg=b.rg=1}
 // دمج النسختين (localStorage + اسم التبويب): لكل ترشيح ناخذ الأكمل، ولكل عملة أحدث دقيقة انحسبت
 function jStored(){
   const A=[jParse(lsRaw(SKEY)),jParse(WN.d[SKEY])].filter(Boolean),m=new Map(),o={te:{},clr:0,since:0};
-  for(const a of A){o.clr=Math.max(o.clr,a.clr);if(a.since&&(!o.since||a.since<o.since))o.since=a.since;for(const k in a.te)o.te[k]=Math.max(o.te[k]||0,a.te[k]);for(const p of a.L){const q=m.get(p.id);if(!q||jRank(p)>jRank(q))m.set(p.id,p)}}
+  for(const a of A){o.clr=Math.max(o.clr,a.clr);if(a.since&&(!o.since||a.since<o.since))o.since=a.since;for(const k in a.te)o.te[k]=Math.max(o.te[k]||0,a.te[k]);for(const p of a.L){const q=m.get(p.id);if(q)jU(p,q);if(!q||jRank(p)>jRank(q))m.set(p.id,p)}}
   o.m=m;return o;
 }
 const jKeep=(p,clr)=>sgOpen(p)||p.te>=clr;
@@ -1862,7 +1899,7 @@ function jSave(){
   // الترشيح الشغال في هذي الصفحة نبقى على نسختنا منه (هي اللي نتابعها)، والمخزن ياخذ الأكمل
   const o=jStored(),mine=new Set(),mem=new Map(o.m);J.clr=Math.max(J.clr,o.clr);
   for(const M of MK.values())if(M.sg&&M.sg.st.pos)mine.add(M.sg.st.pos);
-  for(const p of J.L){const q=o.m.get(p.id);if(q)jOk(p,q);if(!q||jRank(p)>=jRank(q)){o.m.set(p.id,p);mem.set(p.id,p)}else{if(q.ok==null)q.ok=p.ok;if(mine.has(p))mem.set(p.id,p)}}
+  for(const p of J.L){const q=o.m.get(p.id);if(q){jOk(p,q);jU(p,q)}if(!q||jRank(p)>=jRank(q)){o.m.set(p.id,p);mem.set(p.id,p)}else{if(q.ok==null)q.ok=p.ok;if(mine.has(p))mem.set(p.id,p)}}
   for(const M of MK.values())if(M.sg&&M.sg.H&&M.sg.st.te>(o.te[M.sym]||0))o.te[M.sym]=M.sg.st.te;
   for(const k in J.te)if(J.te[k]>(o.te[k]||0))o.te[k]=J.te[k];
   J.te=o.te;J.L=jTrim([...mem.values()].filter(p=>jKeep(p,J.clr)));
@@ -1873,7 +1910,7 @@ function jSave(){
 function jTick(){if(J.need||Date.now()-J.savedAt>6e4)jSave()}
 // آخر ترشيح للعملة (الشغال أول)
 function sgPos(sym){const M=MK.get(sym);if(M&&M.sg&&M.sg.st.pos)return M.sg.st.pos;for(let i=J.L.length-1;i>=0;i--){const p=J.L[i];if(p.s===sym&&sgOpen(p))return p}return null}
-function sgLastEnd(sym){for(let i=J.L.length-1;i>=0;i--){const p=J.L[i];if(p.s===sym&&p.ok===1&&!sgOpen(p))return p}return null}
+function sgLastEnd(sym){let o=null;for(const p of J.L)if(p.s===sym&&p.ok===1&&!sgOpen(p)&&(!o||(p.tx||0)>=(o.tx||0)))o=p;return o}
 
 // ===================== تشغيل المحرك لكل عملة =====================
 // H = شموع مغلقة ومؤكدة فقط • تبدأ من REST (لين 48 ساعة ورا، فاللي ترشح والصفحة مقفلة ينحسب بنفس القواعد) ثم تكمل من البث
@@ -1953,10 +1990,13 @@ function sgOn(k,p,x,r){
   if(v){p.x.dk=R?'R':'H';p.x.dn=R?v.nR:v.nH;p.x.eg=+((p.d>0?x.l-c.lo:c.hi-x.h)/(c.hi-c.lo)).toFixed(3)}
   if(r.z){p.x.mv=+r.z.mv.toFixed(2);p.x.v=+r.z.v.toFixed(1)}
   p.bk=serverNow()-p.te>9e4?1:0;whyCtx(p,x);
-  const i=J.L.findIndex(q=>q.id===p.id);if(i>=0){p.ok=J.L[i].ok;J.L[i]=p}else J.L.push(p);
+  const i=J.L.findIndex(q=>q.id===p.id);if(i>=0){p.ok=J.L[i].ok;jU(p,J.L[i]);J.L[i]=p}else J.L.push(p);
   J.ver++;J.need=true;
 }
-function sgChanged(p){J.ver++;J.need=true;const t=p.tx||p.t1||p.tf;if(p.ok===1&&p.st!=='nf'&&serverNow()-t<9e4)notifySig(p,p.st)}
+function sgChanged(p){J.ver++;J.need=true;const t=p.tx||p.t1||p.tf;if(p.ok!==1)return;if(serverNow()-t<9e4)notifySig(p,p.st);else if(p.u===1)LATE.set(p.id,p)}
+// صفقة دخلتها وصار لها شي والصفحة نايمة أو مقفلة: أول ما نلحق نرن عن آخر حالة لها (مرة وحدة)
+const LATE=new Map();
+function lateStep(){if(!LATE.size)return;const n=serverNow();for(const [id,p] of LATE){const M=MK.get(p.s);if(M&&M.running&&!(M.sg.H&&n-M.sg.st.te<15e4))continue;LATE.delete(id);if(p.u===1)notifySig(p,p.st,p.tx||p.t1||p.tf)}}
 
 // ===================== حد 3 صفقات بنفس الوقت =====================
 // ينتظر الدخول = محجوز له مكان • القرار بالترتيب الزمني بعد ما توصل كل العملات لنفس الدقيقة ← نفس النتيجة لو الصفحة مفتوحة أو انحسبت بعدين
@@ -2018,7 +2058,7 @@ function whyCtx(p,x){
 const WY={
   btc0:'BTC تحركت عكس الصفقة',vol0:'حركة قوية بحجم عالي ضدها',near:'قربت من الهدف ثم رجعت',trd:'اتجاه 1H انقلب',imm:'ما تحركت معنا من البداية',chop:'تذبذبت ثم ضربت الستوب',
   btc1:'BTC مشت مع الصفقة',vol1:'حركة قوية بحجم عالي معها',fast:'انطلقت من الدخول بدون نزول يذكر',hard:'قربت من الستوب ثم مشت',calm:'مشت مع الاتجاه بهدوء',
-  flat:'السوق راكد خلال 48 ساعة',nf:'السعر ما رجع لسعر الدخول'
+  flat:'خلصت 48 ساعة بدون هدف ولا ستوب',nf:'السعر ما رجع لسعر الدخول'
 };
 // على صفقات 2026: كم % من الخسارة والربح صارت فيها BTC عكس/مع الصفقة (العملات غير BTC) • imm = خسائر ما تحركت معنا من البداية • a4 = ستوبات رجع السعر بعدها ووصل الهدف خلال 4 س
 const WY_M={btc0:[49,1],btc1:[6,61],imm:51,a4:3};
@@ -2080,8 +2120,8 @@ function sgStat(p,sNow){
   if(p.st==='pend')return {t:'⏳ ينتظر السعر يوصل الدخول'+(sNow?' (باقي '+N(fcd(sgEnd(p)-sNow))+')':''),c:'gold'};
   if(p.st==='in')return {t:'🟢 دخلت — ننتظر هدف 1 أو الستوب',c:'blue'};
   if(p.st==='half')return {t:'🎯 وصلت هدف 1 — الستوب صار على الدخول وننتظر هدف 2',c:'green'};
-  if(p.st==='nf')return {t:'⏹️ ما وصلها السعر — انتهت مدة الدخول',c:'muted'};
-  return p.out==='sl'?{t:'❌ ضربت الستوب',c:'red'}:p.out==='t1'?{t:'✅ وصلت الهدف',c:'green'}:p.out==='t2'?{t:'✅✅ وصلت هدف 1 وهدف 2',c:'green'}:p.out==='be'?{t:'✅ وصلت هدف 1 ثم رجعت للدخول',c:'green'}:p.t1!=null?{t:'✅ وصلت هدف 1 ثم انتهت المدة (48 س)',c:'green'}:{t:'⌛ انتهت المدة (48 س) بدون هدف ولا ستوب',c:'muted'};
+  if(p.st==='nf')return {t:'⏹️ ما وصلها السعر — انتهت مدة الدخول، ينلغي أمرها',c:'muted'};
+  return p.out==='sl'?{t:'❌ ضربت الستوب',c:'red'}:p.out==='t1'?{t:'✅ وصلت الهدف',c:'green'}:p.out==='t2'?{t:'✅✅ وصلت هدف 1 وهدف 2',c:'green'}:p.out==='be'?{t:'✅ وصلت هدف 1 ثم رجعت للدخول',c:'green'}:p.t1!=null?{t:'✅ وصلت هدف 1 ثم خلصت المدة (48 س) — الباقي يتقفل بسعر السوق',c:'green'}:{t:'⌛ خلصت المدة (48 س) — تتقفل بسعر السوق',c:'muted'};
 }
 // الصافي كنسبة من حجم الصفقة
 const sgPc=p=>p.R*sgRk(p);
@@ -2128,10 +2168,10 @@ function csvCell(v){if(v==null)return '';const s=String(v);return /[",\r\n]/.tes
 function jCsv(){
   if(!J.L.length){toast('السجل فاضي');return}
   const ts=x=>x?fdt(new Date(x)):'';
-  const H=['id','time','symbol','model','side','entry','stop','target1','target2','atr','risk_pct','stop_source','target1_source','target2_source','status','result','filled_time','target1_time','end_time','net_pct','computed_later','counted','reason','reason_codes','best_move_pct','worst_move_pct','btc_move_pct','btc_move_atr','exit_volume_x','trend_1h_at_result','target_hit_4h_after','trend_1h','trend_4h','volume_x','divergence_kind','divergence_n','divergence_names','channel_edge','move_5m_atr','move_volume_x','big_move_prob','target1_vs_stop','trend_15m','move_24h_pct','rsi_15m','adx_1h','divergence_against','channel_1h_pos','atr_pct','btc_trend_1h','btc_trend_4h','btc_price','funding_8h_pct','whales_with','flow_with'];
+  const H=['id','time','symbol','model','side','entry','stop','target1','target2','atr','risk_pct','stop_source','target1_source','target2_source','status','result','filled_time','target1_time','end_time','net_pct','computed_later','counted','reason','reason_codes','best_move_pct','worst_move_pct','btc_move_pct','btc_move_atr','exit_volume_x','trend_1h_at_result','target_hit_4h_after','trend_1h','trend_4h','volume_x','divergence_kind','divergence_n','divergence_names','channel_edge','move_5m_atr','move_volume_x','big_move_prob','target1_vs_stop','trend_15m','move_24h_pct','rsi_15m','adx_1h','divergence_against','channel_1h_pos','atr_pct','btc_trend_1h','btc_trend_4h','btc_price','funding_8h_pct','whales_with','flow_with','entered'];
   const L=[H.join(',')];
   const pm=(p,m)=>p.mf==null?'':(m*sgRk(p)).toFixed(3);
-  for(const p of J.L){const x=p.x||{},y=p.y||{};L.push([p.id,ts(p.te),p.s,p.m,p.d>0?'buy':'sell',p.e,p.sl,p.p1,p.p2,p.a,sgRk(p).toFixed(3),p.ss?sgSrc(p.ss):'',p.s1?sgSrc(p.s1):'',p.s2?sgSrc(p.s2):'',p.st,p.out||'',ts(p.tf),ts(p.t1),ts(p.tx),p.R!=null?sgPc(p).toFixed(3):'',p.bk?1:0,p.ok,y.g?WY[y.g[0]]:'',y.g?y.g.join('|'):'',pm(p,p.mf),pm(p,-p.ma),y.bt,y.b,y.v,y.t,y.a4,x.t1,x.t4,x.vr,x.dk||'',x.dn?x.dn.length:'',x.dn?x.dn.join('|'):'',x.eg,x.mv,x.v,x.bm,sgRR(p).toFixed(2),x.t15,x.m24,x.rsi,x.adx,x.dvo,x.c1,x.at,x.b1,x.b4,x.b0,x.fr,x.wh,x.cv].map(csvCell).join(','))}
+  for(const p of J.L){const x=p.x||{},y=p.y||{};L.push([p.id,ts(p.te),p.s,p.m,p.d>0?'buy':'sell',p.e,p.sl,p.p1,p.p2,p.a,sgRk(p).toFixed(3),p.ss?sgSrc(p.ss):'',p.s1?sgSrc(p.s1):'',p.s2?sgSrc(p.s2):'',p.st,p.out||'',ts(p.tf),ts(p.t1),ts(p.tx),p.R!=null?sgPc(p).toFixed(3):'',p.bk?1:0,p.ok,y.g?WY[y.g[0]]:'',y.g?y.g.join('|'):'',pm(p,p.mf),pm(p,-p.ma),y.bt,y.b,y.v,y.t,y.a4,x.t1,x.t4,x.vr,x.dk||'',x.dn?x.dn.length:'',x.dn?x.dn.join('|'):'',x.eg,x.mv,x.v,x.bm,sgRR(p).toFixed(2),x.t15,x.m24,x.rsi,x.adx,x.dvo,x.c1,x.at,x.b1,x.b4,x.b0,x.fr,x.wh,x.cv,p.u===1?'yes':p.u===0?'no':''].map(csvCell).join(','))}
   const blob=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'});
   const d=new Date(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='habib-signals-'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+'.csv';
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('تم تصدير '+J.L.length+' ترشيح');
@@ -2208,8 +2248,8 @@ function bellSound(one){
   try{if(!one&&navigator.vibrate)navigator.vibrate([400,200,400,200,400,200,700])}catch(_){}
 }
 function bellNotify(b,t){
-  if(!G.notif||!document.hidden)return;
-  try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+  if(!G.notif||!NTF_OK||!document.hidden)return;
+  try{if(Notification.permission!=='granted')return;
     const n=new Notification('🔔 حبيب • '+t,{tag:'kfoo-bell-'+b.t});n.onclick=()=>{try{window.focus();bellGo(b.t)}catch(_){}try{n.close()}catch(_){}}}catch(_){}
 }
 function bellGo(t){const b=BL.L.find(q=>String(q.t)===String(t));if(!b||!bellMine(b))return;const s=b.s;if(b.r!=null)bellDel(t);if(s!==G.act)switchSym(s);toChart()}
@@ -2221,7 +2261,7 @@ function renderBells(){
   if(sig!==BL.sig){BL.sig=sig;el.innerHTML=L.map(b=>'<span class="blC"><button data-bgo="'+b.t+'" title="عرض العملة">🔔 <span class="n">'+(b.s===G.act?'':short(b.s)+' ')+fpx(b.p,b.n)+'</span> <span class="n muted" id="bd'+b.t+'"></span></button><button data-bdel="'+b.t+'" title="حذف الجرس" aria-label="حذف الجرس">×</button></span>').join('')}
   let ps=0;
   for(const b of L){const m=MK.get(b.s),e=$('bd'+b.t),off=!m||(!G.radar&&b.s!==G.act);if(off)ps++;const t=off?'⏸':m.price>0?fpct((b.p-m.price)/m.price*100):'';if(e&&e.textContent!==t)e.textContent=t}
-  setHTML('blNote',!L.length?'':(bellMute()?'<span class="gold">👆 المس الصفحة مرة عشان يشتغل صوت الجرس</span>':'يرن والصفحة مفتوحة بس'+(G.wake||!('wakeLock' in navigator)?'':' — شغّل «☀️ إبقاء الشاشة شغالة» تحت الرادار'))+(ps?' • ⏸ الرادار مطفي فما نتابعها':''));
+  setHTML('blNote',!L.length?'':(bellMute()?'<span class="gold">👆 المس الصفحة مرة عشان يشتغل صوت الجرس</span>':'يرن والصفحة مفتوحة بس'+(G.wake||!('wakeLock' in navigator)?'':' — شغّل «☀️ خل الشاشة شغالة» من «جاهز ينبهك؟»'))+(ps?' • ⏸ الرادار مطفي فما نتابعها':''));
 }
 
 // ===================== 🔥 الأكثر حركة: كل عملات Binance Futures =====================
@@ -2328,6 +2368,204 @@ function coinRec(s){
   const w=L.filter(p=>sgPc(p)>0).length,t=L.reduce((a,p)=>a+sgPc(p),0);
   return '<div class="recL">📒 سجل '+nm+' عندك: '+nTrades(L.length)+' • ربح '+N(w)+' وخسر '+N(L.length-w)+' • المجموع '+pTxt(t)+'</div>';
 }
+
+// ===================== «وش أسوي الآن» =====================
+// جوابك على الترشيح: p.u = 1 دخلت • 0 ما دخلت • بدون = ما جاوبت (نعتبرك ما دخلت) • p.ut وقت الجواب • p.rg رنّ وقت ما طلع • p.ak ضغطت «تم»
+// عرض وتنبيه بس: ما يغيّر الترشيح ولا نتيجته
+const minTxt=ms=>{if(ms<12e4)return N(fcd(ms));const m=Math.ceil(ms/6e4);return m===2?'دقيقتين':N(m)+(m<=10?' دقايق':' دقيقة')};
+const lateIn=(p,sNow)=>sNow>=sgEnd(p);// انتهت مدة أمر الدخول
+function doNow(p,sNow){
+  const f=x=>N(fpx(x,edp(p))),e=f(p.e),u=p.u,one=p.p2==null,left=sgEnd(p)-sNow,tm=x=>'<span class="nw">باقي '+minTxt(x)+'</span>';
+  if(p.st==='pend')return u===0?{i:'👀',c:'dM',t:'ما دخلتها — للمتابعة بس',s:'مدة الدخول '+tm(left)}:{i:'⏳',c:'dY',t:u===1?'أمرك عند '+e+' — انتظر السعر يوصله':'حط أمر '+(p.d>0?'شراء':'بيع')+' عند '+e,s:tm(left)+(p.bk?' • ترشحت والصفحة مقفلة':'')};
+  if(p.st==='in'){
+    const late=lateIn(p,sNow),again='أمر عند '+e+' لسا صالح، '+tm(left);
+    if(u===1)return {i:'🟢',c:'dG',t:'أنت داخل — خل الستوب '+f(p.sl)+' والهدف '+f(p.p1),s:one?'اطلع بالكل عند الهدف':'اطلع بنص الكمية عند هدف 1'};
+    if(u===0)return late?{i:'👀',c:'dM',t:'ما دخلتها — لا تلحق السعر',s:'فات وقت الدخول'}:{i:'👀',c:'dM',t:'ما دخلتها',s:again};
+    return {i:'🟢',c:'dB',t:'السعر وصل الدخول — دخلت معها؟',s:'ما دخلت؟ '+(late?'فات وقت الدخول'+(p.bk?' (ترشحت والصفحة مقفلة)':''):again)};
+  }
+  if(p.st==='half')return u===0?{i:'👀',c:'dM',t:'ما دخلتها — وصلت هدف 1',s:'للمتابعة بس'}:{i:'🎯',c:'dG',t:'وصل هدف 1 — انقل الستوب لسعر الدخول '+e,s:u===1?'ونص الكمية طلع عند الهدف':'لو دخلت معها'};
+  // المنتهية: لين تضغط «تم» • اللي ما جاوبت عليها نذكّرك تلغي أمرها ساعتين بس
+  const ago=sNow-p.tx;if(u===0||p.ak||ago>864e5||(u!==1&&ago>72e5))return null;
+  if(p.st==='nf')return {i:'✋',c:'dR',t:'انتهى الوقت — الغِ الأمر من Binance',s:u===1?'لو انفذ أمرك قبلها: الستوب '+f(p.sl)+' والهدف '+f(p.p1):'لو حطيت أمر',ak:1};
+  if(p.out==='to')return {i:'🕐',c:'dB',t:'خلصت المدة — '+(p.t1!=null?'اقفل الباقي':'اقفلها')+' بسعر السوق',s:u===1?'مرّت 48 ساعة':'لو دخلت معها',ak:1};
+  if(u!==1)return null;
+  return p.out==='sl'?{i:'⛔',c:'dR',t:'ضرب الستوب — تأكد إنها تقفلت في Binance',s:'',ak:1}:p.out==='be'?{i:'↩️',c:'dB',t:'رجع لسعر الدخول — تأكد إن الباقي تقفل',s:'هدف 1 وصلته قبلها',ak:1}:{i:'✅',c:'dG',t:'وصل '+(one?'الهدف — اطلع بالكل':'هدف 2 — اطلع بالباقي'),s:'',ak:1};
+}
+function doHTML(p,sNow){
+  const o=doNow(p,sNow);if(!o)return '';const id=esc(p.id),op=sgOpen(p);
+  return '<div class="doN '+o.c+'"><span class="doI">'+o.i+'</span><div><b>'+o.t+'</b>'+(o.s?'<span class="doS">'+o.s+'</span>':'')+'</div>'+(o.ak?'<button class="btn2 sm" data-ack="'+id+'">✓ تم</button>':op&&p.u!=null?'<button class="btn2 sm" data-use="" data-id="'+id+'" title="غيّر جوابك">تغيير</button>':'')+'</div>'
+    +(op&&p.u==null?'<div class="doB"><button class="btn2 yes" data-use="1" data-id="'+id+'">'+(p.st==='pend'?'✓ حطيت الأمر':'✓ دخلت')+'</button><button class="btn2" data-use="0" data-id="'+id+'">ما دخلت</button></div>':'');
+}
+function useSet(id,v){
+  const p=J.L.find(q=>q.id===id);if(!p)return;p.u=v===''?null:+v;p.ut=Date.now();J.ver++;J.need=true;ensureAudio();jSave();
+  if(p.u===0)dismissAlerts(p.s);
+  toast(p.u===1?'تمام — بننبهك لستوبها وهدفها حتى وقت السكوت':p.u===0?'تمام — ما نرن عليها':'اختر من جديد');tapAt=0;reRender();
+}
+function ackSet(id){const p=J.L.find(q=>q.id===id);if(!p)return;p.ak=1;J.ver++;J.need=true;jSave();tapAt=0;reRender()}
+
+// ===================== «فات القطار؟» =====================
+// لو دخلت بسعر السوق الآن: كم تربح لين هدف 1 وكم تخسر عند الستوب من كل 100$ (بنفس رسوم الصفحة) • bad = هدف 1 صار أقرب من مرة ونص الستوب
+function trainOf(p,px){
+  const f=feeNow(),mk=f.maker/100,tk=(f.taker+SG.slip)/100,d=p.d,rk=sgRk(p),o={w0:sgNet(p,p.p1,0)*rk,l0:sgNet(p,p.sl,1)*rk};if(!(px>0))return o;
+  const net=(x,k)=>(d*(x-px)-px*tk-x*k)/px*100,up=d*(p.p1-px),dn=d*(px-p.sl);
+  return Object.assign(o,{w:net(p.p1,mk),l:net(p.sl,tk),far:d*(px-p.e)/p.e*100,past:up<=0,bad:up<1.5*dn});
+}
+const usd1=x=>N('$'+Math.abs(x).toFixed(1));
+function trainHTML(p,A){
+  const o=trainOf(p,A.price),one=p.p2==null,late=p.st!=='pend'&&lateIn(p,A.sNow);
+  // داخل فيها أو السعر عند الدخول: الأرقام الأصلية بس
+  if(p.u===1||p.st==='half'||o.w==null||(o.far<=0.05&&!late))
+    return '<div class="trn">💵 من كل '+N('$100')+': '+(one?'الهدف':'هدف 1')+' <b class="green">'+N('+$'+o.w0.toFixed(1))+'</b>'+(one?'':' • الهدفين <b class="green">'+N('+$'+(sgOuts(p).t2*sgRk(p)).toFixed(1))+'</b>')+' • الستوب <b class="red">'+N('−$'+Math.abs(o.l0).toFixed(1))+'</b> <span class="muted">بعد الرسوم</span></div>';
+  const no=late?'فات وقت الدخول — لا تلحقها':o.past?'السعر عدّى الهدف — لا تلحقها':o.bad?'لا تلحقها':'';
+  return '<div class="trn'+(no?' bad':'')+'"><div>🚆 <b>فات القطار؟</b> لو دخلت الآن '+N(fpx(A.price,edp(p)))+' بدل '+N(fpx(p.e,edp(p)))+' <span class="muted">(من كل '+N('$100')+(one?'':' لين هدف 1')+')</span></div>'
+    +(o.past?'':'<div class="trR"><span>'+(o.w>=0?'تربح <b class="green">':'تخسر حتى عند الهدف <b class="red">')+usd1(o.w)+'</b> <span class="muted">بدل '+usd1(o.w0)+'</span></span><span>تخسر <b class="red">'+usd1(o.l)+'</b> <span class="muted">بدل '+usd1(o.l0)+'</span></span></div>')
+    +(no?'<b class="red">🚫 '+no+'</b>'+(late||o.past?'':' <span class="muted">— الأمر عند الدخول بس</span>'):'<span class="gold">لسا ما فات، بس الأمر عند الدخول أربح لك</span>')+'</div>';
+}
+
+// ===================== وش اللي يرن =====================
+// b شراء • s بيع • A V P النماذج • q وقت السكوت من a لين z (ساعة جهازك)
+const RKEY='kfoo.card.ring',hrOk=x=>Number.isInteger(x)&&x>=0&&x<=23;
+const RG=(o=>({b:o.b===0?0:1,s:o.s===0?0:1,A:o.A===0?0:1,V:o.V===0?0:1,P:o.P===0?0:1,q:o.q===1?1:0,a:hrOk(o.a)?o.a:0,z:hrOk(o.z)?o.z:7}))(lsObj(RKEY));
+const RG_K=['b','s','A','V','P'];
+const rgSave=()=>lsSet(RKEY,JSON.stringify(RG));
+const hrTxt=h=>N(h%12||12)+' '+(h<4?'بالليل':h<6?'الفجر':h<12?'الصبح':h<15?'الظهر':h<18?'العصر':h<19?'المغرب':'بالليل');
+function quietNow(){if(!RG.q||RG.a===RG.z)return false;const h=new Date().getHours();return RG.a<RG.z?h>=RG.a&&h<RG.z:h>=RG.a||h<RG.z}
+const ringOk=p=>!!((p.d>0?RG.b:RG.s)&&RG[p.m]&&!quietNow());
+// صفقتك اللي قلت «دخلت» ترن دايم • اللي رنّت وقت ما طلعت تكمل ترن بباقي خطواتها • غيرها على اختيارك
+function rings(p,k){if(p.u===1)return true;if(!G.sound||p.u===0)return false;return k!=='new'&&p.rg===1?true:ringOk(p)}
+function ringSet(k){if(!RG_K.includes(k))return;RG[k]=RG[k]?0:1;rgSave();renderReady()}
+
+// ===================== الأصوات: كل حدث له نغمة واهتزاز =====================
+// [الموجة، العلو، النغمات [متى، التردد، الطول]، الاهتزاز]
+const SND={
+  new1:['sine',.25,[[0,660,.16],[.18,880,.16]],[120,80,120]],
+  'new-1':['sine',.25,[[0,660,.16],[.18,440,.16]],[320]],
+  in:['triangle',.35,[[0,988,.4]],[60]],
+  half:['sine',.28,[[0,784,.12],[.14,988,.12],[.28,1175,.3]],[60,50,60,50,250]],
+  tp:['sine',.28,[[0,784,.12],[.14,988,.12],[.28,1175,.12],[.42,1568,.12],[.56,2093,.35]],[60,50,60,50,60,50,60,50,350]],
+  be:['triangle',.32,[[0,784,.2],[.24,523,.35]],[150,100,350]],
+  sl:['sawtooth',.16,[[0,330,.3],[.34,247,.3],[.68,165,.55]],[700,150,700]],
+  nf:['square',.12,[[0,392,.12],[.2,392,.12],[.4,392,.12],[.9,392,.12],[1.1,392,.12],[1.3,392,.12]],[200,120,200,120,200]],
+  to:['square',.12,[[0,880,.13],[.16,587,.13],[.32,880,.13],[.48,587,.13],[.64,880,.13],[.8,587,.13]],[350,120,350,120,350]]
+};
+const SND_NM={new1:'ترشيح شراء','new-1':'ترشيح بيع',in:'وصل الدخول',nf:'الغِ الأمر',half:'هدف 1',tp:'الهدف الأخير',be:'رجع للدخول',sl:'الستوب',to:'خلصت المدة'};
+const sndKey=(p,k)=>k==='new'?'new'+p.d:k==='done'?(p.out==='sl'||p.out==='be'||p.out==='to'?p.out:'tp'):k;
+let sndEnd=0;
+// حدثين مع بعض: الثاني ينتظر الأول يخلص
+function playSnd(key){
+  const s=SND[key];if(!s)return;const now=Date.now(),wait=Math.max(0,sndEnd-now),L=s[2],len=(L[L.length-1][0]+L[L.length-1][2])*1000;if(wait>20000)return;sndEnd=now+wait+len+350;
+  try{ensureAudio();const x=G.actx;if(x){const t0=x.currentTime+.02+wait/1000;for(const [q,f,n] of L){const o=x.createOscillator(),g=x.createGain(),t=t0+q;o.type=s[0];o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(s[1],t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n);o.connect(g);g.connect(x.destination);o.start(t);o.stop(t+n+.01)}}}catch(_){}
+  const vib=()=>{try{if(navigator.vibrate)navigator.vibrate(s[3])}catch(_){}};if(wait)setTimeout(vib,wait);else vib();
+}
+
+// ===================== «جاهز ينبهك؟» =====================
+// نومة = الصفحة وقفت أكثر من دقيقة ونص وهي مفتوحة (الشاشة طفت أو المتصفح جمّدها) • c = كانت مقفلة
+const AKEY='kfoo.card.alive',SLP={L:null,at:0},NTF_OK=(()=>{try{return 'Notification' in window&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')}catch(_){return false}})();
+(()=>{const a=+lsRaw(AKEY)||0,g=T0-a;if(a>0&&g>9e4&&g<864e5)SLP.L={a,b:T0,c:1}})();
+function sleepNote(a,b){if(a>0&&b-a>9e4)SLP.L={a,b,c:0}}
+function aliveTick(now){if(now-SLP.at<3e4)return;SLP.at=now;try{localStorage.setItem(AKEY,String(now))}catch(_){}}
+const hmL=x=>{const d=new Date(x);return N(d.getHours()+':'+p2(d.getMinutes()))};
+// عملات شغالة بس ما توصل بياناتها
+function deadSyms(now){const a=[];for(const m of MK.values())if(m.running&&now-Math.max(m.mktAt,m.startedAt)>C.deadMs*2)a.push(m.sym);return a}
+function readyRows(now){
+  const R=[],w='wakeLock' in navigator,open=!!(G.wsMkt&&G.wsMkt.readyState===1),n=allSyms().length,dead=deadSyms(now),run=[...MK.values()].filter(m=>m.running),ok=run.filter(m=>m.A&&m.A.ready).length;
+  const snd=G.sound&&G.actx&&G.actx.state==='running';
+  R.push({k:'snd',ok:snd?1:0,t:!G.sound?'🔕 الصوت مطفي':snd?'🔊 الصوت شغال':'👆 المس الصفحة مرة عشان يشتغل الصوت',b:['soundBtn',G.sound?'طفّه':'شغّل الصوت'],s:G.sound?'المس الصفحة مرة':'الصوت مطفي',c:G.sound?'المس هنا':'مطفي'});
+  R.push(!open?{k:'net',ok:0,t:'📡 البث مقطوع — نعيد الاتصال',s:'البث مقطوع',c:'مقطوع'}:dead.length?{k:'net',ok:0,t:'📡 ما توصل بيانات '+N(dead.slice(0,4).map(short).join(' '))+(dead.length>4?' وغيرها':''),s:'بيانات ناقصة',c:'ناقص'}:ok<(G.radar?n:1)?{k:'net',ok:2,t:'📡 نحمّل العملات '+N(ok+'/'+(G.radar?n:1)),s:'جاري التحميل'}:{k:'net',ok:1,t:'📡 البيانات توصل'+(G.radar?'':' — '+N(short(G.act))+' بس (الرادار موقف)')});
+  const z=SLP.L,old=!z||now-z.b>12*36e5,sl=!old&&!z.c&&!(G.wakeLock&&G.wkAt>z.b);
+  R.push({k:'slp',ok:sl?0:1,t:sl?'😴 الصفحة نامت من '+hmL(z.a)+' لين '+hmL(z.b):'😴 الصفحة صاحية'+(old?'':' <span class="muted">('+(z.c?'كانت مقفلة':'نامت')+' '+hmL(z.a)+' لين '+hmL(z.b)+')</span>'),b:w?['wakeBtn',G.wake?(G.wakeLock?'☀️ الشاشة تبقى شغالة ✓':'☀️ ينتظر الصفحة'):'☀️ خل الشاشة شغالة']:null,s:'الصفحة نامت',c:'نامت'});
+  if(NTF_OK)R.push({k:'ntf',ok:3,t:'🖥️ إشعار الكمبيوتر',b:['notifBtn',G.notif?'شغال ✓':'مطفي']});
+  return R;
+}
+function renderReady(){
+  if(!$('rdyRows'))return;const now=Date.now(),R=readyRows(now),bad=R.find(r=>r.ok===0),wt=R.find(r=>r.ok===2),q=quietNow();
+  setHTML('rdChip','🔔 '+(bad?'<span class="red">✗ '+bad.c+'</span>':wt?'<span class="gold">…</span>':'<span class="green">✓</span>'));
+  setHTML('dgRd',bad?'<b class="red">✗ '+bad.s+'</b>':wt?'<span class="gold">'+wt.s+'</span>':q?'<span class="blue">🌙 ساكت لين '+hrTxt(RG.z)+'</span>':'<b class="green">✓ جاهز</b>');
+  if(!secOpen('secRd')||tapHeld())return;
+  setHTML('rdyRows',R.map(r=>'<div class="rdR"><span>'+r.t+'</span>'+(r.b?'<button class="btn2 sm" id="'+r.b[0]+'">'+r.b[1]+'</button>':'')+(r.ok===3?'':'<b class="'+(r.ok===1?'green':r.ok===0?'red':'gold')+'">'+(r.ok===1?'✓':r.ok===0?'✗':'…')+'</b>')+'</div>').join(''));
+  const nm={b:'شراء',s:'بيع',A:SG_IC.A+' ارتداد القناة',V:SG_IC.V+' شمعة حجم',P:SG_IC.P+' بداية انفجار'};
+  setHTML('rgChips',RG_K.map(k=>'<button class="chp'+(RG[k]?' on':'')+'" data-rg="'+k+'" aria-pressed="'+!!RG[k]+'">'+nm[k]+'</button>').join('')+'<button class="chp nt'+(RG.q?' on':'')+'" id="qBtn" aria-pressed="'+!!RG.q+'">🌙 '+(RG.q?'ساكت من '+hrTxt(RG.a)+' لين '+hrTxt(RG.z):'وقت السكوت: ما فيه')+'</button>');
+  const el=$('qSel');if(el&&el.hidden!==!RG.q)el.hidden=!RG.q;
+}
+function readyInit(){
+  const o=Array.from({length:24},(_,h)=>'<option value="'+h+'">'+stripTags(hrTxt(h))+'</option>').join('');
+  for(const [id,k] of [['qA','a'],['qZ','z']]){const el=$(id);el.innerHTML=o;el.value=String(RG[k]);
+    el.addEventListener('change',()=>{const v=+el.value;if(!hrOk(v))return;if(v===RG[k==='a'?'z':'a']){toast('البداية والنهاية نفس الساعة');el.value=String(RG[k]);return}RG[k]=v;rgSave();renderReady()})}
+  setHTML('foot','الأرقام من Binance Futures. بالقياس من '+N('2021')+' القواعد خسرت بالمتوسط '+N(Math.abs(YR_AVG).toFixed(2)+'%')+' بكل صفقة بعد الرسوم — مو وعد بالربح.');
+  setHTML('sndT',Object.keys(SND_NM).map(k=>'<button class="chp" data-snd="'+k+'">▶ '+SND_NM[k]+'</button>').join(''));
+}
+
+// ===================== آخر اللي صار بعملاتك =====================
+// أحداث السوق: mv حركة قوية • wh حيتان • lq تصفيات • fl مستوى انكسر (بعد إغلاق 15m) • خطوات الترشيحات من السجل نفسه
+// {t الوقت، s العملة، k النوع، d الاتجاه، p السعر وقتها، v سعر المستوى}
+const EKEY='kfoo.card.ev',EV={L:[],ver:0,sv:0,need:false,at:0,open:false,n:C.evN,fl:{},wh:{},key:'',rows:[]};
+const EV_CD={mv:12e5,wh:18e5,lq:6e5,fl:36e5},EV_T={mv:1,wh:1,lq:1,fl:1};
+function evLoad(){try{const a=JSON.parse(lsGet(EKEY,'[]'));if(Array.isArray(a))EV.L=a.filter(e=>e&&typeof e==='object'&&EV_T[e.k]&&/^[A-Z0-9]{1,30}USDT$/.test(e.s)&&e.t>0&&(e.d===1||e.d===-1)&&(e.p==null||e.p>0)).slice(0,C.evMax)}catch(_){}}
+function evAdd(e){
+  if(EV.L.some(x=>x.s===e.s&&x.k===e.k&&x.d===e.d&&Math.abs(e.t-x.t)<EV_CD[e.k]))return;
+  EV.L.push(e);EV.L.sort((a,b)=>b.t-a.t);if(EV.L.length>C.evMax)EV.L.length=C.evMax;EV.ver++;EV.need=true;
+}
+// سعر العملة بإغلاق الدقيقة اللي قبل t (أو أقرب 5 دقايق)
+function pxAt(s,t){const M=MK.get(s),H=M&&M.sg&&M.sg.H;if(!H||!(t>0))return null;const e=Math.floor(t/6e4)*6e4,i=sgIdx(H.m1,e);if(i>=0&&H.m1[i].T===e-1)return H.m1[i].c;const j=k5At(H,t);return j==null?null:H.k5[j].c}
+// مستوى قوي انكسر بإغلاق شمعة 15m: قبلها السعر كان بالجهة الثانية منه • هامش 0.1 ATR عشان ما تنحسب لمسة
+function flipOf(x){
+  const k=x.k,n=k.length-1,c=x.c,b=.1*x.a;let o=null;
+  for(const z of sgLv(x)){
+    if(z.w<SG.tw||z.ch)continue;const at=v=>v>z.hi+b?1:v<z.lo-b?-1:0,d=at(c);if(!d)continue;
+    let i=n-1;while(i>=0&&!at(k[i].c))i--;if(i<0||at(k[i].c)===d)continue;
+    if(!o||z.w>o.w)o={d,w:z.w,v:d>0?z.hi:z.lo};
+  }
+  return o;
+}
+function evStep(now){
+  if(now-EV.at<1000)return;EV.at=now;const sNow=serverNow();let one=false;
+  for(const m of MK.values()){
+    const A=m.A,s=m.sym;if(!m.running||!A||A.price==null)continue;
+    if(A.mv&&A.ready)evAdd({t:A.mv.te,s,k:'mv',d:A.mv.d,p:pxAt(s,A.mv.te)||A.price});
+    const w=A.whales,wd=w&&w.thr!=null&&w.nB+w.nS>=2&&Math.abs(w.imb)>=.5?(w.imb>0?1:-1):0;
+    if(wd&&wd!==EV.wh[s])evAdd({t:sNow,s,k:'wh',d:wd,p:A.price});EV.wh[s]=wd;
+    const q=A.liq;if(q&&(q.longCascade||q.shortCascade))evAdd({t:sNow,s,k:'lq',d:q.longCascade?-1:1,p:A.price});
+    // عملة وحدة بكل دورة (حساب المستويات ثقيل شوي)
+    const x=A.row;if(!one&&A.ready&&x&&EV.fl[s]!==x.te){EV.fl[s]=x.te;one=true;if(sNow-x.te<12e5){const f=flipOf(x);if(f)evAdd({t:x.te,s,k:'fl',d:f.d,p:x.c,v:f.v})}}
+  }
+  if(EV.need&&now-EV.sv>5000){EV.need=false;EV.sv=now;lsSet(EKEY,JSON.stringify(EV.L))}
+}
+// كل الأحداث آخر 24 ساعة، الأحدث أول
+function evRows(){
+  const n=serverNow(),key=[EV.ver,J.ver,Math.floor(n/6e4),G.list.join()].join('|');if(key===EV.key)return EV.rows;EV.key=key;
+  const R=EV.L.filter(e=>n-e.t<864e5&&G.list.includes(e.s));
+  for(const p of J.L){
+    if(p.ok!==1||!G.list.includes(p.s)||(!sgOpen(p)&&n-p.tx>864e5))continue;const a=(q,t,x)=>{if(t!=null&&n-t<864e5)R.push({t,s:p.s,k:'tr',q,d:p.d,p:x,r:p})};
+    a('new',p.te,p.e);a('in',p.tf,p.e);if(p.p2!=null)a('half',p.t1,p.p1);
+    if(p.st==='nf')a('nf',p.tx,pxAt(p.s,p.tx));else if(p.st==='done')a('done',p.tx,p.out==='sl'?p.sl:p.out==='t1'?p.p1:p.out==='t2'?p.p2:p.out==='be'?p.e:pxAt(p.s,p.tx));
+  }
+  return EV.rows=R.sort((a,b)=>b.t-a.t);
+}
+const evPx=(s,v)=>{const M=MK.get(s);return N(M?inM(M,()=>fp(v)):String(v))};
+function evTxt(e){
+  const u=e.d>0;
+  if(e.k==='mv')return ['🔥','حركة قوية '+(u?'فوق':'تحت')];
+  if(e.k==='wh')return ['🐋','حيتان '+(u?'تشتري':'تبيع')];
+  if(e.k==='lq')return ['💥','تصفيات '+(u?'شورت':'لونق')+' قوية'];
+  if(e.k==='fl')return ['🧱',u?'مقاومة '+evPx(e.s,e.v)+' انكسرت وصارت دعم':'دعم '+evPx(e.s,e.v)+' انكسر وصار مقاومة'];
+  const p=e.r;return [e.q==='new'?SG_IC[p.m]:{in:'🟢',half:'🎯',nf:'✋'}[e.q]||{sl:'⛔',be:'↩️',to:'🕐'}[p.out]||'✅',(u?'شراء':'بيع')+' — '+(e.q==='new'?'ترشيح عند '+N(fpx(p.e,edp(p))):{in:'وصلت الدخول',half:'وصلت هدف 1',nf:'ما وصلها السعر'}[e.q]||{sl:'ضربت الستوب',t1:'وصلت الهدف',t2:'وصلت هدف 2',be:'رجعت للدخول بعد هدف 1',to:'خلصت المدة'}[p.out])];
+}
+function evRow(e){
+  const M=MK.get(e.s),px=M&&M.price,c=e.p>0&&px>0?(px/e.p-1)*100:null,[i,t]=evTxt(e);
+  return '<button class="evR" data-go2="'+e.s+'" title="اضغط لعرض العملة"><span class="muted n">'+ptHM(e.t)+'</span><span class="evX">'+i+' <b class="n">'+short(e.s)+'</b> '+t+'</span>'+(c==null?'':'<b class="n '+(c>=0?'green':'red')+'">'+fpct(c,1)+'</b>')+'</button>';
+}
+// سطر واحد (آخر حدث)، ولما تفتحه آخر 3 • اللي تحت إصبعك ما نبدّله
+function renderEv(){
+  const el=$('evBar');if(!el||tapHeld())return;const R=evRows(),o=EV.open,n=o?EV.n:1,no='<div class="muted evN">🕘 آخر اللي صار بعملاتك: ما فيه شي قوي للحين</div>',
+    tg='<button class="evT" id="evT" aria-expanded="'+o+'" title="آخر اللي صار بعملاتك">'+(o?'إخفاء ▴':'المزيد ▾')+'</button>';
+  setHTML('evBar',!R.length?no:!o?'<div class="evC">'+evRow(R[0])+(R.length>1?tg:'')+'</div>'
+    :'<div class="evH"><b>🕘 آخر اللي صار بعملاتك</b>'+tg+'</div>'+R.slice(0,n).map(evRow).join('')+'<div class="evH"><span class="muted">النسبة = كم مشى السعر بعدها</span>'+(R.length>n?'<button class="evT" id="evMore">أقدم ▾</button>':'')+'</div>');
+}
+
+// ===================== القياس من 2021 =====================
+// نفس القواعد على نفس الـ12 عملة (3 صفقات كحد أقصى، بعد الرسوم): مجموع كل سنة بالدولار لو حجم كل صفقة 100$ • انقاست خارج الصفحة على شموع Binance Futures
+const YR_M={n:5671,sum:-1193,y:[[2021,-118],[2022,-69],[2023,-279],[2024,-385],[2025,-319],[2026,-23]]};
+const YR_AVG=YR_M.sum/YR_M.n;// % من حجم الصفقة
 
 // ===================== العرض (العملة المعروضة) =====================
 let rafP=0;
@@ -2449,12 +2687,8 @@ const srcTxt=s=>s?'<span class="muted srcL">'+s+'</span>':'';
 function tgtRow(cls,lb,px,dp,p,done){return '<div class="tgt '+cls+(done?' tDone':'')+' cp" data-cp="'+px.toFixed(dp)+'" role="button" tabindex="0" title="اضغط للنسخ"><span>'+lb+'</span><b class="n">'+fpx(px,dp)+'</b><b class="n tp '+(px===p.e?'muted':p.d*(px-p.e)>0?'green':'red')+'">'+(px===p.e?'':fpct(p.d*(px-p.e)/p.e*100))+'</b></div>'}
 // ثبتت أرقامه لحظة ترشيحه: ما تتغير ولا يختفي لين الهدف أو الستوب
 function posPanel(p,A){
-  const d=p.d,dp=edp(p),px=A.price,sNow=A.sNow,o=sgOuts(p),rk=sgRk(p),Rt=x=>N(fpct(x*rk)),one=p.p2==null,half=p.st==='half';
-  let h='';
-  if(p.st==='pend'){const left=sgEnd(p)-sNow;h+='<div class="stp gold">⏳ حط أمر معلّق (Limit) عند سعر الدخول — صالح '+N(fcd(left))+' <span class="muted">وبعدها ينلغي الترشيح لو ما وصله السعر</span></div>'}
-  else{const st=sgStat(p);h+='<div class="stp '+st.c+'">'+st.t+' <span class="muted">• وصل الدخول '+ptAt(p.tf)+(half?' • هدف 1 '+ptAt(p.t1):'')+'</span></div>'}
-  if(p.bk)h+='<div class="warn" style="margin:6px 0">🕐 ترشحت والصفحة مقفلة'+(p.st==='pend'?'':' — فات وقت دخولها، للمتابعة بس')+'</div>';
-  else if(p.st!=='pend')h+='<div class="muted">ما دخلت معها؟ لا تلحق السعر — انتظر الترشيح الجاي.</div>';
+  const d=p.d,dp=edp(p),px=A.price,sNow=A.sNow,rk=sgRk(p),one=p.p2==null,half=p.st==='half';
+  let h=doHTML(p,sNow);
   h+=tgtRow('tE','الدخول'+(px!=null&&p.st==='pend'?srcTxt('السعر الآن يبعد '+N(fpct((px-p.e)/p.e*100))):''),p.e,dp,p)
     +tgtRow('t1','🎯 '+(one?'الهدف — اطلع بالكل':'هدف 1 — اطلع بنص الكمية')+srcTxt('قبل '+sgSrc(p.s1)),p.p1,dp,p,p.t1!=null)
     +(one?'':tgtRow('t2','🎯 هدف 2 — الباقي'+srcTxt('قبل '+sgSrc(p.s2)),p.p2,dp,p,p.out==='t2'))
@@ -2465,7 +2699,7 @@ function posPanel(p,A){
       +'<div class="pbar"><div class="mk" style="right:'+rt(p.e)+'"><span>الدخول</span></div>'+(one?'':'<div class="mk" style="right:'+rt(p.p1)+'"><span>هدف 1</span></div>')+'<div class="now" style="right:'+rt(px)+'" title="السعر الآن"></div></div>'
       +'<div style="display:flex;justify-content:space-between" class="muted"><span>🎯 '+(one?'الهدف':'هدف 2')+'</span><span>⛔ الستوب</span></div>';
   }
-  h+='<div class="muted">النتيجة بعد الرسوم: ستوب '+Rt(o.sl)+(one?' • الهدف '+Rt(o.t1):' • هدف 1 ثم رجوع '+Rt(o.be)+' • الهدفين '+Rt(o.t2))+' <span class="muted">(من حجم الصفقة، بدون رافعة)</span></div>';
+  h+=trainHTML(p,A);
   h+='<div class="why">💡 '+sgWhy(p)+'</div>';
   return h+(p.st==='pend'||!p.bk?sizeLine(p):'');
 }
@@ -2512,11 +2746,12 @@ function renderDecision(A){
   let dec,why,plan='';
   if(p){
     dec=(p.st==='pend'?'✅ ':'🔒 ')+sideL(p.d)+' <span class="mIc">'+SG_IC[p.m]+' '+SG_NM[p.m]+'</span>';
-    why='ترشحت '+ptAt(p.te)+' (قبل '+fspanP(sNow-p.te)+') • الأرقام ثابتة وتبقى لين الهدف أو الستوب';
-    plan=posPanel(p,A);
+    why='ترشحت '+ptAt(p.te)+(p.bk?' 🕐':'')+' (قبل '+fspanP(sNow-p.te)+')'+(p.tf==null?' • الأرقام ثابتة وتبقى لين الهدف أو الستوب':' • وصل الدخول '+ptAt(p.tf)+(p.t1!=null?' • هدف 1 '+ptAt(p.t1):'')+' • تخلص مدتها '+ptAt(Math.floor(p.tf/6e4)*6e4+SG.maxMin*6e4));
+    // الترشيح اللي قبلها لسا يبي منك شي (الغِ الأمر مثلاً)
+    const e=sgLastEnd(S.sym),q=e&&e.te<p.te&&e.u===1?doHTML(e,sNow):'';plan=(q?'<div class="muted">الصفقة اللي قبلها:</div>'+q:'')+posPanel(p,A);
   }else{
     dec='<span class="gold">⏸️ ما فيه ترشيح الآن</span>';why=A.price==null?'بانتظار أول سعر...':whyNone(A);
-    const e=sgLastEnd(S.sym);if(e&&sNow-e.tx<864e5){const st=sgStat(e);plan='<div class="info">آخر ترشيح: '+sideS(e.d)+' '+SG_IC[e.m]+' '+ptAt(e.te)+' ← <span class="'+st.c+'">'+st.t+'</span>'+(e.R!=null?' '+pTxt(sgPc(e)):'')+whyLine(e)+'</div>'}
+    const e=sgLastEnd(S.sym);if(e&&sNow-e.tx<864e5){const st=sgStat(e);plan=doHTML(e,sNow)+'<div class="info">آخر ترشيح: '+sideS(e.d)+' '+SG_IC[e.m]+' '+ptAt(e.te)+' ← <span class="'+st.c+'">'+st.t+'</span>'+(e.R!=null?' '+pTxt(sgPc(e)):'')+whyLine(e)+'</div>'}
   }
   setHTML('decision',dec);setHTML('decWhy',why);if(!tapHeld())setHTML('plan',plan);
   setHTML('recLine',coinRec(S.sym));setHTML('lnkBox',linkRow(S.sym));
@@ -2527,7 +2762,7 @@ function renderDecision(A){
     setHTML('gates',L.map(g=>'<li><span class="'+(g.ok?'ok':'no')+'">'+(g.ok?'✓ ':'✗ ')+g.t+'</span><b>'+g.v+'</b></li>').join('')
       +'<li><span>📊 حجم آخر شمعة '+tfN('15m')+' (نحتاج '+N('≥ ×'+SG.vr)+' وجسم '+N('≥ '+SG.body+' ATR')+' مع الاتجاه)</span><b>'+N('×'+c.vr.toFixed(1))+' • '+N((c.body>=0?'+':'')+c.body.toFixed(1)+' ATR')+'</b></li>')}
   else{setHTML('gateChips','');setHTML('gates','')}
-  setHTML('dirBox',dirBoxHTML(A));setHTML('expBox',boomHTML(A));setHTML('bounceBox',srHTML(A));
+  setHTML('dirBox',dirBoxHTML(A));setHTML('expBox',boomHTML(A));setHTML('bounceBox',srBar(A));
   const wl=eventHTML(A);setHTML('evLine',wl);setHTML('dvLine',dvLineHTML(A));setHTML('chRow',chRowHTML(A));
 }
 function dirBoxHTML(A){
@@ -2546,19 +2781,18 @@ function boomHTML(A){
   const w=[b.tm?'وقت افتتاح أمريكا':'',b.vol?'حجم عالي '+N('×'+b.vr.toFixed(1)):'',b.sq?'بولنجر ضيق':''].filter(Boolean);
   return h+'<br><span class="muted">'+(w.length?w.join(' + ')+' • ':'')+'يقول الحجم مو الاتجاه</span>';
 }
-function srHTML(A){
-  let h='<b>📍 أقرب دعم ومقاومة قوية</b><br>';const z=A.sr,p=A.price;
-  if(!z||p==null)return h+'<span class="muted">بانتظار الشموع</span>';
-  const f=(x,e)=>zPx(x)+' <span class="muted">'+N(fpct((e-p)/p*100))+' • '+sgSrc(x.s)+'</span>';
-  if(z.cur.length)h+='<span class="gold">السعر عند:</span> '+zPx(z.cur[0])+' <span class="muted">'+sgSrc(z.cur[0].s)+'</span><br>';
-  return h+'<span class="red">▲</span> '+(z.up.length?f(z.up[0],z.up[0].lo):'<span class="muted">ما فيه مقاومة قوية فوق</span>')+'<br><span class="green">▼</span> '+(z.dn.length?f(z.dn[0],z.dn[0].hi):'<span class="muted">ما فيه دعم قوي تحت</span>');
+// السعر بين أقرب مقاومة (يمين) وأقرب دعم (يسار): الأقوى والمتوسط من إغلاق 15m • الصيغة ما تقول اشتر أو بع
+function srBar(A){
+  const z=A.sr,p=A.price;if(!z||p==null)return '<b>📍 السعر بين الدعم والمقاومة</b><br><span class="muted">بانتظار الشموع</span>';
+  const u=z.up[0],d=z.dn[0],c=z.cur[0],hi=u?u.lo:null,lo=d?d.hi:null,at=hi!=null&&lo!=null?clamp((hi-p)/(hi-lo),0,1):hi!=null?.12:lo!=null?.88:.5;
+  const side=(x,v,t,k,no)=>'<div class="'+k+'">'+(x?t+' '+N(fp(v))+(x.w>=SG.tw?' 💪':'')+'<br>'+N(fpct((v-p)/p*100)):'<span class="muted">'+no+'</span>')+'</div>';
+  return '<b>📍 السعر بين الدعم والمقاومة</b>'+(c?'<br><span class="gold">السعر الآن داخل منطقة <span class="nw">'+zPx(c)+'</span></span>':'')
+    +'<div class="srb"><i style="right:'+(at*100).toFixed(1)+'%" title="السعر الآن"></i></div><div class="srL">'+side(u,hi,'مقاومة','red','ما فيه مقاومة قوية فوق')+side(d,lo,'دعم','green','ما فيه دعم قوي تحت')+'</div>';
 }
-// اللي يصير الآن: حركة قوية بحجم عالي • حيتان • موجة تصفيات
+// حركة قوية بحجم عالي الآن، وليش ما ترشحت • (الحيتان والتصفيات في «آخر اللي صار بعملاتك»)
 function eventHTML(A){
-  const L=[],m=A.mv,w=A.whales,q=A.liq;
+  const L=[],m=A.mv;
   if(m){const y={trend:'عكس اتجاه 1H أو 4H',wk:'سبت أو أحد',plan:'بداية الحركة قريبة من السعر',tgt:'ما فيه مستوى قدام يصلح هدف',fee:'الستوب قريب والرسوم تاكله'}[m.why];L.push('<div class="dvL '+(m.d>0?'green':'red')+'">⚡ '+(m.d>0?'بامب':'دامب')+' قبل '+N(fcd(A.sNow-m.te))+': '+N((m.mv>=0?'+':'')+m.mv.toFixed(1)+' ATR')+' خلال 5 د بحجم '+N('×'+m.v.toFixed(0))+(y?' <span class="muted">— ما ترشح: '+y+'</span>':'')+'</div>')}
-  if(w&&w.thr!=null&&(w.nB+w.nS)>=2&&Math.abs(w.imb)>=0.3)L.push('<div class="dvL '+(w.imb>0?'green':'red')+'">🐋 '+whaleLabel(w).t+' (آخر 5 د): شراء '+N(fusd(w.wB))+' • بيع '+N(fusd(w.wS))+'</div>');
-  if(q&&(q.longCascade||q.shortCascade))L.push('<div class="dvL '+(q.longCascade?'red':'green')+'">💥 موجة تصفيات '+(q.longCascade?'لونق '+N(fusd(q.l2)):'شورت '+N(fusd(q.s2)))+' خلال دقيقتين</div>');
   return L.join('');
 }
 // ===================== خريطة السيولة والجدران =====================
@@ -2591,18 +2825,20 @@ function renderLiq(A){
   setHTML('liqMap',h);
   renderWalls(A);
 }
+let wlOpen=false;// تفاصيل الجدران مقفولة، وزر يفتحها
 function renderWalls(A){
   if(!A.top5||!A.top5.length){setHTML('walls','<div class="muted">لا توجد أوامر داخل النطاق.</div>');return}
   const list=A.top5.slice();if(A.sel&&!list.some(x=>x.key===A.sel.key))list.push(A.sel);
   const h=list.map((w,i)=>{const isSel=A.sel&&w.key===A.sel.key,mult=A.bk.avg>0?w.usd/A.bk.avg:0;
     let det;
-    if(mult<C.wallMult&&!isSel)det='<span class="muted">مستوى عادي (أقل من '+N('×'+C.wallMult)+')</span>';
+    if(!wlOpen)det=w.score==null||(mult<C.wallMult&&!isSel)?'':'جودة '+N(w.score+'/100')+(w.def&&w.def.k!=='none'?' • '+DEF_TXT[w.def.k]:'');
+    else if(mult<C.wallMult&&!isSel)det='<span class="muted">مستوى عادي (أقل من '+N('×'+C.wallMult)+')</span>';
     else if(w.score==null)det='جاري التتبع...';
     else{const q=w.parts,df=w.def;det='جودة '+N(w.score+'/100')+' <small>(حجم '+N(q.pSize)+' • ثبات '+N(q.pStab)+' • عمر '+N(q.pAge)+' • امتصاص '+N(q.pAbs)+' • مستوى '+N(q.pSR)+' • قرب '+N(q.pNear)+')</small>'
       +'<br>عمر '+N(fdur(w.ageS*1000))+' • محتفظ '+N(Math.round(w.ret*100)+'%')+' • انضرب فيه '+N(Math.round(w.absR*100)+'%')+(w.dAtr!=null?' • يبعد '+N(w.dAtr.toFixed(2)+' ATR'):'')
       +(df?'<br>من القمة: انضرب '+N(Math.round(df.hit*100)+'%')+' • تعبّى '+N(Math.round(df.ref*100)+'%')+' • انلغى '+N(Math.round(df.cx*100)+'%')+(df.k!=='none'?' ← '+DEF_TXT[df.k]:''):'')}
-    return '<div class="wallRow'+(isSel?' sel':'')+'"><div class="l1"><span>'+(isSel?'★ ':'')+(i+1)+'. '+sideTxt(w.side)+' '+N(fp(w.price))+'</span><b class="n">'+fusd(w.usd)+'</b></div><div class="muted">'+N((w.share||0).toFixed(1)+'%')+' من النطاق • '+N('×'+mult.toFixed(1))+' • '+det+(isSel&&A.xc?'<br>🔗 '+xcTxt(A.xc):'')+'</div></div>'}).join('');
-  setHTML('walls',h+(S.wallsResetAt&&A.now-S.wallsResetAt<120000?'<div class="muted" style="margin-top:6px">تم تصفير الأعمار لأن الصفحة توقفت في الخلفية</div>':''));
+    return '<div class="wallRow'+(isSel?' sel':'')+'"><div class="l1"><span>'+(isSel?'★ ':'')+(i+1)+'. '+sideTxt(w.side)+' '+N(fp(w.price))+'</span><b class="n">'+fusd(w.usd)+'</b></div><div class="muted">'+N((w.share||0).toFixed(1)+'%')+' من النطاق • '+N('×'+mult.toFixed(1))+(det?' • '+det:'')+(isSel&&A.xc?'<br>🔗 '+xcTxt(A.xc):'')+'</div></div>'}).join('');
+  setHTML('walls',h+'<button class="evT" id="wlMore">'+(wlOpen?'إخفاء التفاصيل ▴':'التفاصيل ▾')+'</button>'+(S.wallsResetAt&&A.now-S.wallsResetAt<120000?'<div class="muted" style="margin-top:6px">تم تصفير الأعمار لأن الصفحة توقفت في الخلفية</div>':''));
 }
 
 // ===================== المستويات والمناطق =====================
@@ -2618,17 +2854,9 @@ function vpHTML(vp,p){
 }
 // الدعوم والمقاومات بالوزن — نفس اللي ينبني عليها الستوب والأهداف • تتحدث مع كل إغلاق 15m
 const zStr=w=>w>=SG.tw?'<b class="gold">قوي</b>':w>=SG.sw?'متوسط':'<span class="muted">عادي</span>';
-function placeTxt(z,p){
-  if(z.cur.length)return 'السعر الآن داخل منطقة '+sgSrc(z.cur[0].s)+' ('+zPx(z.cur[0])+').';
-  const u=z.up[0],d=z.dn[0],du=u?(u.lo-p)/z.a:null,dd=d?(p-d.hi)/z.a:null;
-  if(!u&&!d)return 'ما فيه دعم أو مقاومة قوية قريبة.';
-  if(!u)return 'ما فيه مقاومة قوية فوق (سعر جديد) — أقرب دعم '+zPx(d)+'.';
-  if(!d)return 'ما فيه دعم قوي تحت — أقرب مقاومة '+zPx(u)+'.';
-  return 'السعر بين دعم '+zPx(d)+' ومقاومة '+zPx(u)+' — '+(Math.abs(du-dd)<0.5?'بالنص تقريباً':du<dd?'أقرب للمقاومة':'أقرب للدعم')+'.';
-}
 function renderLevels(A){
   const p=A.price,x=A.row,sr=A.sr;
-  if(p==null||!x||!sr){const t=p==null?'بانتظار السعر...':'بانتظار الشموع...';setHTML('zones',t);setHTML('levels','');setHTML('scenario',t);return}
+  if(p==null||!x||!sr){const t=p==null?'بانتظار السعر...':'بانتظار الشموع...';setHTML('zones',t);setHTML('levels','');return}
   const a=x.a,al=sgLv(x),up=al.filter(z=>z.lo>p).sort((q,w)=>q.lo-w.lo),dn=al.filter(z=>z.hi<p).sort((q,w)=>w.hi-q.hi),cur=al.filter(z=>z.lo<=p&&z.hi>=p);
   // الأقوى والأقرب: كل المتوسط والقوي لين 8 مستويات لكل جهة
   const pick=L=>L.filter(z=>z.w>=SG.sw).slice(0,8);
@@ -2645,7 +2873,6 @@ function renderLevels(A){
   if(lz&&(lz.up.length||lz.dn.length)){L+='<h4>تقدير مناطق التصفيات (آخر '+N(Math.round(lz.span/36e5))+' س)</h4>'+lz.up.concat(lz.dn).sort((q,w)=>w.p-q.p).map(q=>'<div class="row"><span>'+(q.side==='short'?'تصفيات شورت (فوق)':'تصفيات لونق (تحت)')+'</span><b class="n">'+fp(q.p)+' ('+fpct((q.p-p)/p*100)+') • '+fusd(q.usd)+'</b></div>').join('')}
   else L+='<div class="muted">تقدير التصفيات: '+(S.oi?'ما فيه زيادات واضحة في العقود المفتوحة آخر 4 ساعات':'بانتظار العقود المفتوحة')+'</div>';
   setHTML('levels',L);
-  setHTML('scenario','<b>'+placeTxt(sr,p)+'</b>');
 }
 
 // ===================== الاتجاه والفريمات والمقاييس =====================
@@ -2807,7 +3034,10 @@ let jVerR=-1,jRendAt=0,jDimR='';
 function renderJournal(force){
   if(!force&&J.ver===jVerR&&G.jdim===jDimR&&Date.now()-jRendAt<5000)return;jVerR=J.ver;jDimR=G.jdim;jRendAt=Date.now();
   const St=jStats(G.jdim),all=St.all,m=SG_M.all,o=oldLog();
-  let h='<div class="info">المقاس على سنة '+N('2026')+' ('+N(m[0].toLocaleString('en-US'))+' صفقة، '+N(SG.cap)+' كحد أقصى بنفس الوقت): وصلت هدف 1 '+N(m[1].toFixed(0)+'%')+' • المتوسط '+pTxt(m[2])+' من حجم الصفقة بعد الرسوم</div>';
+  // القياس الكامل أول (2021–2026)، و2026 لحالها جنبه
+  let h='<div class="warn" style="margin-top:0">📏 <b>القياس من '+N('2021')+' لين '+N('2026')+':</b> '+N(YR_M.n.toLocaleString('en-US'))+' صفقة، المتوسط '+pTxt(YR_AVG)+' من حجم الصفقة — يعني لو كل صفقة بـ'+N('$100')+' خسرت '+N('$'+Math.abs(YR_M.sum).toLocaleString('en-US'))+' بالمجموع'
+    +'<table class="tbl"><tr>'+YR_M.y.map(q=>'<th>'+N(q[0])+'</th>').join('')+'</tr><tr>'+YR_M.y.map(q=>'<td class="n '+(q[1]>=0?'green':'red')+'">'+(q[1]>=0?'+':'−')+'$'+Math.abs(q[1])+'</td>').join('')+'</tr></table>'
+    +'<span class="muted">'+N('2026')+' لحالها قريبة من الصفر: قياس الصفحة '+pTxt(m[2])+' على '+N(m[0].toLocaleString('en-US'))+' صفقة ('+N(m[1].toFixed(0)+'%')+' وصلت هدف 1)، والقياس الأشد '+pTxt(-.03)+'</span></div>';
   if(!all.n)h+='<div class="muted" style="margin-top:6px">ما فيه ترشيحات محفوظة بعد.</div>';
   else{
     const tr=(lb,s,b)=>'<tr'+(b?' style="font-weight:800"':'')+'><td>'+lb+'</td><td>'+N(s.n)+'</td><td>'+(s.dec?pctOf(s.win,s.dec)+'<br><span class="muted">'+N(s.win+'/'+s.dec)+'</span>':'—')+'</td><td>'+(s.end?pTxt(s.pc/s.end):'—')+'</td><td>'+(s.end?pTxt(s.pc):'—')+'</td></tr>';
@@ -2825,16 +3055,13 @@ function renderJournal(force){
 function renderSettings(){
   const f=feeNow();
   setHTML('feeNote','المعتمد: '+N('Maker '+f.maker.toFixed(4)+'%')+' • '+N('Taker '+f.taker.toFixed(4)+'%'));
-  const set=(id,t,dis)=>{const b=$(id);if(!b)return;if(b.textContent!==t)b.textContent=t;if(dis!=null&&b.disabled!==dis)b.disabled=dis};
-  set('soundBtn',G.sound?'🔔 صوت + اهتزاز: شغال':'🔕 صوت + اهتزاز: إيقاف');
-  set('radarBtn',G.radar?'📡 شغال':'📡 موقف');
-  const wk='wakeLock' in navigator;set('wakeBtn',!wk?'☀️ إبقاء الشاشة شغالة: غير مدعوم هنا':G.wake?(G.wakeLock?'☀️ الشاشة تبقى شغالة ✓':'☀️ إبقاء الشاشة: ينتظر الصفحة'):'☀️ إبقاء الشاشة شغالة: إيقاف',!wk);
-  const nt='Notification' in window;set('notifBtn',!nt?'🖥️ إشعارات النظام: غير مدعومة':G.notif?'🖥️ إشعارات النظام: شغالة':'🖥️ إشعارات النظام: إيقاف',!nt);
+  setText('radarBtn',G.radar?'📡 شغال':'📡 موقف');
+  renderReady();
   const xo=$('xcOn');if(xo&&xo.checked!==G.xc)xo.checked=G.xc;
   setHTML('xcNote',!G.xc?'موقف':XC_IDS.map(id=>{const E=XC.ex[id],k=xcKbps(E);return XC_NM[id]+' '+(E.open?'متصل'+(k!=null?' (~'+N(k.toFixed(0))+' كيلوبايت/ث)':''):E.fails>=2?'ما قدرنا نتصل (ممكن محجوب بشبكتك) — نعيد المحاولة':'جاري الاتصال...')}).join(' • '));
   const ru=G.bal>0?G.bal*G.risk/100:0;
   const dn=r=>(1-Math.pow(1-G.risk/100,r))*100,d0=dn(SG_M.dd);
-  setHTML('sizeNote',(G.bal>0?'المخاطرة لكل صفقة: '+N(fusd2(ru)):'أدخل رصيدك ونحسب حجم كل صفقة (يبقى في هذا المتصفح فقط)')+(G.risk>0?'<br><span class="'+(d0>=30?'wa':'muted')+'">'+(d0>=30?'⚠️ ':'')+'أسوأ نزول بقياس 2026 على هالمخاطرة: تقريباً '+N('−'+d0.toFixed(0)+'%')+' من الرصيد</span>':''));
+  setHTML('sizeNote',(G.bal>0?'المخاطرة لكل صفقة: '+N(fusd2(ru)):'أدخل رصيدك ونحسب حجم كل صفقة (يبقى في هذا المتصفح فقط)')+(G.risk>0?'<br><span class="'+(d0>=30?'wa':'muted')+'">'+(d0>=30?'⚠️ ':'')+'أسوأ نزول بقياس 2026 على هالمخاطرة: تقريباً '+N('−'+d0.toFixed(0)+'%')+' من الرصيد. السنين اللي قبلها كانت أسوأ</span>':''));
   setHTML('dgSet',N('Maker '+f.maker.toFixed(3)+'%')+' • '+N('Taker '+f.taker.toFixed(3)+'%')+(G.bal>0?' • مخاطرة '+N(G.risk+'%'):''));
 }
 function renderDigests(A){
@@ -2855,7 +3082,7 @@ function placeholders(){
   setHTML('stateLine','—');setHTML('sessLine','');setHTML('dataWarn','');
   setHTML('decision','⏸️ لحظة...');setText('decWhy','جاري جلب '+S.sym+'...');['plan','warns','evLine','dvLine','chRow','gates','gateChips'].forEach(i=>setHTML(i,''));setCls('decCard','card');
   ['dirBox','expBox','bounceBox'].forEach(i=>setHTML(i,'—'));
-  ['flow','futs','walls','liqMap','zones','scenario'].forEach(i=>setText(i,'جاري...'));
+  ['flow','futs','walls','liqMap','zones'].forEach(i=>setText(i,'جاري...'));
   ['levels','mtf','regime','dgLiq','dgLv','dgTr','dgFl','dgCh','recLine'].forEach(i=>setText(i,''));setText('mtfSum','—');chClear();setHTML('chNote','بانتظار الشموع...');
 }
 function renderTabs(){
@@ -2906,6 +3133,23 @@ function chLabel(g,t,x,y,col,al,W0){
   g.save();g.font='600 11px system-ui,sans-serif';g.direction='rtl';const w=g.measureText(t).width+8;let x0=al==='l'?x:al==='r'?x-w:x-w/2;if(W0&&x0+w>W0)x0=W0-w;if(x0<2)x0=2;
   g.fillStyle='rgba(11,18,32,.9)';g.fillRect(x0,y-7.5,w,15);g.fillStyle=col;g.textAlign='right';g.fillText(t,x0+w-4,y+.5);g.restore();return x0+w;
 }
+// التكبير والسحب: n = كم شمعة تبان (0 = المعتاد) • t = وقت آخر شمعة على يمين الشاشة (null = الآن، ويتحرك مع السوق)
+const ZV={n:0,t:null,key:'',raf:0},ZMIN=15;
+function zView(k,W){
+  const NB=clamp(ZV.n||(W<520?60:100),Math.min(ZMIN,k.length),k.length);let e1=k.length;
+  if(ZV.t!=null){const i=k.findIndex(c=>c.t>=ZV.t);e1=i<0?k.length:Math.max(NB,i+1);if(e1>=k.length)ZV.t=null}
+  return {NB,e1,off:e1-NB,now:e1===k.length};
+}
+function zDraw(){if(ZV.raf)return;ZV.raf=requestAnimationFrame(()=>{ZV.raf=0;const m=actM();if(m&&m.A&&m.A.price!=null)inM(m,()=>renderChart(m.A,true))})}
+// آخر شمعة على اليمين = الشمعة رقم e (من 0) • لو وصلنا الآن نرجع نتابع السوق
+function panTo(e){const m=actM(),k=m&&m.k[G.ctf];if(!k||!k.length)return;const q=zView(k,chG?chG.W:400),i=clamp(Math.round(e),q.NB-1,k.length-1);ZV.t=i>=k.length-1?null:k[i].t;zDraw()}
+// f أكبر من 1 = شموع أكثر • fx = مكان الإصبع من عرض الشارت (0 يسار، 1 يمين): يبقى تحته نفس الشمعة
+function zoomTo(n,fx){
+  const m=actM(),k=m&&m.k[G.ctf];if(!k||!k.length)return;const q=zView(k,chG?chG.W:400),n2=clamp(Math.round(n),Math.min(ZMIN,k.length),k.length);
+  if(n2===q.NB)return;const was=q.now&&fx>=.98,c=q.off+fx*q.NB;ZV.n=n2;if(was)ZV.t=null;else panTo(c+(1-fx)*n2-1);zDraw();
+}
+function zoomBy(f){const m=actM(),k=m&&m.k[G.ctf];if(!k)return;const q=zView(k,chG?chG.W:400);zoomTo(f<1?Math.min(q.NB-1,q.NB*f):Math.max(q.NB+1,q.NB*f),q.now?1:.5)}
+function zoomNow(){ZV.n=0;ZV.t=null;zDraw()}
 function chClear(){chG=null;chKey='';for(const id of ['chCv','chOv']){const c=$(id);if(!c)continue;const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height)}}
 function renderChart(A,force){chartMain(A,force);drawOver()}
 function chartMain(A,force){
@@ -2913,22 +3157,24 @@ function chartMain(A,force){
   const cv=$('chCv');if(!cv)return;
   const tf=G.ctf,k=S.k[tf];
   if(!k||k.length<30){if(chG)chClear();setHTML('chNote','بانتظار شموع '+tfN(tf)+'...');return}
-  const W=Math.max(280,Math.floor(cv.clientWidth||600)),last=k[k.length-1],px=A.price;
-  const pl=A.pos,key=[S.sym,tf,G.osc,W,k.length,last.t,last.o,last.h,last.l,last.c,pl?pl.id+pl.st:'',A.row?A.row.te:''].join('|');
+  const W=Math.max(280,Math.floor(cv.clientWidth||600)),last=k[k.length-1],px=A.price,vk=S.sym+'|'+tf;
+  if(ZV.key!==vk){ZV.key=vk;ZV.t=null}// عملة أو فريم ثاني: نرجع لآخر شمعة (التكبير يبقى)
+  const {NB,off,e1,now:live}=zView(k,W);
+  const pl=A.pos,key=[S.sym,tf,G.osc,W+'/'+NB+'/'+off,k.length,last.t,last.o,last.h,last.l,last.c,pl?pl.id+pl.st:'',A.row?A.row.te:''].join('|');
   if(!force&&key===chKey&&Date.now()-chDrawAt<5000)return;
   if(!force&&Date.now()-chDrawAt<900&&key.split('|').slice(0,4).join('|')===chKey.split('|').slice(0,4).join('|'))return;
   chKey=key;chDrawAt=Date.now();
   const H1=W<520?330:360,H2=80,GAP=14,H=H1+GAP+H2,dpr=Math.min(3,window.devicePixelRatio||1);
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}
   const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.direction='ltr';
-  const NB=Math.min(k.length,W<520?60:100),off=k.length-NB,AX=Math.max(58,Math.ceil(txW(g,fp(px!=null?px:last.c)))+10),PW=W-AX-4,RM=pl?(W<520?9:12):0,bw=PW/(NB+RM),X=i=>(i-off+0.5)*bw;// RM = فراغ بعد آخر شمعة عشان صندوق الصفقة يبان من أول ما تترشح
+  const AX=Math.max(58,Math.ceil(txW(g,fp(px!=null?px:last.c)))+10),PW=W-AX-4,RM=pl&&live?NB*(W<520?.15:.12):0,bw=PW/(NB+RM),X=i=>(i-off+0.5)*bw;// RM = فراغ بعد آخر شمعة عشان صندوق الصفقة يبان من أول ما تترشح
   const ch=A.ch&&A.ch[tf],dv=dvGet(tf,A.sNow);
   // مدى السعر: الشموع الظاهرة + الدخول والهدف الأول والستوب • القناة وهدف 2 ما يمطون الشارت أكثر من 30% من كل جهة (عشان الشموع تبقى كبيرة)
-  let lo=Infinity,hi=-Infinity;for(let i=off;i<k.length;i++){if(k[i].l<lo)lo=k[i].l;if(k[i].h>hi)hi=k[i].h}
+  let lo=Infinity,hi=-Infinity;for(let i=off;i<e1;i++){if(k[i].l<lo)lo=k[i].l;if(k[i].h>hi)hi=k[i].h}
   const chAt=(j,o)=>Math.exp(ch.a+ch.b*(j-ch.s)+o);
-  if(pl)for(const p of [pl.e,pl.p1,pl.sl]){if(p==null)continue;if(p>hi)hi=p;if(p<lo)lo=p}
-  const h0=hi+0.3*(hi-lo),l0=lo-0.3*(hi-lo),far2=!!pl&&pl.p2!=null&&(pl.p2>h0||pl.p2<l0);if(pl&&pl.p2!=null&&!far2){hi=Math.max(hi,pl.p2);lo=Math.min(lo,pl.p2)}
-  if(ch)for(const j of [Math.max(ch.s,off),k.length-1]){hi=Math.max(hi,Math.min(h0,chAt(j,ch.up)));lo=Math.min(lo,Math.max(l0,chAt(j,-ch.dn)))}
+  if(pl&&live)for(const p of [pl.e,pl.p1,pl.sl]){if(p==null)continue;if(p>hi)hi=p;if(p<lo)lo=p}
+  const h0=hi+0.3*(hi-lo),l0=lo-0.3*(hi-lo),far2=!!pl&&pl.p2!=null&&(!live||pl.p2>h0||pl.p2<l0);if(pl&&pl.p2!=null&&!far2){hi=Math.max(hi,pl.p2);lo=Math.min(lo,pl.p2)}
+  if(ch&&ch.s<e1)for(const j of [Math.max(ch.s,off),e1-1]){hi=Math.max(hi,Math.min(h0,chAt(j,ch.up)));lo=Math.min(lo,Math.max(l0,chAt(j,-ch.dn)))}
   const pad=(hi-lo)*0.06||hi*0.001;lo-=pad;hi+=pad;
   const Y=p=>4+(hi-p)/(hi-lo)*(H1-8);
   const cG='#22c55e',cR='#ef4444',cB='#2b7fff',cM='#94a3b8',cGrid='rgba(148,163,184,.13)',cU='#fca5a5',cD='#86efac';
@@ -2938,10 +3184,10 @@ function chartMain(A,force){
   const yNow=px!=null?Y(px):null;   // لا نكتب رقم المحور تحت لوحة السعر والعداد
   for(let q=0;q<=4;q++){const p=lo+(hi-lo)*q/4,y=Y(p);g.beginPath();g.moveTo(0,y);g.lineTo(PW,y);g.stroke();if(yNow==null||y<yNow-16||y>yNow+28)g.fillText(fp(p),PW+4,Math.max(7,y))}
   // خطوط الترشيح بأسمائها (نص الكمية طلع = الستوب صار على الدخول)
-  const trL=!pl?[]:[[pl.e,cB,pl.st==='half'?'دخول = ستوب':'دخول'],[pl.p1,cG,pl.p2==null?'الهدف':'هدف 1'],[far2?null:pl.p2,cG,'هدف 2'],[pl.st==='half'?null:pl.sl,cR,'ستوب']].filter(x=>x[0]>0);
+  const trL=!pl?[]:[[pl.e,cB,pl.st==='half'?'دخول = ستوب':'دخول'],[pl.p1,cG,pl.p2==null?'الهدف':'هدف 1'],[far2?null:pl.p2,cG,'هدف 2'],[pl.st==='half'?null:pl.sl,cR,'ستوب']].filter(x=>x[0]>0&&(live||(x[0]<=hi&&x[0]>=lo)));// رجعت لورا: نرسم اللي داخل الشاشة بس
   // الدعوم والمقاومات (متوسط وقوي): فوق السعر مقاومة وتحته دعم • اللي برّا الشاشة ينكتب أقربها بالحافة
   const all=[],lvl=[],offU=[],offD=[],near=(a,b)=>(b.nm?1:0)-(a.nm?1:0)||Math.abs(a.p-px)-Math.abs(b.p-px);
-  if(far2)(pl.p2>hi?offU:offD).push({p:pl.p2,u:pl.p2>hi,nm:'هدف 2'});
+  if(far2&&(pl.p2>hi||pl.p2<lo))(pl.p2>hi?offU:offD).push({p:pl.p2,u:pl.p2>hi,nm:'هدف 2'});
   if(A.row&&px!=null)for(const z of sgLv(A.row)){
     if(z.w<SG.sw||z.ch)continue;const u=z.lo>px,q={z,u,p:u?z.lo:z.hi,st:z.w>=SG.tw};
     if(u||z.hi<px)(u&&q.p>hi?offU:!u&&q.p<lo?offD:all).push(q);
@@ -2957,28 +3203,28 @@ function chartMain(A,force){
     g.strokeStyle=q.u?cR:cG;g.globalAlpha=q.st?0.75:0.45;g.lineWidth=1;g.beginPath();g.moveTo(0,y);g.lineTo(PW,y);g.stroke();g.globalAlpha=1}
   // صندوق الصفقة من شمعة الترشيح: أخضر لين الهدف وأحمر لين الستوب
   const iN=pl?k.findIndex(c=>pl.te-1>=c.t&&pl.te-1<c.t+TF_MS[tf]):-1;
-  if(pl){const x0=iN>=off?X(iN):0,ye=Y(pl.e),yt=clamp(Y(pl.p2==null?pl.p1:pl.p2),0,H1);g.fillStyle='rgba(34,197,94,.15)';g.fillRect(x0,Math.min(ye,yt),PW-x0,Math.abs(yt-ye));
-    if(pl.st!=='half'){const ys=Y(pl.sl);g.fillStyle='rgba(239,68,68,.15)';g.fillRect(x0,Math.min(ye,ys),PW-x0,Math.abs(ys-ye))}}
+  if(pl&&iN<e1){const x0=iN>=off?X(iN):0,yc=p=>clamp(Y(p),0,H1),ye=yc(pl.e),yt=yc(pl.p2==null?pl.p1:pl.p2);g.fillStyle='rgba(34,197,94,.15)';g.fillRect(x0,Math.min(ye,yt),PW-x0,Math.abs(yt-ye));
+    if(pl.st!=='half'){const ys=yc(pl.sl);g.fillStyle='rgba(239,68,68,.15)';g.fillRect(x0,Math.min(ye,ys),PW-x0,Math.abs(ys-ye))}}
   // القناة
-  if(ch&&ch.s+ch.n>off){
-    const j0=Math.max(ch.s,off),j1=k.length-1,col=ch.dir>0?cG:ch.dir<0?cR:cM;g.save();g.beginPath();g.rect(0,0,PW,H1);g.clip();
+  if(ch&&ch.s+ch.n>off&&ch.s<e1-1){
+    const j0=Math.max(ch.s,off),j1=e1-1,col=ch.dir>0?cG:ch.dir<0?cR:cM;g.save();g.beginPath();g.rect(0,0,PW,H1);g.clip();
     for(const [o,dash,a] of [[ch.up,[],0.9],[0,[4,4],0.55],[-ch.dn,[],0.9]]){g.strokeStyle=col;g.globalAlpha=a;g.setLineDash(dash);g.lineWidth=1.3;g.beginPath();g.moveTo(X(j0),Y(chAt(j0,o)));g.lineTo(X(j1),Y(chAt(j1,o)));g.stroke()}
     g.restore();
   }
   // الشموع
   const cwid=Math.max(1,bw*0.68);
-  for(let i=off;i<k.length;i++){const c=k[i],up=c.c>=c.o,x=X(i);g.strokeStyle=g.fillStyle=up?cG:cR;g.globalAlpha=i===k.length-1?0.6:1;
+  for(let i=off;i<e1;i++){const c=k[i],up=c.c>=c.o,x=X(i);g.strokeStyle=g.fillStyle=up?cG:cR;g.globalAlpha=i===k.length-1?0.6:1;
     g.beginPath();g.moveTo(x,Y(c.h));g.lineTo(x,Y(c.l));g.stroke();const y1=Y(Math.max(c.o,c.c)),y2=Y(Math.min(c.o,c.c));g.fillRect(x-cwid/2,y1,cwid,Math.max(1,y2-y1))}
   g.globalAlpha=1;
   // خطوط الترشيح + علامة وقته
   if(pl){
-    if(iN>=off){g.fillStyle='#f5c518';g.textAlign='center';g.fillText(pl.d>0?'▲':'▼',X(iN),Y(pl.d>0?k[iN].l:k[iN].h)+(pl.d>0?11:-11))}
+    if(iN>=off&&iN<e1){g.fillStyle='#f5c518';g.textAlign='center';g.fillText(pl.d>0?'▲':'▼',X(iN),Y(pl.d>0?k[iN].l:k[iN].h)+(pl.d>0?11:-11))}
     for(const [p,col] of trL){const y=Y(p);g.strokeStyle=col;g.setLineDash([6,4]);g.lineWidth=1.2;g.beginPath();g.moveTo(0,y);g.lineTo(PW,y);g.stroke();g.setLineDash([])}
   }
   // الدايفرجنس على السعر: خط بين القمتين/القاعين بعدد المؤشرات (3 وفوق) • متصل = عادي • متقطع = مخفي
   const shown=[];
   if(dv)for(const p of dv.pairs){
-    const L=p.reg.length>=3?p.reg:p.hid.length>=3?p.hid:null;if(!L||p.a<off)continue;
+    const L=p.reg.length>=3?p.reg:p.hid.length>=3?p.hid:null;if(!L||p.a<off||p.b>=e1)continue;
     const reg=L===p.reg,bull=!p.hi,col=bull?cG:cR;
     shown.push({p,L,reg,bull,col});
     const y1=Y(p.pa)+(p.hi?-5:5),y2=Y(p.pb)+(p.hi?-5:5);
@@ -2995,15 +3241,15 @@ function chartMain(A,force){
   const y0=H1+GAP,X2=dv&&dv.X;g.strokeStyle=cGrid;g.beginPath();g.moveTo(0,y0-GAP/2);g.lineTo(W,y0-GAP/2);g.stroke();
   if(X2){
     const sr=G.osc==='rsi'?X2.rsi:G.osc==='macd'?X2.macd:X2.wt;
-    let a=Infinity,b=-Infinity;for(let i=off;i<sr.length;i++){const v=sr[i];if(v==null)continue;if(v<a)a=v;if(v>b)b=v}
-    if(G.osc==='rsi'){a=Math.min(a,25);b=Math.max(b,75)}else if(G.osc==='wt'){a=Math.min(a,-65);b=Math.max(b,65);for(let i=off;i<X2.wt2.length;i++){const v=X2.wt2[i];if(v!=null){if(v<a)a=v;if(v>b)b=v}}}else{const m=Math.max(Math.abs(a),Math.abs(b));a=-m;b=m}
+    const eo=s=>Math.min(s.length,e1);let a=Infinity,b=-Infinity;for(let i=off;i<eo(sr);i++){const v=sr[i];if(v==null)continue;if(v<a)a=v;if(v>b)b=v}
+    if(G.osc==='rsi'){a=Math.min(a,25);b=Math.max(b,75)}else if(G.osc==='wt'){a=Math.min(a,-65);b=Math.max(b,65);for(let i=off;i<eo(X2.wt2);i++){const v=X2.wt2[i];if(v!=null){if(v<a)a=v;if(v>b)b=v}}}else{const m=Math.max(Math.abs(a),Math.abs(b));a=-m;b=m}
     if(isFinite(a)&&isFinite(b)&&b>a){
       const Y2=v=>y0+(b-v)/(b-a)*(H2-4)+2;
       const lv=G.osc==='rsi'?[30,50,70]:G.osc==='wt'?[-60,0,60]:[0];
       g.strokeStyle=cGrid;g.fillStyle=cM;g.textAlign='left';for(const v of lv){const y=Y2(v);g.setLineDash(v===0||v===50?[]:[3,3]);g.beginPath();g.moveTo(0,y);g.lineTo(PW,y);g.stroke();g.fillText(String(v),PW+4,y)}g.setLineDash([]);
-      if(G.osc==='macd'){for(let i=off;i<sr.length;i++){const v=sr[i];if(v==null)continue;g.fillStyle=v>=0?cG:cR;g.globalAlpha=0.75;const y=Y2(v),z=Y2(0);g.fillRect(X(i)-cwid/2,Math.min(y,z),cwid,Math.max(1,Math.abs(z-y)))}g.globalAlpha=1}
+      if(G.osc==='macd'){for(let i=off;i<eo(sr);i++){const v=sr[i];if(v==null)continue;g.fillStyle=v>=0?cG:cR;g.globalAlpha=0.75;const y=Y2(v),z=Y2(0);g.fillRect(X(i)-cwid/2,Math.min(y,z),cwid,Math.max(1,Math.abs(z-y)))}g.globalAlpha=1}
       else{
-        const line=(s,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();let st=false;for(let i=off;i<s.length;i++){const v=s[i];if(v==null){st=false;continue}const x=X(i),y=Y2(v);if(!st){g.moveTo(x,y);st=true}else g.lineTo(x,y)}g.stroke()};
+        const line=(s,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();let st=false;for(let i=off;i<eo(s);i++){const v=s[i];if(v==null){st=false;continue}const x=X(i),y=Y2(v);if(!st){g.moveTo(x,y);st=true}else g.lineTo(x,y)}g.stroke()};
         if(G.osc==='wt')line(X2.wt2,'rgba(245,158,11,.85)',1.2);
         line(sr,G.osc==='wt'?'#38bdf8':'#a78bfa',1.6);
       }
@@ -3011,15 +3257,13 @@ function chartMain(A,force){
       for(const z of shown){if(!z.L.includes(nm)||sr[z.p.a]==null||sr[z.p.b]==null)continue;g.strokeStyle=z.col;g.lineWidth=2;g.setLineDash(z.reg?[]:[5,4]);g.beginPath();g.moveTo(X(z.p.a),Y2(sr[z.p.a]));g.lineTo(X(z.p.b),Y2(sr[z.p.b]));g.stroke();g.setLineDash([])}
     }
   }
-  // الملاحظة تحت الشارت (نص عربي بالـ HTML عشان يطلع صح)
+  // القناة والدايفرجنس مكتوبة بالبطاقة فوق • هنا بس وين واقف الشارت لو رجعت لورا
   const recent=shown.filter(z=>z.p.age<=DV_AGE);
-  const nt=[];
-  if(ch)nt.push('القناة: '+(ch.dir>0?'<span class="green">صاعدة '+CH_KIND[ch.kind]+'</span>':ch.dir<0?'<span class="red">هابطة '+CH_KIND[ch.kind]+'</span>':'لا قناة واضحة')+' • '+N(ch.n)+' شمعة • '+'وضوحها '+N(Math.round(Math.abs(ch.r)*100)+'%')+' • لمسات '+N(ch.tU+'/'+ch.tL));
-  if(recent.length)nt.push('آخر دايفرجنس: '+recent.map(z=>(z.reg?'عادي ':'مخفي ')+(z.bull?'<span class="green">إيجابي</span>':'<span class="red">سلبي</span>')+' ('+N(z.L.length)+': '+z.L.map(x=>N(DV_NM[x])).join('، ')+') — '+ageTxt(z.p.age)).join(' • '));
-  if(dv&&dv.X&&dv.X.cvdBad[dv.n-1]>0)nt.push('<span class="gold">CVD غير متاح لبعض الشموع — مستبعد من العد فيها</span>');
-  setHTML('chNote',nt.join('<br>'));
+  const f0=k[off].t+(G.clockOff||0),f1=k[e1-1].t+(G.clockOff||0);
+  setHTML('chNote',live?'':'<span class="gold">تشوف من '+ptAt(f0)+' لين '+ptAt(f1)+'</span> — اضغط ⇆ وترجع للآن');
+  setCls('zNow','zB'+(live&&!ZV.n?'':' on'));
   setHTML('dgCh',TFL[tf]+(ch&&ch.dir?(ch.dir>0?' ↗':' ↘'):'')+(recent.length?' • دايفرجنس '+N(recent.length):''));
-  chG={sym:S.sym,tf,lo,hi,W,H,H1,PW,bw,dpr,ts:k.slice(off).map(c=>c.t),nm:trL.map(x=>[x[0],x[2]]).concat(lvl.map(q=>[q.p,lvN(q)])),bx,tU:offU.length>0,tD:offD.length>0};
+  chG={sym:S.sym,tf,lo,hi,W,H,H1,PW,bw,dpr,off,NB,live,ts:k.slice(off,e1).map(c=>c.t),nm:trL.map(x=>[x[0],x[2]]).concat(lvl.map(q=>[q.p,lvN(q)])),bx,tU:offU.length>0,tD:offD.length>0};
 }
 
 // ===================== الطبقة الحية فوق الشارت + اللمس =====================
@@ -3063,27 +3307,39 @@ function xhSet(x,y,tol,pin){
   const el=$('blIn');if(pin&&el&&document.activeElement!==el)el.value=fp(p).replace(/,/g,'');
 }
 function xhClear(){XH=null;const el=$('blIn');if(el)el.value='';overNow()}
-// لمسة = تحط العلامة • ضغطة مطوّلة أو سحب للجنب = تحركها مع إصبعك • سحب لفوق وتحت = الصفحة تتحرك عادي
+// لمسة = تحط العلامة • سحب للجنب = الشارت يتحرك • إصبعين = تكبير وتصغير • ضغطة مطوّلة ثم سحب = العلامة تمشي مع إصبعك • لفوق وتحت = الصفحة تتحرك عادي
 function chTouch(){
-  const w=$('chW');let d=null;if(!w)return;
-  const pos=e=>{const r=w.getBoundingClientRect();return [e.clientX-r.left-w.clientLeft,e.clientY-r.top-w.clientTop]},ok=e=>!!chG&&chG.sym===G.act&&pos(e)[1]<=chG.H1+7;
+  const w=$('chW');let d=null,z=null;const T=new Map();if(!w)return;
+  const pos=e=>{const r=w.getBoundingClientRect();return [e.clientX-r.left-w.clientLeft,e.clientY-r.top-w.clientTop]},ok=e=>!!chG&&chG.sym===G.act&&pos(e)[1]<=chG.H1+7,btn=e=>!!(e.target&&e.target.closest&&e.target.closest('button'));
   const set=(e,pin)=>{const m=actM(),[x,y]=pos(e);if(m)inM(m,()=>{xhSet(x,y,e.pointerType==='mouse'?5:8,pin);drawOver()})},end=()=>{if(d)clearTimeout(d.tm);d=null};
+  // إصبعين: المسافة بينهم = كم شمعة تبان، والشمعة اللي بالنص تبقى مكانها
+  const two=()=>{const [a,b]=[...T.values()],r=w.getBoundingClientRect();return {l:Math.max(12,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2-r.left}};
   w.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button>0||!ok(e))return;end();const o={id:e.pointerId,x:e.clientX,y:e.clientY,on:e.pointerType==='mouse',tm:0};d=o;
-    if(o.on){try{w.setPointerCapture(e.pointerId)}catch(_){}set(e,true)}
-    else o.tm=setTimeout(()=>{if(d===o){o.on=true;set({clientX:o.x,clientY:o.y,pointerType:'touch'},true)}},220);
+    if(btn(e)||e.button>0||!chG||chG.sym!==G.act)return;
+    if(e.pointerType==='touch'){T.set(e.pointerId,{x:e.clientX,y:e.clientY});if(T.size===2){end();const t=two();z={l:t.l,n:chG.NB,c:chG.off+clamp(t.x/chG.PW,0,1)*chG.NB,sym:chG.sym,tf:chG.tf};return}if(T.size>2)return}
+    if(!e.isPrimary)return;end();const o={id:e.pointerId,x:e.clientX,y:e.clientY,mode:0,tm:0,e0:chG.off+chG.NB-1,bw:chG.bw,ok:ok(e),sym:chG.sym,tf:chG.tf};d=o;
+    if(e.pointerType!=='mouse')o.tm=setTimeout(()=>{if(d===o&&!o.mode&&o.ok){o.mode=1;set({clientX:o.x,clientY:o.y,pointerType:'touch'},true)}},220);
   });
   w.addEventListener('pointermove',e=>{
-    if(!d){if(e.pointerType==='mouse'&&!(XH&&XH.pin)){if(ok(e))set(e,false);else if(XH){XH=null;overNow()}}return}
+    if(T.has(e.pointerId))T.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(z){
+      if(T.size<2||!chG||z.sym!==G.act||z.tf!==G.ctf)return;const t=two(),n=z.n*z.l/t.l,fx=clamp(t.x/chG.PW,0,1),m=actM(),k=m&&m.k[G.ctf];if(!k)return;
+      ZV.n=clamp(Math.round(n),Math.min(ZMIN,k.length),k.length);panTo(z.c+(1-fx)*ZV.n-1);return;
+    }
+    if(!d){if(e.pointerType==='mouse'&&!(XH&&XH.pin)){if(ok(e)&&!btn(e))set(e,false);else if(XH){XH=null;overNow()}}return}
     if(e.pointerId!==d.id)return;
-    if(!d.on){const dx=Math.abs(e.clientX-d.x),dy=Math.abs(e.clientY-d.y);if(dx<8&&dy<8)return;if(dy>=dx){end();return}clearTimeout(d.tm);d.on=true}
-    set(e,true);
+    if(!d.mode){const ms=e.pointerType==='mouse',dx=Math.abs(e.clientX-d.x),dy=Math.abs(e.clientY-d.y);if(ms?dx<5:dx<8&&dy<8)return;if(!ms&&dy>=dx){end();return}
+      clearTimeout(d.tm);d.mode=2;if(ms){try{w.setPointerCapture(e.pointerId)}catch(_){}w.classList.add('grab')}}
+    if(d.mode===1)set(e,true);else if(d.sym===G.act&&d.tf===G.ctf)panTo(d.e0-(e.clientX-d.x)/d.bw);
   });
-  w.addEventListener('pointerup',e=>{if(!d||e.pointerId!==d.id)return;if(!d.on)set(e,true);end()});
-  w.addEventListener('pointercancel',end);
+  const up=e=>{T.delete(e.pointerId);w.classList.remove('grab');if(z){if(T.size<2)z=null;return true}return false};
+  w.addEventListener('pointerup',e=>{const was=!!z;up(e);if(was||!d||e.pointerId!==d.id)return;if(!d.mode&&d.ok)set(e,true);end()});
+  w.addEventListener('pointercancel',e=>{up(e);end()});
   w.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!d&&XH&&!XH.pin){XH=null;overNow()}});
-  w.addEventListener('touchmove',e=>{if(d&&d.on&&e.cancelable)e.preventDefault()},{passive:false});
+  w.addEventListener('touchmove',e=>{if(((d&&d.mode)||z||e.touches.length>1)&&e.cancelable)e.preventDefault()},{passive:false});
   w.addEventListener('contextmenu',e=>{if(d||e.pointerType==='touch')e.preventDefault()});
+  // الكمبيوتر: Ctrl + عجلة الماوس (أو إصبعين على اللوحة) = تكبير
+  w.addEventListener('wheel',e=>{if(!e.ctrlKey||!chG)return;e.preventDefault();const m=actM(),k=m&&m.k[G.ctf];if(!k)return;const q=zView(k,chG.W),f=Math.exp(clamp(e.deltaY,-60,60)/150);zoomTo(f<1?Math.min(q.NB-1,q.NB*f):Math.max(q.NB+1,q.NB*f),clamp(pos(e)[0]/chG.PW,0,1))},{passive:false});
   // سعر مكتوب باليد: ينرسم على الشارت ويطلع كم يبعد
   const el=$('blIn');
   el.addEventListener('input',()=>{const m=actM(),v=numIn(el.value);if(m)inM(m,()=>{XH=v>0?{sym:m.sym,tf:G.ctf,p:roundTick(v),t:null,nm:'',pin:true}:null;drawOver()})});
@@ -3122,8 +3378,11 @@ function infoTexts(){
       '<b>الأهداف:</b> دائماً قبل دعم أو مقاومة أو حد قناة قدام السعر، ومكتوب جنب كل هدف من وين جاء. لو ما فيه مستوى يصلح هدف (يعطي على الأقل قد مسافة الستوب) ما نرشح.',
       '<b>الخروج:</b> نص الكمية عند هدف 1 وتنقل الستوب للدخول، والباقي عند هدف 2. لو ما فيه مستوى ثاني يصير هدف واحد وتطلع عنده بالكل. أقصى مدة '+N(SG.maxMin/60)+' ساعة.',
       '<b>النسب</b> كلها من حجم الصفقة بدون رافعة. مثال: دخلت بـ '+N('$100')+' ورافعة '+N('10×')+' = حجم '+N('$1000')+'، ونتيجة '+N('+2%')+' = '+N('+$20')+'.',
-      '<b>المقاس على 2026</b> (12 عملة، '+N(SG.cap)+' صفقات كحد أقصى، بعد الرسوم والانزلاق):<table class="tbl"><tr><th style="width:44%">النموذج</th><th>صفقات</th><th>وصلت هدف 1</th><th>المتوسط</th></tr>'+mr(SG_IC.A+' '+SG_NM.A,M.A)+mr(SG_IC.V+' '+SG_NM.V,M.V)+mr(SG_IC.P+' '+SG_NM.P,M.P)+mr('<b>الكل</b>',M.all)+mr('ديسمبر لحاله',M.dec)+mr('👁️ فوق الحد',M.over)+'</table>المتوسط = صافي كل صفقة من حجمها. القواعد انختارت على يناير–نوفمبر. ديسمبر للتحقق، بس عينته قليلة وقاعدة الأهداف تعدلت بعد ما شفناه، فما يعتبر إثبات.',
-      '<b>المخاطر:</b> مع حد '+N(SG.cap)+' صفقات متوسط الربح صغير وممكن يكون صدفة. أسوأ شهر (مارس) متوسطه '+Rr(M.low)+' للصفقة، وصارت '+N(M.streak)+' خسارة ورا بعض. أسوأ نزول متراكم تقريباً '+dn(M.dd)+' من الرصيد لو مخاطرتك '+N('0.5%')+' بكل صفقة. خلها '+N('0.5%')+' أو أقل.',
+      '<b>وش أسوي الآن؟</b> السطر الملوّن فوق الأرقام يقول لك الخطوة الجاية، وكل خطوة لها صوت. اضغط «دخلت» وترن لك دايم، أو «ما دخلت» وما نزعجك عنها. ما جاوبت = نعتبرك ما دخلت.',
+      '<b>🚆 فات القطار؟</b> كم تربح وكم تخسر لو دخلت بسعر السوق الآن (رسوم Taker). تصير حمراء لو الهدف الأول صار أقرب من مرة ونص الستوب.',
+      '<b>القياس من 2021:</b> '+K(YR_M.n)+' صفقة بنفس القواعد = '+Rr(YR_AVG)+' لكل صفقة بعد الرسوم. يعني القواعد لحالها خسرت، و'+N('2026')+' كانت قريبة من الصفر.',
+      '<b>المقاس على 2026 لحالها</b> (12 عملة، '+N(SG.cap)+' صفقات كحد أقصى، بعد الرسوم والانزلاق):<table class="tbl"><tr><th style="width:44%">النموذج</th><th>صفقات</th><th>وصلت هدف 1</th><th>المتوسط</th></tr>'+mr(SG_IC.A+' '+SG_NM.A,M.A)+mr(SG_IC.V+' '+SG_NM.V,M.V)+mr(SG_IC.P+' '+SG_NM.P,M.P)+mr('<b>الكل</b>',M.all)+mr('ديسمبر لحاله',M.dec)+mr('👁️ فوق الحد',M.over)+'</table>المتوسط = صافي كل صفقة من حجمها. القواعد انختارت على يناير–نوفمبر. ديسمبر للتحقق، بس عينته قليلة وقاعدة الأهداف تعدلت بعد ما شفناه، فما يعتبر إثبات.',
+      '<b>المخاطر:</b> مع حد '+N(SG.cap)+' صفقات متوسط الربح في '+N('2026')+' صغير وممكن يكون صدفة. أسوأ شهر (مارس) متوسطه '+Rr(M.low)+' للصفقة، وصارت '+N(M.streak)+' خسارة ورا بعض. أسوأ نزول متراكم تقريباً '+dn(M.dd)+' من الرصيد لو مخاطرتك '+N('0.5%')+' بكل صفقة. خلها '+N('0.5%')+' أو أقل.',
       '<b>🔥 حركة كبيرة:</b> احتمال '+N('3 ATR')+' أو أكثر بأي اتجاه خلال ساعتين، من وقت اليوم والحجم وضيق الحركة. لما يصير '+N(BM.hot+'%')+' أو أكثر ينبهك: صح '+P(BM_M.va,0)+' من المرات (ديسمبر '+P(BM_M.ho,0)+') والمعتاد '+P(BM.base,0)+'. ما يعرف الاتجاه.',
       '<b>«العملة مشت كثير اليوم»:</b> تطلع لو تحركت '+N(C.m24Late+'%')+' أو أكثر بنفس اتجاه الترشيح خلال '+N('24')+' ساعة قبله. من 2021 لين 2026 هذي الترشيحات خسرت تقريباً '+N('80')+' سنت بكل '+N('$100')+'، والباقي بين '+N('8')+' و'+N('21')+' سنت.',
       '<b>📋</b> اضغط أي سطر (الدخول أو الهدف أو الستوب) وينسخ السعر. <b>📒</b> سجل العملة من ترشيحاتك المحفوظة، بعد الرسوم.',
@@ -3132,10 +3391,15 @@ function infoTexts(){
     ]),
     radar:ul([
       'كل العملات تنفحص بنفس القواعد مع كل إغلاق شمعة. الترتيب: ينتظر الدخول ← شغالة ← قريبة ← الباقي. اضغط أي بطاقة وتنعرض عملتها.',
-      'أي ترشيح جديد: شريط تنبيه فوق + نقطة ملونة على زر العملة + صوت واهتزاز لو شغلتهم.',
-      '📐 '+N('4/5')+' = كم شرط متحقق من شروط ارتداد القناة • 🔥 حركة كبيرة محتملة • ⚡ حركة قوية بحجم عالي آخر نص ساعة • 🐋 حيتان بجهة وحدة.',
-      'بالجوال شغّل «إبقاء الشاشة شغالة» لأن المتصفح يوقف الصفحة لما تنطفي الشاشة.',
+      'أي ترشيح جديد بعملة ثانية: شريط فوق + نقطة ملونة على زر العملة + صوت واهتزاز لو شغلتهم من «🔔 جاهز ينبهك؟».',
+      '📐 '+N('4/5')+' = كم شرط متحقق من شروط ارتداد القناة • 🔥 حركة كبيرة محتملة • ⚡ حركة قوية بحجم عالي آخر نص ساعة • الحيتان والتصفيات في «آخر اللي صار بعملاتك».',
       '<b>القائمة:</b> الحد '+N(C.maxSyms)+' عملة. تبدّل وحدة: ✏️ تعديل ← × ← ➕ إضافة. BTC ثابتة. القياس على القائمة الأصلية بس — أي عملة ثانية ما انقاست.'
+    ]),
+    rd:ul([
+      '✗ = فيه شي يمنع التنبيه، والسطر يقول لك وش هو. أحياناً المتصفح يوقف الصوت لين تلمس الصفحة مرة.',
+      '😴 المتصفح يوقف الصفحة لما تنطفي الشاشة أو تروح لتطبيق ثاني، وما ترن وقتها. «☀️ خل الشاشة شغالة» يخليها صاحية طول ما هي قدامك.',
+      'اضغط أي نوع وينشطب = ما يرن، بس يطلع بالصفحة عادي. «🌙 ساكت» يسكّت الترشيحات الجديدة بس.',
+      '<b>الصفقة اللي قلت عنها «دخلت»</b> ترن دايم (الستوب والهدف والغِ الأمر)، حتى لو الصوت مطفي أو وقت السكوت.'
     ]),
     pt:ul([
       'كل ترشيح ينحفظ هنا تلقائياً مع نتيجته، والنتيجة من صفقات وشموع Binance نفسها.',
@@ -3153,6 +3417,7 @@ function infoTexts(){
     ch:ul([
       '<b>الأسماء:</b> أحمر فوق السعر = مقاومة، أخضر تحته = دعم (من '+tfN('15m')+' و'+tfN('1h')+' و'+tfN('4h')+')، ومعها سعرها وكم تبعد. نكتب أقرب '+N(3)+' من كل جهة. الشريط الأصفر = السعر داخل منطقة قوية.',
       '<b>المربع الأخضر والأحمر</b> = الصفقة: من الدخول لين الهدف، ومن الدخول لين الستوب. ▲▼ الأصفر = شمعة الترشيح. الوقت تحت السعر = كم باقي على إغلاق الشمعة.',
+      '<b>تحريك الشارت:</b> اسحب للجنب = شموع أقدم • إصبعين أو + و − = تكبير وتصغير • ⇆ = رجوع لآخر شمعة. ضغطة مطوّلة ثم سحب = تقرأ السعر تحت إصبعك.',
       '<b>🔔 الجرس:</b> المس الشارت (أو اكتب السعر) ثم «نبّهني هنا». يرن لما يوصله السعر والصفحة مفتوحة. لو كانت مقفلة نقول لك متى وصل لما تفتحها. الحد '+N(C.bellMax)+' جرس.',
       'خط الدايفرجنس يظهر إذا '+N(3)+' مؤشرات أو أكثر من '+N(DV_IND.length)+' اختلفت مع السعر: '+DV_IND.map(x=>N(DV_NM[x])).join('، ')+'. متصل = عادي • متقطع = مخفي.',
       '<b>الدايفرجنس لحاله ما يكفي.</b> على سنة '+N('2026')+' (4 مؤشرات أو أكثر، الهدف '+N('1 ATR')+' قبل '+N('1.2 ATR')+'):<table class="tbl"><tr><th style="width:40%">النوع</th><th>نجح</th><th>أي شمعة</th><th>حالات</th></tr>'+dv('15m')+dv('1h')+'</table>عشان كذا نستخدمه مع حد القناة والاتجاه مو لحاله.',
@@ -3161,8 +3426,8 @@ function infoTexts(){
     liq:ul([
       '<b>معلومة بس</b> — ما تدخل في الترشيح ولا تلغيه، لأن الجدران أوامر تنسحب خلال ثواني.',
       'أحمر فوق = أوامر بيع • أخضر تحت = أوامر شراء • 🧱 جدار '+N('≥ ×'+C.wallMult)+' متوسط المستوى • ★ أقوى جدار • السعر بكل صف = أبعد سعر فيه.',
-      'جودة الجدار من 100: حجم 25 • ثبات 25 • عمر 15 • امتصاص 15 • قرب من دعم أو مقاومة 10 • قرب من السعر 10. العمر يبدأ من لحظة عرض العملة.',
-      '🛡️ يتجدد = انضرب ورجع يتعبى • 🧽 يمتص = ينضرب وهو ثابت • ⚠️ = ينقص بالإلغاء بدون صفقات (تزييف محتمل).',
+      'اضغط «التفاصيل» تحت الجدران وتشوف وش يصير لكل واحد. جودة الجدار من 100: حجم 25 • ثبات 25 • عمر 15 • امتصاص 15 • قرب من دعم أو مقاومة 10 • قرب من السعر 10. العمر يبدأ من لحظة عرض العملة.',
+      '🛡️ يتجدد = انضرب ورجع يتعبى • 🧽 يمتص = ينضرب وهو ثابت • ⚠️ = ينقص بالإلغاء بدون صفقات (تزييف محتمل). ما نحسب أوامر RPI المخفية لأنها ما تظهر بالدفتر.',
       '🔗 Bybit و OKX: ✓ = السيولة حول نفس السعر هناك '+N(XC_RATIO)+' أضعاف المعتاد أو أكثر. ما انقاست تاريخياً.'
     ]),
     lv:ul([
@@ -3236,10 +3501,9 @@ function radarCard(m,s,st){
     if(A.wpos&&A.wpos.ok===0)h+=' <span class="muted" title="طلعت فرصة وفيه 3 صفقات شغالة — نسجل نتيجتها للدراسة فقط">👁️ فوق الحد</span>';
     if(c)h+='<br>'+tfN('1h')+' '+arrow(c.tr1)+' '+tfN('4h')+' '+arrow(c.tr4)+' <span class="muted">• 📐 '+N(c.np+'/5')+'</span>';
   }
-  const f=[],b=A.boom,w=A.whales;
+  const f=[],b=A.boom;
   if(b&&b.hot)f.push('<span title="حركة كبيرة محتملة خلال ساعتين">🔥 '+N(b.p.toFixed(0)+'%')+'</span>');
   if(A.mv)f.push('<span class="'+(A.mv.d>0?'green':'red')+'" title="حركة قوية بحجم عالي">⚡ '+N((A.mv.mv>=0?'+':'')+A.mv.mv.toFixed(1)+' ATR')+'</span>');
-  if(w&&w.thr!=null&&(w.nB+w.nS)>=2&&Math.abs(w.imb)>=0.3)f.push('<span class="'+(w.imb>0?'green':'red')+'" title="الحيتان آخر 5 دقائق">🐋 '+(w.imb>0?'شراء':'بيع')+'</span>');
   return h+(f.length?'<br>'+f.join(' '):'');
 }
 function renderRadar(force){
@@ -3270,45 +3534,47 @@ function renderRadar(force){
 
 // ===================== التنبيهات وعنوان الصفحة =====================
 const BASE_TITLE=document.title;let flashUntil=0,flashTxt='';
-function ensureAudio(){try{if(!G.actx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)G.actx=new AC()}if(G.actx&&G.actx.state==='suspended')G.actx.resume()}catch(_){}}
-function beep(dir){
-  try{ensureAudio();const ctx=G.actx;if(!ctx)return;const t0=ctx.currentTime+0.02;const fr=dir>0?[660,880]:[660,440];
-    fr.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=t0+i*0.18;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.17)})}catch(_){}
-}
-function buzz(dir){try{if(navigator.vibrate)navigator.vibrate(dir>0?[120,80,120]:[320])}catch(_){}}
+function ensureAudio(){try{if(!G.actx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)G.actx=new AC()}if(G.actx&&G.actx.state!=='running'&&G.actx.state!=='closed'){const r=G.actx.resume();if(r&&r.catch)r.catch(()=>{})}}catch(_){}}
 // k: new ترشيح جديد • in وصل الدخول • half هدف 1 • done انتهت
 const sigTxt=p=>(p.d>0?'شراء ':'بيع ')+short(p.s)+'\u200F '+SG_IC[p.m];
-function sigEv(p,k){return k==='new'?'ترشيح جديد':k==='in'?'السعر وصل الدخول':k==='half'?'وصلت هدف 1 — انقل الستوب للدخول':p.out==='sl'?'ضربت الستوب':p.out==='t1'?'وصلت الهدف':p.out==='t2'?'وصلت هدف 2':p.out==='be'?'رجعت للدخول بعد هدف 1':'انتهت المدة'}
-function notifySig(p,k){
-  const t=sigTxt(p)+' — '+sigEv(p,k);flashTxt=t;flashUntil=Date.now()+20000;
-  G.radarAt=0;if(p.s!==G.act)pushAlert(p,k);toast((k==='new'?'🔔 ':'')+t);
-  if(G.sound){beep(k==='done'&&p.out==='sl'?-1:p.d);buzz(p.d)}
-  sysNotify(p,k);renderTitle();
+function sigEv(p,k){return k==='new'?'ترشيح جديد':k==='in'?'السعر وصل الدخول':k==='half'?'وصل هدف 1 — انقل الستوب لسعر الدخول':k==='nf'?'انتهى الوقت — الغِ الأمر من Binance':p.out==='sl'?'ضربت الستوب':p.out==='t1'?'وصلت الهدف':p.out==='t2'?'وصلت هدف 2':p.out==='be'?'رجعت للدخول بعد هدف 1':'خلصت المدة — '+(p.t1!=null?'اقفل الباقي':'اقفلها')+' بسعر السوق'}
+// كل حدث له نغمته • اللي قلت «ما دخلت» عنها ما نشغلك فيها • المكتومة أو وقت السكوت: تنعرض بدون صوت
+function notifySig(p,k,at){
+  const r=rings(p,k),t=sigTxt(p)+' — '+sigEv(p,k)+(at?' (صار '+stripTags(ptAt(at))+')':'');if(k==='new'&&r){p.rg=1;J.need=true}G.radarAt=0;if(p.u===0)return;
+  if(r){flashTxt=t;flashUntil=Date.now()+20000}
+  if(p.s!==G.act)pushAlert(p,k);toast((k==='new'?'🔔 ':'')+t);
+  if(r){playSnd(sndKey(p,k));sysNotify(p,k)}renderTitle();
 }
-// شريط التنبيهات فوق: العملات غير المعروضة • وحدة لكل عملة (الأحدث) • يختفي بعد 10 دقائق أو لما تعرض العملة
+// تنبيه العملات غير المعروضة: سطر لكل عملة (الأحدث، 3 كحد أقصى) • يختفي بعد 10 دقائق أو لما تعرض العملة • صفقتك اللي دخلتها وانتهت يبقى لين تضغطه
 function pushAlert(p,k){
   G.alerts=G.alerts.filter(a=>a.sym!==p.s);G.alerts.unshift({p,k,sym:p.s,at:Date.now()});
   if(G.alerts.length>C.alertMax)G.alerts.length=C.alertMax;
   renderAlerts();
 }
 function dismissAlerts(sym){const n=G.alerts.length;G.alerts=sym?G.alerts.filter(a=>a.sym!==sym):[];if(G.alerts.length!==n)renderAlerts()}
-function pruneAlerts(now){const keep=G.alerts.filter(a=>now-a.at<C.alertKeep&&a.sym!==G.act&&MK.has(a.sym));if(keep.length!==G.alerts.length){G.alerts=keep;renderAlerts()}}
+function pruneAlerts(now){const keep=G.alerts.filter(a=>now-a.at<C.alertKeep&&a.sym!==G.act&&MK.has(a.sym)&&a.p.u!==0);if(keep.length!==G.alerts.length){G.alerts=keep;renderAlerts()}}
+const ackDue=()=>{const n=serverNow();return J.L.filter(p=>p.ok===1&&p.u===1&&!sgOpen(p)&&!p.ak&&n-p.tx<864e5&&p.s!==G.act&&G.list.includes(p.s))};
+function alertRow(p){
+  const st=sgStat(p),o=doNow(p,serverNow());
+  return '<div class="alert '+(p.d>0?'aB':'aS')+'"><button class="aGo" data-alert="'+p.s+'"><b>'+(p.d>0?'🟢 شراء ':'🔴 بيع ')+'<span class="n">'+short(p.s)+'</span></b> '+SG_IC[p.m]+' '+(o?o.i+' <b>'+o.t+'</b>'+(p.st==='pend'?' <span class="muted">'+o.s+'</span>':''):'<span class="'+st.c+'">'+st.t+'</span>')+'</button><button class="aX" data-dis="'+p.s+'" title="إخفاء" aria-label="إخفاء التنبيه">×</button></div>';
+}
 function renderAlerts(){
-  const h=BL.L.filter(b=>b.r!=null&&bellMine(b)).sort((a,b)=>b.a-a.a).slice(0,C.alertMax).map(b=>'<div class="alert aL"><button class="aGo" data-bgo="'+b.t+'"><b>🔔 <span class="n">'+esc(short(b.s))+'</span></b> وصل '+N(fpx(b.p,b.n))+' — '+bellWhen(b)+(b.l?' <span class="muted">(والصفحة مو شغالة)</span>':'')+' <span class="muted">← اضغط للعرض</span></button><button class="aX" data-bdel="'+b.t+'" title="إخفاء" aria-label="إخفاء الجرس">×</button></div>').join('')+G.alerts.map(a=>{const p=a.p,st=sgStat(p);
-    return '<div class="alert '+(p.d>0?'aB':'aS')+'"><button class="aGo" data-alert="'+a.sym+'"><b>'+(p.d>0?'🟢 شراء ':'🔴 بيع ')+'<span class="n">'+short(a.sym)+'</span></b> '+SG_IC[p.m]+' '+(a.k==='new'?'دخول '+N(fpx(p.e,edp(p)))+' • ':'')+N(hms(new Date(a.at)))+' — <span class="'+st.c+'">'+st.t+'</span> <span class="muted">← اضغط للعرض</span></button><button class="aX" data-dis="'+a.sym+'" title="إخفاء" aria-label="إخفاء التنبيه">×</button></div>'}).join('');
+  if(tapHeld())return;
+  const U=ackDue();for(const a of G.alerts)if(!U.includes(a.p))U.push(a.p);
+  const h=BL.L.filter(b=>b.r!=null&&bellMine(b)).sort((a,b)=>b.a-a.a).slice(0,C.alertMax).map(b=>'<div class="alert aL"><button class="aGo" data-bgo="'+b.t+'"><b>🔔 <span class="n">'+esc(short(b.s))+'</span></b> وصل '+N(fpx(b.p,b.n))+' — '+bellWhen(b)+(b.l?' <span class="muted">(والصفحة مو شغالة)</span>':'')+' <span class="muted">← اضغط للعرض</span></button><button class="aX" data-bdel="'+b.t+'" title="إخفاء" aria-label="إخفاء الجرس">×</button></div>').join('')+U.slice(0,5).map(alertRow).join('');
   setHTML('alertBar',h);const el=$('alertBar');if(el){const d=h?'block':'none';if(el.style.display!==d)el.style.display=d}
 }
 // إشعار النظام (الكمبيوتر غالباً): فقط لما الصفحة بالخلفية وبعد إذنك
 function sysNotify(p,k){
-  if(!G.notif||!document.hidden)return;
+  if(!G.notif||!NTF_OK||!document.hidden)return;
   try{
-    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    if(Notification.permission!=='granted')return;
     const dp=edp(p),n=new Notification('حبيب • '+sigTxt(p)+' — '+sigEv(p,k),{body:'الدخول '+fpx(p.e,dp)+(p.p2==null?' • الهدف '+fpx(p.p1,dp):' • هدف 1 '+fpx(p.p1,dp)+' • هدف 2 '+fpx(p.p2,dp))+' • الستوب '+fpx(p.sl,dp),tag:'kfoo-'+p.s});
     n.onclick=()=>{try{window.focus();switchSym(p.s)}catch(_){}try{n.close()}catch(_){}};
   }catch(_){}
 }
 function toggleNotif(){
-  if(!('Notification' in window)){toast('المتصفح هذا ما يدعم إشعارات النظام');return}
+  if(!NTF_OK)return;// الجوال ما يسمح بإشعارات من صفحة عادية ← الزر ما يطلع فيه
   if(G.notif){G.notif=false;lsSet('kfoo.card.notif','0');renderSettings();toast('إشعارات النظام: إيقاف');return}
   const done=p=>{
     if(p!=='granted'){toast(p==='denied'?'الإشعارات مرفوضة من إعدادات المتصفح لهذه الصفحة':'ما تم السماح بالإشعارات');return}
@@ -3323,7 +3589,7 @@ let wakePend=false;
 async function wakeOn(){
   if(!G.wake||document.hidden||G.wakeLock||wakePend||!('wakeLock' in navigator))return;
   wakePend=true;
-  try{const l=await navigator.wakeLock.request('screen');if(!G.wake)Promise.resolve().then(()=>l.release()).catch(()=>{});else{G.wakeLock=l;l.addEventListener('release',()=>{if(G.wakeLock===l){G.wakeLock=null;renderSettings()}})}}catch(_){}
+  try{const l=await navigator.wakeLock.request('screen');if(!G.wake)Promise.resolve().then(()=>l.release()).catch(()=>{});else{G.wakeLock=l;G.wkAt=Date.now();l.addEventListener('release',()=>{if(G.wakeLock===l){G.wakeLock=null;renderSettings()}})}}catch(_){}
   wakePend=false;renderSettings();
 }
 function wakeOff(){const l=G.wakeLock;G.wakeLock=null;if(l)Promise.resolve().then(()=>l.release()).catch(()=>{});renderSettings()}
@@ -3343,6 +3609,7 @@ function buildCopy(){
   const p=A.pos,L=['منظومة حبيب • '+S.sym+'.P • '+fdt(new Date(A.now)),'السعر: '+fp(A.price)],R=x=>fpct(x*sgRk(p));
   if(p){const dp=edp(p),f=x=>fpx(x,dp),pc=x=>fpct(p.d*(x-p.e)/p.e*100),o=sgOuts(p);
     L.push('الترشيح: '+(p.d>0?'شراء (Long)':'بيع (Short)')+' — '+SG_NM[p.m]+' • '+fdt(new Date(p.te-(G.clockOff||0)))+(p.bk?' (انحسب والصفحة كانت مقفلة)':''));
+    {const o=doNow(p,A.sNow);if(o)L.push('وش أسوي الآن: '+stripTags(o.t+(o.s?' ('+o.s+')':'')))}
     L.push('الحالة: '+stripTags(sgStat(p,A.sNow).t)+(p.st!=='pend'?' • لو قفلت الآن '+R(sgNowR(p,A.price)):''));
     L.push('الدخول: '+f(p.e)+' (أمر معلّق Limit)');
     L.push((p.p2==null?'الهدف (الكمية كلها): ':'هدف 1 (نص الكمية): ')+f(p.p1)+' ('+pc(p.p1)+') — قبل '+sgSrc(p.s1));
@@ -3370,7 +3637,7 @@ async function copyTxt(txt,msg){
 }
 // إصبعك على سطر بالبطاقة أو بالأكثر حركة: ما نبدّله لين ترفعه، عشان الضغطة ما تضيع ولا تروح لغيره
 let tapAt=0;const tapHeld=()=>Date.now()-tapAt<800;
-document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t.closest&&t.closest('#plan,#mvG'))tapAt=Date.now()},true);
+document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t.closest&&t.closest('#plan,#mvG,#evBar,#alertBar,#secRd'))tapAt=Date.now()},true);
 for(const k of ['pointerup','pointercancel'])document.addEventListener(k,()=>{const a=tapAt;if(a)setTimeout(()=>{if(tapAt===a)tapAt=0},120)},true);
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
 
@@ -3384,7 +3651,8 @@ function switchSym(s){
   if(S.running&&S.A&&S.A.price!=null)refreshM(S);else placeholders();
   setBtn();renderRadar(true);renderBells();renderTitle();
 }
-function toCard(){const el=$('decCard');if(!el)return;const ab=$('alertBar'),off=ab&&ab.style.display!=='none'?ab.offsetHeight+8:8;try{window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-off),behavior:'smooth'})}catch(_){}}
+function toCard(){toEl($('decCard'))}
+function toEl(el){if(!el)return;const ab=$('alertBar'),off=ab&&ab.style.display!=='none'?ab.offsetHeight+8:8;try{window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-off),behavior:'smooth'})}catch(_){}}
 function goSym(s){if(s!==G.act)switchSym(s);toCard()}
 function reRender(){const m=actM();if(m&&m.A)render(m.A)}
 function addSym(){
@@ -3446,7 +3714,7 @@ function initSettings(){
     el.addEventListener('toggle',()=>{if(!!G.openSec[k]!==el.open||!Object.prototype.hasOwnProperty.call(G.openSec,k)){G.openSec[k]=el.open;lsSet('kfoo.card.open',JSON.stringify(G.openSec))}if(el.open)reRender()});
   }
   $('symIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSym()}});
-  try{if(G.notif&&!('Notification' in window&&Notification.permission==='granted'))G.notif=false}catch(_){G.notif=false}
+  try{if(G.notif&&!(NTF_OK&&Notification.permission==='granted'))G.notif=false}catch(_){G.notif=false}
   renderSettings();
 }
 
@@ -3461,8 +3729,8 @@ function stepMarket(now,isA){
 }
 function tick(force){
   const now=Date.now();
-  if(G.lastLoopAt&&now-G.lastLoopAt>C.gapReset)G.freezeAt=now;
-  G.lastLoopAt=now;
+  if(G.lastLoopAt&&now-G.lastLoopAt>C.gapReset){G.freezeAt=now;sleepNote(G.lastLoopAt,now)}
+  G.lastLoopAt=now;aliveTick(now);
   const act=actM();if(!act)return;S=act;
   watchdog(now);inM(act,pollTick);if(now-XC.syncAt>=2000)xcSync();
   // العملة المعروضة كل 0.5 ث • عملات الرادار كل ~1 ث موزعة على الدورات (نصها بكل دورة، الأقدم أول) عشان ما تتجمع كلها بنفس اللحظة وتبطّئ الجوال
@@ -3477,28 +3745,33 @@ function tick(force){
     const cap=Math.max(1,Math.ceil(nBg*C.tickMs/C.bgTickMs));
     for(const m of due.slice(0,cap))inM(m,()=>stepMarket(now,false));
   }
-  capStep(now);whyStep(now);sgOrphans(now);jTick();startNext(now);pruneAlerts(now);bellStep(now);mvStep(now);renderTitle();
+  capStep(now);whyStep(now);sgOrphans(now);jTick();startNext(now);pruneAlerts(now);bellStep(now);mvStep(now);evStep(now);lateStep();renderTitle();
   if(now-(G.tTry||0)>(G.tOff==null?3e4:6e5)){G.tTry=now;syncTime()}
-  if(!document.hidden||force===true){if(act.A)render(act.A);else renderTrades();renderRadar(force===true);if(secOpen('secCh'))renderBells()}
+  if(!document.hidden||force===true){if(act.A)render(act.A);else renderTrades();renderRadar(force===true);renderEv();if(secOpen('secCh'))renderBells()}
 }
 document.addEventListener('click',e=>{
-  if((G.sound&&!G.actx)||bellMute())ensureAudio();
+  if(G.sound||BL.n>0||J.L.some(p=>p.u===1&&sgOpen(p)))ensureAudio();// أي ضغطة ترجّع الصوت لو المتصفح وقفه
   const t=e.target;if(!t||!t.closest)return;
   const rc=t.closest('[data-go]');if(rc){goSym(rc.dataset.go);return}
   const cp=t.closest('[data-cp]');if(cp){copyRow(cp);return}
   const mr=t.closest('a.mvR.mine');if(mr&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();goSym(mr.dataset.mv);return}
   const b=t.closest('button');if(!b)return;
-  if(b.dataset.alert){switchSym(b.dataset.alert);toCard();return}
-  if(b.dataset.dis){dismissAlerts(b.dataset.dis);return}
-  if(b.dataset.bgo){bellGo(b.dataset.bgo);return}
-  if(b.dataset.bdel){bellDel(b.dataset.bdel);return}
+  if(b.dataset.alert){tapAt=0;switchSym(b.dataset.alert);toCard();return}
+  if(b.dataset.dis){tapAt=0;for(const p of ackDue())if(p.s===b.dataset.dis){p.ak=1;J.need=true}dismissAlerts(b.dataset.dis);renderAlerts();return}
+  if(b.dataset.use!=null){useSet(b.dataset.id,b.dataset.use);return}
+  if(b.dataset.ack){ackSet(b.dataset.ack);return}
+  if(b.dataset.go2){tapAt=0;goSym(b.dataset.go2);return}
+  if(b.dataset.rg){tapAt=0;ringSet(b.dataset.rg);return}
+  if(b.dataset.snd){playSnd(b.dataset.snd);return}
+  if(b.dataset.bgo){tapAt=0;bellGo(b.dataset.bgo);return}
+  if(b.dataset.bdel){tapAt=0;bellDel(b.dataset.bdel);return}
   if(b.dataset.mvw){mvWin(b.dataset.mvw);return}
   if(b.dataset.del){delSym(b.dataset.del);return}
   if(b.dataset.sym){switchSym(b.dataset.sym);return}
   if(b.dataset.ctf){if(CHART_TF.includes(b.dataset.ctf)&&G.ctf!==b.dataset.ctf){G.ctf=b.dataset.ctf;lsSet('kfoo.card.ctf',G.ctf);const m=actM();if(m&&m.A)inM(m,()=>renderChart(m.A,true))}return}
   if(b.dataset.osc){if(OSC[b.dataset.osc]&&G.osc!==b.dataset.osc){G.osc=b.dataset.osc;lsSet('kfoo.card.osc',G.osc);const m=actM();if(m&&m.A)inM(m,()=>renderChart(m.A,true))}return}
-  if(b.dataset.ptf){if(PT_F[b.dataset.ptf]){G.ptf=b.dataset.ptf;G.ptN=20;lsSet('kfoo.card.ptf',G.ptf);renderTrades(true)}return}
-  if(b.dataset.ptp){if(PT_P[b.dataset.ptp]){G.ptp=b.dataset.ptp;G.ptN=20;lsSet('kfoo.card.ptp',G.ptp);renderTrades(true)}return}
+  if(b.dataset.ptf){if(PT_F[b.dataset.ptf]){G.ptf=b.dataset.ptf;G.ptN=3;lsSet('kfoo.card.ptf',G.ptf);renderTrades(true)}return}
+  if(b.dataset.ptp){if(PT_P[b.dataset.ptp]){G.ptp=b.dataset.ptp;G.ptN=3;lsSet('kfoo.card.ptp',G.ptp);renderTrades(true)}return}
   if(b.id==='ptMore'){G.ptN+=20;renderTrades(true);return}
   if(b.id==='iabX'){lsSet('kfoo.card.iab','0');const el=$('iabBar');if(el)el.style.display='none';return}
   switch(b.id){
@@ -3506,16 +3779,24 @@ document.addEventListener('click',e=>{
     case 'copyBtn':copyCard();break;
     case 'blBtn':bellIn();break;
     case 'xhX':xhClear();break;
+    case 'zIn':zoomBy(1/1.4);break;
+    case 'zOut':zoomBy(1.4);break;
+    case 'zNow':zoomNow();break;
+    case 'evT':tapAt=0;EV.open=!EV.open;EV.n=C.evN;renderEv();break;
+    case 'evMore':tapAt=0;EV.n+=9;renderEv();break;
+    case 'rdChip':{const el=$('secRd');if(el){el.open=true;tapAt=0;renderReady();toEl(el)}break}
+    case 'qBtn':tapAt=0;RG.q=RG.q?0:1;rgSave();renderReady();break;
+    case 'wlMore':wlOpen=!wlOpen;reRender();break;
     case 'symAdd':addSym();break;
     case 'symEdit':G.edit=!G.edit;renderTabs();renderRadar(true);break;
     case 'symDef':defSyms();break;
     case 'jCsv':case 'jCsv2':jCsv();break;
     case 'jClear':jClear();tick(true);break;
     case 'oldClr':oldClear();renderJournal(true);break;
-    case 'soundBtn':G.sound=!G.sound;lsSet('kfoo.card.sound',G.sound?'1':'0');if(G.sound){ensureAudio();beep(1);buzz(1);toast('الصوت والاهتزاز شغالين — مع كل ترشيح جديد في أي عملة')}renderSettings();break;
+    case 'soundBtn':G.sound=!G.sound;lsSet('kfoo.card.sound',G.sound?'1':'0');tapAt=0;if(G.sound){sndEnd=0;playSnd('new1');toast('🔊 الصوت والاهتزاز شغالين')}else toast('🔕 انطفى الصوت — صفقتك اللي دخلتها بس ترن');renderSettings();break;
     case 'radarBtn':toggleRadar();break;
-    case 'wakeBtn':G.wake=!G.wake;lsSet('kfoo.card.wake',G.wake?'1':'0');if(G.wake){wakeOn();toast('الشاشة تبقى شغالة طول ما الصفحة مفتوحة قدامك')}else wakeOff();renderSettings();break;
-    case 'notifBtn':toggleNotif();break;
+    case 'wakeBtn':tapAt=0;G.wake=!G.wake;lsSet('kfoo.card.wake',G.wake?'1':'0');if(G.wake){wakeOn();toast('الشاشة تبقى شغالة طول ما الصفحة مفتوحة قدامك')}else wakeOff();renderSettings();break;
+    case 'notifBtn':tapAt=0;toggleNotif();break;
   }
 });
 // بطاقات الرادار تشتغل بالكيبورد أيضاً (Enter أو مسافة)
@@ -3527,13 +3808,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick(true
 window.addEventListener('pagehide',()=>jSave());
 window.HABIB=window.KFOO={get S(){return actM()},G,MK,J,C,JD,inM,actM,allSyms,syncMarkets,wUsed,wOf,serverNow,
   calcRSI,calcATR,atrSeries,emaSeries,closedK,trendOf,calcDMI,calcCCI,calcMACD,calcAroon,kfooOf,calcCVD,calcWhales,whaleLabel,calcBtc,btcAgainst,calcLiq,calcFund,calcOI,
-  pickWall,scoreWall,wallDef,wallQ,absorb,updWalls,wClear,wNew,median,analyze,stepMarket,ctxAnalyze,calcVP,calcVWAP,dwLevels,bbwSeries,bbwPctOf,exploOf,marketState,liqEst,srOf,placeTxt,sessInfo,tzNow,
+  pickWall,scoreWall,wallDef,wallQ,absorb,updWalls,wClear,wNew,median,analyze,stepMarket,ctxAnalyze,calcVP,calcVWAP,dwLevels,bbwSeries,bbwPctOf,exploOf,marketState,liqEst,srOf,sessInfo,tzNow,
   onDepth,tryAdopt,bookFromSnap,applyEv,onAgg,mergeTrades,onKline,putCandle,parseK,buildCopy,setTick,roundTick,fpct,fp,posSize,dropBook,
   regLog,channelOf,chPos,chAll,emaV,dvSeries,pivIdx,divOf,dvNow,dvTxt,DV_IND,DV_Y,CH_TF,flowOf,latInfo,syncTime,renderChart,calcSq,sqTxt,SQ_M,pctBelow,XC,xcEval,xcCheck,xcBase,xcByCands,xcSync,
   SG,SG_NM,SG_M,sgIdx,sgRow,sgAV,sgP,sgLv,sgPlan,sgNew,sgTouch,sgBar,sgRun,sgCheck,sgNet,sgOuts,sgNowR,sgSrc,sgStat,sgStep,sgRR,sgRk,capStep,capFull,capFront,capSort,whyCtx,whyCodes,whyEnd,whyAfter,whyStep,WY,WY_M,WIN_W,whyLine,sgTick,sgSync,sgLoad,sgPos,sgOrphans,BM,BM_M,boomOf,
   jSave,jLoad,jParse,jValid,jStats,ptSummary,ptIn,renderTrades,renderJournal,tick,radarState,radarOrder,LS_OK,DEF_SYMS,cleanSyms,setList,delSym,defSyms,infoTexts,notifySig,switchSym,
-  BL,bellAdd,bellDel,bellStep,bellTrade,bellLoad,bellGo,bellWhen,numIn,MV,mvStep,mvRank,mvSnap,mvPc,mvWin,mvCoin,coinRec,nTrades,posNotes,drawOver,xhSet,cdTxt,renderAlerts,renderPrice,loadInfo,get chG(){return chG},get XH(){return XH}};
-renderInfo();mvInit();chTouch();jLoad();initSettings();syncMarkets();S=actM();renderTabs();placeholders();bellLoad();bellDrop();showIab();openPub();openMkt();
+  BL,bellAdd,bellDel,bellStep,bellTrade,bellLoad,bellGo,bellWhen,numIn,MV,mvStep,mvRank,mvSnap,mvPc,mvWin,mvCoin,coinRec,nTrades,posNotes,drawOver,xhSet,cdTxt,renderAlerts,renderPrice,loadInfo,getJSON,sgEnd,xhClear,reRender,LATE,lateStep,sgChanged,doNow,doHTML,trainOf,trainHTML,useSet,ackSet,jU,RG,rings,ringOk,quietNow,SND,sndKey,playSnd,SLP,readyRows,renderReady,EV,evAdd,evRows,evStep,flipOf,renderEv,srBar,ZV,zoomBy,zoomNow,panTo,YR_M,get chG(){return chG},get XH(){return XH}};
+renderInfo();mvInit();chTouch();jLoad();evLoad();readyInit();initSettings();syncMarkets();S=actM();renderTabs();placeholders();bellLoad();bellDrop();showIab();openPub();openMkt();
 setInterval(tick,C.tickMs);wakeOn();
 })();
 </script>
