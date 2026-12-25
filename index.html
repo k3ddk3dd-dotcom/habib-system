@@ -7,28 +7,28 @@
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0 auto;max-width:1280px;background:#060a12;color:#e8ecf3;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:10px;line-height:1.45}
+body{margin:0 auto;max-width:1280px;background:#060a12;color:#e8ecf3;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:10px 10px calc(74px + env(safe-area-inset-bottom));line-height:1.45}
 h3{font-size:15px;margin:2px 0 10px}
 h4{font-size:13px;margin:12px 0 4px;color:#cbd5e1}
 h5{font-size:12.5px;margin:0 0 4px;color:#cbd5e1}
-.top{background:#0a1220;border:1px solid #1e2a3d;border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.top{padding:2px 4px 6px}
 .hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .hdrR{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .brand{font-weight:900;font-size:16px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
 .tab{padding:7px 12px;border:1px solid #2a3a52;border-radius:999px;background:#111a2a;color:#cbd5e1;cursor:pointer;font:inherit;font-size:13px}
-.tab.active{background:#f5c518;color:#111;font-weight:800;border-color:#f5c518}
+.tab.active{background:#2563eb;color:#fff;font-weight:800;border-color:#3b82f6}
 .tabWrap{display:inline-flex;align-items:center;border:1px solid #2a3a52;border-radius:999px;background:#111a2a}
 .tabWrap .tab{border:0}
-.tabWrap.active{background:#f5c518;border-color:#f5c518}.tabWrap.active .tab{background:#f5c518;color:#111;font-weight:800}
+.tabWrap.active{background:#2563eb;border-color:#3b82f6}.tabWrap.active .tab{background:transparent;color:#fff;font-weight:800}
 .tabX{border:0;background:transparent;color:#94a3b8;cursor:pointer;font:inherit;font-size:14px;padding:4px 9px 4px 6px}
-.tabWrap.active .tabX{color:#111}
+.tabWrap.active .tabX{color:#fff}
 .addRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .addRow input{flex:1;min-width:120px;max-width:200px;padding:7px 11px;border-radius:999px;border:1px solid #2a3a52;background:#0b1322;color:#e8ecf3;font:inherit;font-size:13px;direction:ltr;text-align:left}
 .card{background:linear-gradient(135deg,#0a1a2e 0%,#0a2e2a 55%,#0f3a2e 100%);border:1px solid #1e5a4a;border-radius:18px;padding:12px 14px;margin-bottom:10px}
 .card.buy{border-color:#22c55e;box-shadow:0 0 0 1px #22c55e inset}
 .card.sell{border-color:#ef4444;box-shadow:0 0 0 1px #ef4444 inset;background:linear-gradient(135deg,#1a0f14 0%,#2a1214 60%,#3a1416 100%)}
-.pRow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.pRow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;align-items:center}
 .sym{font-size:19px;font-weight:800}
 .big{font-size:30px;font-weight:900;line-height:1.15}
 .green{color:#22c55e}.red{color:#ef4444}.gold{color:#f5c518}.blue{color:#60a5fa}.muted{color:#94a3b8;font-size:12px}
@@ -38,25 +38,25 @@ h5{font-size:12.5px;margin:0 0 4px;color:#cbd5e1}
 .row>span:first-child{color:#cbd5e1}
 .row b{text-align:left}
 .stateLine{margin:8px 0 2px;font-weight:800;font-size:14px;line-height:1.6}
-.decHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
+.decHead{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08)}
 .decision{font-size:19px;font-weight:900}
 .plan{margin-top:8px}
 .tgt{display:grid;grid-template-columns:minmax(0,1fr) auto 74px;align-items:center;gap:2px 10px;padding:8px 10px;border-radius:12px;margin:5px 0;font-size:13px}
 .tgt b{font-size:17px}.tgt b.tp{font-size:15px;text-align:left}.tgt .srcL{display:block;font-size:12px;line-height:1.6}
-.tE{background:rgba(245,197,24,.08);border:1px solid #f5c518}.t1{background:#0f2a1a;border:1px solid #22c55e}.t2{background:#0a2a4a;border:1px solid #2b7fff}.tS{background:#2a0f0f;border:1px solid #ef4444}
+.tE{background:rgba(226,232,240,.07);border:1px solid #94a3b8}.t1{background:#0f2a1a;border:1px solid #22c55e}.t2{background:#0a2a4a;border:1px solid #2b7fff}.tS{background:#2a0f0f;border:1px solid #ef4444}
 .chk{list-style:none;padding:0;margin:6px 0}
 .chk li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #1a2536;font-size:13px}
-.ok{color:#22c55e}.no{color:#ef4444}.wa{color:#f59e0b}
+.ok{color:#22c55e}.no{color:#ef4444}.wa{color:#fb923c}
 .err{background:#2a0f0f;border:1px solid #ef4444;border-radius:10px;padding:10px;font-size:12px;line-height:1.8}
-.warn{background:#2a1f0a;border:1px solid #f59e0b;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.8;margin-top:8px}
+.warn{background:#26170b;border:1px solid #9a4a12;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.8;margin-top:8px}
 .info{background:#0a2a4a;border:1px solid #2b7fff;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.7;margin-top:8px}
-.btn{padding:10px;border-radius:10px;border:0;background:#f5c518;font:inherit;font-weight:800;cursor:pointer;width:100%;color:#111}
+.btn{padding:10px;border-radius:10px;border:1px solid #2a3a52;background:#16233a;font:inherit;font-weight:800;cursor:pointer;width:100%;color:#e8ecf3}
 .btn2{padding:8px 12px;border-radius:10px;border:1px solid #2a3a52;background:#16233a;color:#e8ecf3;font:inherit;font-size:13px;cursor:pointer}
 .btn2.sm{padding:4px 10px;font-size:15px;line-height:1.2}
 .btn:disabled,.btn2:disabled{opacity:.6;cursor:wait}
 .btnRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.live{color:#22c55e;font-weight:800;font-size:13px}.live.rest{color:#f59e0b}.live.off{color:#ef4444}
-.n{unicode-bidi:isolate;direction:ltr}.nr{unicode-bidi:isolate;direction:rtl}.nw{white-space:nowrap}
+.live{color:#22c55e;font-weight:800;font-size:13px}.live.rest{color:#fb923c}.live.off{color:#ef4444}
+.n{unicode-bidi:isolate;direction:ltr}.nr{unicode-bidi:isolate;direction:rtl}.n,.nw{white-space:nowrap}
 .flashUp{color:#22c55e}.flashDn{color:#ef4444}
 .gatesBox{margin-top:8px}
 .gatesBox>summary{cursor:pointer;list-style:none;line-height:2}
@@ -76,8 +76,8 @@ h5{font-size:12.5px;margin:0 0 4px;color:#cbd5e1}
 .chRd{display:flex;align-items:center;gap:8px;min-height:30px;font-size:13px;line-height:1.7}.chRd>span{flex:1;min-width:0}
 .blRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
 .blRow input{flex:1 1 76px;min-width:76px;max-width:150px;width:0;padding:8px 11px;border-radius:10px;border:1px solid #2a3a52;background:#0b1322;color:#e8ecf3;font:inherit;font-size:16px;direction:ltr;text-align:left}
-.blBt{border-color:#a16207;background:#2a2008;color:#f5c518;font-weight:700}
-.blL{display:flex;gap:6px;flex-wrap:wrap}.blC{display:inline-flex;align-items:center;border:1px solid #a16207;border-radius:999px;background:#1a1608;margin-bottom:4px}
+.blBt{border-color:#9a4a12;background:#26170b;color:#fdba74;font-weight:700}
+.blL{display:flex;gap:6px;flex-wrap:wrap}.blC{display:inline-flex;align-items:center;border:1px solid #9a4a12;border-radius:999px;background:#1d1209;margin-bottom:4px}
 .blC button{border:0;background:transparent;color:#e8ecf3;font:inherit;font-size:12.5px;padding:5px 4px 5px 10px;cursor:pointer}.blC button+button{color:#94a3b8;font-size:16px;line-height:1;padding:5px 6px 5px 10px}.blC button *{pointer-events:none}
 .chSep{display:inline-block;width:10px}
 .mini{background:rgba(0,0,0,.28);border:1px solid #1e2a3d;border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.65;min-width:0}
@@ -88,7 +88,7 @@ h5{font-size:12.5px;margin:0 0 4px;color:#cbd5e1}
 .tag{display:inline-block;padding:0 6px;border-radius:6px;font-size:11.5px;margin:1px 2px;background:#1e293b;color:#cbd5e1;white-space:nowrap}
 .tag.on{background:#14532d;color:#86efac}.tag.off{background:#1e293b;color:#64748b}.tag.na{background:#1e293b;color:#94a3b8;border:1px dashed #475569}
 .wallRow{padding:6px 4px;border-bottom:1px solid #1a2536;font-size:13px}
-.wallRow.sel{background:rgba(245,197,24,.09);border-radius:8px}
+.wallRow.sel{background:rgba(226,232,240,.08);border-radius:8px}
 .wallRow .l1{display:flex;justify-content:space-between;gap:8px}
 .ptR{border:1px solid #1e2a3d;border-radius:10px;padding:8px 10px;margin-top:8px;background:rgba(0,0,0,.22);font-size:12.5px;line-height:1.75}
 .ptR.win{border-color:#166534}.ptR.loss{border-color:#7f1d1d}.ptR.on{border-color:#1d4ed8}
@@ -102,7 +102,7 @@ h5{font-size:12.5px;margin:0 0 4px;color:#cbd5e1}
 .tbl th,.tbl td{padding:5px 3px;border-bottom:1px solid #1a2536;text-align:center;overflow-wrap:anywhere}
 .tbl th{color:#94a3b8;font-weight:700}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.pB{background:#14532d;color:#86efac}.pS{background:#7f1d1d;color:#fca5a5}.pM{background:#334155;color:#e2e8f0}.pW{background:#78350f;color:#fde68a}
+.pB{background:#14532d;color:#86efac}.pS{background:#7f1d1d;color:#fca5a5}.pM{background:#334155;color:#e2e8f0}.pW{background:#7c2d12;color:#fed7aa}
 .set{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}
 .set input[type=number]{width:96px;padding:6px 8px;border-radius:8px;border:1px solid #2a3a52;background:#0b1322;color:#e8ecf3;font:inherit;direction:ltr}
 .set select,.selDim{padding:6px 8px;border-radius:8px;border:1px solid #2a3a52;background:#0b1322;color:#e8ecf3;font:inherit;font-size:13px}
@@ -120,19 +120,19 @@ details.sec[open]>summary{margin-bottom:8px}
 #errTop{display:none;margin-bottom:10px}
 #dataWarn{margin-top:4px}
 #dataWarn:empty{display:none}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0f2a1a;border:1px solid #22c55e;color:#e8ecf3;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;font-size:14px;max-width:90vw}
+.toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#0f2a1a;border:1px solid #22c55e;color:#e8ecf3;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;font-size:14px;max-width:90vw}
 .toast.show{opacity:1}
 .bd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-start:7px;vertical-align:middle;box-sizing:border-box}
 .bd.bBuy{background:#22c55e;box-shadow:0 0 7px #22c55e}
 .bd.bSell{background:#ef4444;box-shadow:0 0 7px #ef4444}
-.bd.bPend{background:#f5c518}
-.bd.bNear{border:2px solid #f5c518}
-.active .bd.bPend{background:#111}.active .bd.bNear{border-color:#111}
-.alertBar{display:none;position:sticky;top:0;z-index:8;margin-bottom:10px}
+.bd.bPend{background:#fb923c}
+.bd.bNear{border:2px solid #fb923c}
+.bd.bGold{background:#f5c518;box-shadow:0 0 7px #f5c518}
+.alertBar{display:none;position:sticky;top:50px;z-index:7;margin-bottom:10px}
 .alert{display:flex;gap:6px;margin-bottom:6px}
 .aGo{flex:1;min-width:0;text-align:right;padding:9px 12px;border-radius:12px;border:1px solid #22c55e;background:#0f2a1a;color:#e8ecf3;font:inherit;font-size:13px;line-height:1.6;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .alert.aS .aGo{border-color:#ef4444;background:#2a0f0f}
-.alert.aL .aGo{border-color:#f5c518;background:#2a2208}
+.alert.aL .aGo{border-color:#fb923c;background:#26170b}
 .aGo *{pointer-events:none}
 .aX{flex:0 0 auto;border:1px solid #2a3a52;background:#111a2a;color:#94a3b8;border-radius:12px;padding:0 13px;cursor:pointer;font:inherit;font-size:18px}
 .rHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -140,10 +140,10 @@ details.sec[open]>summary{margin-bottom:8px}
 .rc{background:#0b1322;border:1px solid #1e2a3d;border-radius:12px;padding:8px 10px;cursor:pointer;font-size:12.5px;line-height:1.6;min-width:0}
 .rc *{pointer-events:none}
 .rc:hover{border-color:#334155}
-.rc.ract{box-shadow:inset 0 0 0 2px #f5c518}
+.rc.ract{box-shadow:inset 0 0 0 2px #3b82f6}
 .rc.rbuy{background:rgba(34,197,94,.16);border-color:#22c55e}
 .rc.rsell{background:rgba(239,68,68,.16);border-color:#ef4444}
-.rc.rpend{background:rgba(245,197,24,.10);border-color:#a16207}
+.rc.rpend{background:rgba(251,146,60,.10);border-color:#9a4a12}
 .stp{font-weight:800;font-size:13.5px;line-height:1.7;margin:2px 0 4px}.stp .muted{font-weight:400}
 .whyR{margin:3px 0;padding:4px 8px;border-right:3px solid #334155;background:rgba(148,163,184,.07);border-radius:6px;font-size:12.5px;line-height:1.7;font-weight:400}
 .why{margin-top:6px;font-size:12.5px;line-height:1.7;color:#cbd5e1}
@@ -154,35 +154,35 @@ details.sec[open]>summary{margin-bottom:8px}
 .lnkR{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.lnkR a{color:#93c5fd;border:1px solid #2a3a52;border-radius:10px;padding:7px 12px;font-size:13px;text-decoration:none}
 .ver{font-size:11px;font-weight:700;color:#94a3b8;border:1px solid #2a3a52;border-radius:999px;padding:1px 7px;margin-inline-start:4px;vertical-align:middle}
 .mv2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0}.mv2.old{opacity:.5}.mvH{font-weight:800;font-size:13px;margin-bottom:4px}
-.mvR{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 6px;padding:6px 9px;margin-bottom:5px;border:1px solid #1e2a3d;border-radius:10px;background:rgba(0,0,0,.22);color:#e8ecf3;text-decoration:none;min-width:0}.mvR[hidden]{display:none}.mvR *{pointer-events:none}.mvR.mine{border-color:#a16207}
-.mvN{font-weight:800;font-size:clamp(12px,3.5vw,13.5px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}.mvP{font-size:clamp(12.5px,3.7vw,14.5px)}.mvX{grid-column:1/3;font-size:12px;color:#94a3b8;text-align:right}
-.pbar{position:relative;height:10px;border-radius:99px;background:linear-gradient(270deg,#22c55e 0%,#22c55e 35%,#f5c518 60%,#ef4444 100%);margin:16px 4px 22px}
+.mvR{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 6px;padding:6px 9px;margin-bottom:5px;border:1px solid #1e2a3d;border-radius:10px;background:rgba(0,0,0,.22);color:#e8ecf3;text-decoration:none;min-width:0}.mvR[hidden]{display:none}.mvR *{pointer-events:none}.mvR.mine{border-color:#475569}
+.mvN{font-weight:800;font-size:clamp(12px,3.5vw,13.5px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}.mvN.lg{font-size:clamp(10px,2.8vw,12px)}.mvP{font-size:clamp(12.5px,3.7vw,14.5px)}.mvX{grid-column:1/3;font-size:12px;color:#94a3b8;text-align:right}
+.pbar{position:relative;height:10px;border-radius:99px;background:linear-gradient(270deg,#22c55e 0%,#22c55e 35%,#475569 62%,#ef4444 100%);margin:16px 4px 22px}
 .pbar .mk{position:absolute;top:-4px;width:3px;height:18px;background:#e8ecf3;border-radius:2px;margin-right:-1px}
 .pbar .mk span{position:absolute;top:19px;transform:translateX(50%);right:0;font-size:10.5px;color:#cbd5e1;white-space:nowrap}
-.pbar .now{position:absolute;top:-6px;width:20px;height:20px;margin-right:-10px;background:#f5c518;border:2px solid #fff;border-radius:50%}
+.pbar .now{position:absolute;top:-6px;width:20px;height:20px;margin-right:-10px;background:#0b1220;border:4px solid #fff;border-radius:50%}
 .lad{font-size:12px;margin-top:4px}
 .lr{display:grid;grid-template-columns:minmax(84px,auto) 1fr minmax(62px,auto);gap:6px;align-items:center;padding:1px 0}
 .lr .lp{text-align:right}.lr .lu{text-align:left;color:#94a3b8}
 .lbar{height:11px;border-radius:3px;min-width:1px}
 .lr.a .lbar{background:#7f1d1d}.lr.b .lbar{background:#14532d}
 .lr.a.w .lbar{background:#ef4444}.lr.b.w .lbar{background:#22c55e}
-.lr.mid{border-top:1px dashed #f5c518;border-bottom:1px dashed #f5c518;color:#f5c518;font-weight:800;padding:3px 0;margin:2px 0}
+.lr.mid{border-top:1px dashed #94a3b8;border-bottom:1px dashed #94a3b8;color:#fff;font-weight:800;padding:3px 0;margin:2px 0}
 .zr{display:grid;grid-template-columns:minmax(92px,auto) minmax(70px,auto) 1fr;gap:8px;padding:5px 2px;border-bottom:1px solid #1a2536;font-size:12.5px;align-items:start}
-.zr.cur{color:#f5c518;font-weight:800;background:rgba(245,197,24,.06)}
+.zr.cur{color:#fff;font-weight:800;background:rgba(226,232,240,.08)}
 .zr.up .zp{color:#fca5a5}.zr.dn .zp{color:#86efac}
 .vpr{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:6px;align-items:center;font-size:11.5px}
 .vpr .vb{height:9px;background:#475569;border-radius:3px;min-width:1px}
-.vpr.va .vb{background:#2b7fff}.vpr.poc .vb{background:#f5c518}
-.vpr.cur{color:#f5c518;font-weight:800}
+.vpr.va .vb{background:#2b7fff}.vpr.poc .vb{background:#e2e8f0}
+.vpr.cur{color:#fff;font-weight:800}
 .foot{margin:6px 2px 30px;line-height:1.7}
 .doN{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid #334155;background:rgba(15,23,42,.75);margin:4px 0 8px;line-height:1.55}
 .doN>div{flex:1;min-width:0}.doN b{font-size:16.5px}.doI{font-size:21px;line-height:1}.doS{display:block;font-size:13px;color:#cbd5e1}
-.doN.dY{border-color:#f5c518;background:#2a2008}.doN.dR{border-color:#ef4444;background:#3a0f12}.doN.dG{border-color:#22c55e;background:#0f2a1a}.doN.dB{border-color:#2b7fff;background:#0a2a4a}
-.doB{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.doB .btn2{padding:11px 8px;font-size:15px;font-weight:800}.btn2.yes{border-color:#166534;color:#86efac}
+.doN.dY{border-color:#fb923c;background:#2a190b}.doN.dR{border-color:#ef4444;background:#3a0f12}.doN.dG{border-color:#22c55e;background:#0f2a1a}.doN.dB{border-color:#2b7fff;background:#0a2a4a}
+.doB{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.doB .btn2{padding:11px 8px;font-size:15px;font-weight:800}.doB.b3{grid-template-columns:1.25fr 1fr .75fr;gap:6px}.doB.b3 .btn2{font-size:clamp(12.5px,3.6vw,15px);padding:11px 3px}.btn2.yes{border-color:#166534;color:#86efac}
 .trn{border:1px solid #1e2a3d;background:rgba(0,0,0,.28);border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.75}.trn.bad{border-color:#7f1d1d}
 .trR{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}.trR b{font-size:15.5px}
 .srb{position:relative;height:12px;border-radius:99px;margin:12px 10px 8px;background:linear-gradient(90deg,#22c55e 0%,#334155 50%,#ef4444 100%)}
-.srb i{position:absolute;top:-4px;width:20px;height:20px;margin-right:-10px;border-radius:50%;background:#f5c518;border:3px solid #fff}
+.srb i{position:absolute;top:-4px;width:20px;height:20px;margin-right:-10px;border-radius:50%;background:#0b1220;border:4px solid #fff}
 .srL{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.55}.srL>div:last-child{text-align:left}
 .rdR{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1a2536;font-size:13.5px;line-height:1.6}.rdR>span:first-child{flex:1;min-width:0}.rdR .btn2.sm,.doN .btn2.sm{font-size:13px;padding:6px 10px}.rdR>b{min-width:16px;text-align:center}
 .chps{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.chp{border:1px solid #334155;border-radius:999px;background:transparent;color:#94a3b8;font:inherit;font-size:13px;padding:7px 12px;cursor:pointer}
@@ -193,85 +193,101 @@ details.sec[open]>summary{margin-bottom:8px}
 .evC,.evH{display:flex;align-items:center;justify-content:space-between;gap:8px}.evC .evR{flex:1;border:0}.evH{padding:4px 0}
 .evT{border:0;background:transparent;color:#60a5fa;font:inherit;font-size:12.5px;padding:7px 4px;cursor:pointer;white-space:nowrap}
 .evR{display:flex;align-items:center;gap:8px;width:100%;min-width:0;border:0;border-top:1px solid #1a2536;background:transparent;color:#e8ecf3;font:inherit;font-size:13px;line-height:1.6;padding:7px 0;cursor:pointer;text-align:right}.evR *{pointer-events:none}.evX{flex:1;min-width:0}
-.zBs{display:flex;gap:5px;margin-inline-start:auto}.zB{width:38px;height:38px;border:1px solid #2a3a52;border-radius:10px;background:#16233a;color:#f5c518;font:inherit;font-size:19px;font-weight:800;line-height:1;padding:0;cursor:pointer}.zB.on{border-color:#f5c518;background:#2a2008}
+.zBs{display:flex;gap:5px;margin-inline-start:auto}.zB{width:38px;height:38px;border:1px solid #2a3a52;border-radius:10px;background:#16233a;color:#bfdbfe;font:inherit;font-size:19px;font-weight:800;line-height:1;padding:0;cursor:pointer}.zB.on{border-color:#3b82f6;background:#1e3a8a}
 .chW.grab{cursor:grabbing}
 #qSel[hidden]{display:none}#blBtn{white-space:nowrap}
-#bounceBox{grid-column:1/-1}
-@media(max-width:760px){.ch4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.big{font-size:26px}.ctx3{grid-template-columns:repeat(2,minmax(0,1fr))}.mtf{gap:4px}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}body{padding:8px}}
+#bounceBox{margin:8px 0}
+@media(max-width:760px){.ch4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.big{font-size:26px}.ctx3{grid-template-columns:repeat(2,minmax(0,1fr))}.mtf{gap:4px}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}body{padding:8px 8px calc(74px + env(safe-area-inset-bottom))}}
 @media(max-width:380px){.rgrid{grid-template-columns:1fr}}
+.scT{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid #334155;background:rgba(15,23,42,.75);margin:4px 0 8px;line-height:1.55}.scT>div{flex:1;min-width:0}.scT.up{border-color:#22c55e;background:#0f2a1a}.scT.dn{border-color:#ef4444;background:#2a0f0f}.scI{font-size:22px}.scP{font-size:22px}
+.scB td{font-size:13.5px;font-weight:700}.scB td:first-child{font-weight:400;font-size:12.5px}
+.scR{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:6px;align-items:center;padding:6px 2px;border-bottom:1px solid #1a2536;font-size:13px}.scR.scH{color:#94a3b8;font-size:11.5px;margin-top:8px}.scQ{display:grid;grid-template-columns:repeat(3,40px);text-align:center;direction:rtl}.scQ i{font-style:normal}.scQ b.muted{font-size:13px;font-weight:400}
+.cq{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid}.cqH{color:#86efac;border-color:#22c55e;background:rgba(34,197,94,.14)}.cqM{color:#bfdbfe;border-color:#3b82f6;background:rgba(59,130,246,.12)}.cqL{color:#94a3b8;border-color:#475569;background:rgba(148,163,184,.08)}
+.cqR{display:flex;align-items:center;gap:8px;border:1px solid;border-radius:12px;padding:4px 10px;margin:5px 0;font-size:13px;line-height:1.5}.cqR>b{font-size:17px;white-space:nowrap}
+.gdB{border:2px solid #f5c518;border-radius:16px;padding:10px;margin:8px 0;background:linear-gradient(135deg,rgba(245,197,24,.16),rgba(245,197,24,.03));box-shadow:0 0 16px rgba(245,197,24,.18)}.gdH{font-size:16px;color:#f5c518;margin-bottom:4px}.secG{border-color:#a16207}.gdW{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;font-size:12.5px}
+.rc.rgold{border-color:#f5c518;box-shadow:0 0 10px rgba(245,197,24,.35)}.rc.rgold.ract{box-shadow:inset 0 0 0 2px #3b82f6,0 0 10px rgba(245,197,24,.35)}
+.s5{margin:6px 0}.loR{display:grid;grid-template-columns:84px minmax(0,1fr) auto 66px;gap:8px;align-items:center;font-size:12.5px;padding:3px 0}.loR small{display:block;color:#94a3b8;font-size:11px}.loB{display:block;height:13px}.loB i{display:block;height:13px;border-radius:3px;opacity:.45}.loB i.s{opacity:1}.loB .a{background:#ef4444}.loB .b{background:#22c55e}.loM{text-align:center;color:#fff;font-weight:800;font-size:12.5px;border-block:1px dashed #94a3b8;padding:3px;margin:4px 0}
+.mvE{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:5px 2px;border-bottom:1px solid #1a2536}#mvBx .btn2.sm{font-size:12.5px}
+.chW.drw{touch-action:none;border-color:#3b82f6}
+/* الأقسام الأربعة: زر تحت لكل قسم، واللي ما تخصه الصفحة المفتوحة ما ينعرض */
+body[data-p=now] [data-pg]:not([data-pg~=now]),body[data-p=ch] [data-pg]:not([data-pg~=ch]),body[data-p=mk] [data-pg]:not([data-pg~=mk]),body[data-p=me] [data-pg]:not([data-pg~=me]){display:none}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-content:center;background:rgba(8,14,26,.97);border-top:1px solid #1e2a3d;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+.nav button{position:relative;flex:1 1 0;max-width:180px;min-width:0;border:0;border-radius:12px;background:transparent;color:#94a3b8;font:inherit;font-size:12.5px;line-height:1.45;padding:5px 2px;cursor:pointer}
+.nav i{display:block;font-style:normal;font-size:19px;line-height:1.25;filter:grayscale(.7);opacity:.75}
+.nav button.on{color:#fff;font-weight:800;background:#17305f}.nav button.on i{filter:none;opacity:1}
+.nav b{position:absolute;top:3px;inset-inline-start:calc(50% + 9px);min-width:18px;border-radius:99px;background:#2563eb;color:#fff;font-size:11.5px;line-height:18px;padding:0 5px}.nav b.gd{background:#f5c518;color:#111}
+.coins{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:6px;background:#060a12;padding:4px 0 6px;margin-bottom:4px}
+.coins .tabs{flex:1;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.coins .tabs::-webkit-scrollbar{display:none}.coins .tab,.coins .tabWrap{flex:none}
+.coins .tab{padding:8px 13px;font-size:14px}.coins .tEd{padding:8px 10px}
+.coins.ed{position:static;align-items:flex-start}.coins.ed .tabs{flex-wrap:wrap;overflow:visible}
+.addRow{margin:0 0 10px}.addRow[hidden]{display:none}
+.symBar{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;width:100%;border:1px solid #1e2a3d;border-radius:14px;background:#0a1220;color:#e8ecf3;font:inherit;font-size:13px;padding:8px 12px;margin-bottom:10px;cursor:pointer;text-align:right}.symBar *{pointer-events:none}.symBar .sbP{font-size:17px;font-weight:800}.symBar .sbS{margin-inline-start:auto}
+.opL{border:1px solid #1e3a5f;border-radius:14px;background:#0a1424;padding:6px 10px;margin:8px 0}.opL .evR{font-size:13.5px}.opL .evR:first-of-type{border-top:0}
+.card .opL{background:rgba(0,0,0,.25)}
+.more{margin-top:8px;border-top:1px solid rgba(255,255,255,.08)}.more>summary{cursor:pointer;list-style:none;color:#93c5fd;font-size:13.5px;font-weight:700;padding:10px 2px}.more>summary::-webkit-details-marker{display:none}.more>summary::after{content:' ▾'}.more[open]>summary::after{content:' ▴'}
+.cRow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:8px}.cRow .lnkR{margin:0}.cRow .btn{width:auto;padding:7px 12px;font-size:13px;font-weight:400}
+.hdr .brand{font-size:15px}
+@media(max-width:520px){.pRow{flex-wrap:nowrap}.pRow>div:first-child{min-width:0}.pRow .big{white-space:nowrap;font-size:clamp(22px,6.8vw,26px)}.sym{font-size:clamp(15px,4.6vw,19px);overflow-wrap:anywhere}#timeNow,.ms,.hdr .ver{display:none}.tgt{grid-template-columns:minmax(0,1fr) auto 64px;gap:2px 8px;padding:6px 10px;margin:4px 0}.tgt .srcL{line-height:1.45}.doN{padding:8px 11px;margin:4px 0 6px}.doB .btn2{padding:9px 6px}.doB{margin-bottom:6px}.cqR{font-size:12.5px;gap:6px;padding:4px 9px}.hdr{gap:4px 6px;flex-wrap:nowrap}.hdrR{gap:5px;flex-wrap:nowrap}.hdr .brand{font-size:14px;white-space:nowrap}.hdr .btn2.sm{padding:3px 8px}.rdChip{padding:3px 8px}.live{font-size:12.5px}}
 </style>
 </head>
-<body>
+<body data-p="now">
 <div id="errTop" class="err"></div>
 <div id="iabBar" class="warn" style="display:none;margin:0 0 8px"></div>
 
 <header class="top">
-  <div class="hdr"><span class="brand">🦅 منظومة حبيب الأسطورية <span class="ver n">9.2</span></span><span class="hdrR"><button class="rdChip" id="rdChip" title="جاهز ينبهك؟" aria-label="جاهز ينبهك؟">🔔 …</button><span id="liveDot" class="live off" title="حالة البيانات">● جاري الاتصال</span><span class="muted n" id="timeNow">—</span><button class="btn2 sm" id="refreshBtn" title="تحديث كامل للعملة المعروضة" aria-label="تحديث كامل">↻</button></span></div>
+  <div class="hdr"><span class="brand">🦅 منظومة حبيب الأسطورية <span class="ver" id="ver">9.3</span></span><span class="hdrR"><button class="rdChip" id="rdChip" title="جاهز ينبهك؟" aria-label="جاهز ينبهك؟">🔔 …</button><span id="liveDot" class="live off" title="حالة البيانات">● جاري الاتصال</span><span class="muted n" id="timeNow">—</span><button class="btn2 sm" id="refreshBtn" title="تحديث كامل للعملة المعروضة" aria-label="تحديث كامل">↻</button></span></div>
   <div class="muted" id="dataWarn"></div>
-  <div class="tabs" id="tabs"></div>
-  <div class="addRow"><input id="symIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DOGE"><button class="tab" id="symAdd">➕ إضافة</button><span class="muted">الترشيح على <span class="n">15m</span> مع اتجاه <span class="n">1H</span> و<span class="n">4H</span></span></div>
 </header>
+<div class="coins" id="coins"><div class="tabs" id="tabs"></div><button class="tab tEd" id="symEdit" title="أضف أو احذف عملات" aria-label="تعديل العملات">✏️</button></div>
+<div class="addRow" id="addRow" hidden><input id="symIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DOGE" aria-label="رمز العملة"><button class="tab" id="symAdd">➕ إضافة</button></div>
 <div id="alertBar" class="alertBar" aria-live="polite"></div>
-<div id="evBar" class="evBar"></div>
+<button class="symBar" id="symBar" data-pg="ch mk" title="اضغط وترجع للترشيح"></button>
 
-<section class="card" id="decCard">
-  <div class="pRow">
-    <div><div class="sym" id="symBig">—</div><div id="chg" class="muted"></div></div>
-    <div style="text-align:left"><div class="big n" id="price">…</div><div class="muted" id="baLine">—</div><div class="muted" id="priceAge">—</div></div>
-  </div>
-  <div class="stateLine" id="stateLine">—</div>
-  <div class="muted" id="sessLine"></div>
-  <div class="muted" id="btcLine"></div>
+<!-- ===== الآن ===== -->
+<section class="card" id="decCard" data-pg="now">
+  <div class="pRow"><div><span class="sym n" id="symBig">—</span> <span id="chg" class="muted"></span></div><div class="big n" id="price">…</div></div>
   <div class="decHead"><div class="decision" id="decision">⏸️ لحظة...</div></div>
-  <div class="muted" id="decWhy" style="margin-top:4px">بانتظار البيانات...</div>
+  <div class="muted" id="decWhy">بانتظار البيانات...</div>
+  <div id="opA"></div>
+  <div id="gdNow"></div>
   <div class="plan" id="plan"></div>
-  <div id="recLine"></div>
-  <div id="lnkBox"></div>
   <details class="gatesBox" id="gatesBox"><summary id="gateChips"></summary><ul class="chk" id="gates"></ul></details>
   <div id="warns"></div>
   <div id="evLine"></div>
-  <div class="ctx3"><div class="mini" id="bounceBox">—</div><div class="mini" id="dirBox">—</div><div class="mini" id="expBox">—</div></div>
-  <div id="dvLine"></div>
-  <div id="chRow"></div>
+  <div class="mini" id="bounceBox">—</div>
+  <div class="muted" id="btcWh"></div>
+  <details class="more" id="more" data-sec="more"><summary>تفاصيل أكثر</summary>
+    <div class="stateLine" id="stateLine">—</div>
+    <div class="muted" id="sessLine"></div>
+    <div class="muted" id="btcLine"></div>
+    <div class="muted" id="baLine">—</div>
+    <div class="muted" id="priceAge">—</div>
+    <div class="ctx3"><div class="mini" id="dirBox">—</div><div class="mini" id="expBox">—</div></div>
+    <div id="s5Box"></div>
+    <div id="dvLine"></div>
+    <div id="chRow"></div>
+    <div id="recLine"></div>
+  </details>
+  <div class="cRow"><div id="lnkBox"></div><button class="btn" id="copyBtn">نسخ البطاقة</button></div>
   <details class="inf" data-inf="card"><summary>ⓘ شرح</summary></details>
-  <button class="btn" id="copyBtn">نسخ البطاقة</button>
 </section>
+<div id="opB" data-pg="now"></div>
 
-<details class="box sec" id="secMv" data-sec="mv" open><summary><span class="sT">🔥 الأكثر حركة</span><span class="sD" id="dgMv"></span></summary>
-  <div class="tabs" id="mvTabs"></div>
-  <div class="mv2" id="mvG"><div><div class="mvH green">🟢 أعلى <span class="n">5</span> ارتفاع</div><div id="mvUp"></div></div><div><div class="mvH red">🔴 أعلى <span class="n">5</span> نزول</div><div id="mvDn"></div></div></div>
-  <div class="muted" id="mvNote">جاري التحميل...</div>
-  <div class="muted">للمتابعة، مو ترشيح • ⭐ من عملاتك</div>
-  <details class="inf" data-inf="mv"><summary>ⓘ شرح</summary></details>
+<details class="box sec" id="secSc" data-pg="now" data-sec="sc" open><summary><span class="sT">🎲 السيناريو المتوقع</span><span class="sD" id="dgSc"></span></summary>
+  <div id="scBox"></div>
+  <details class="inf" data-inf="sc"><summary>ⓘ شرح</summary></details>
 </details>
 
-<section class="box" id="radarCard">
-  <div class="rHead"><h3 style="margin:0">📡 الرادار</h3><button class="btn2" id="radarBtn">📡 الرادار</button></div>
-  <div class="muted" id="radarNote" style="margin:6px 0">—</div>
-  <div id="radar" class="rgrid"></div>
-  <details class="inf" data-inf="radar"><summary>ⓘ شرح</summary></details>
-</section>
-
-<details class="box sec" id="secRd" data-sec="rd" open><summary><span class="sT">🔔 جاهز ينبهك؟</span><span class="sD" id="dgRd"></span></summary>
-  <div id="rdyRows"></div>
-  <div class="chps" id="rgChips"></div>
-  <div class="set" id="qSel" hidden><span>🌙 ساكت من</span><select id="qA" aria-label="بداية وقت السكوت"></select><span>لين</span><select id="qZ" aria-label="نهاية وقت السكوت"></select></div>
-  <div class="muted">صفقتك المفتوحة ترن دايم • يرن والصفحة مفتوحة بس</div>
-  <div class="infRow"><details class="inf"><summary>▶ جرّب الأصوات</summary><div class="infB chps" id="sndT"></div></details><details class="inf" data-inf="rd"><summary>ⓘ شرح</summary></details></div>
+<details class="box sec secG" id="secGd" data-pg="now" data-sec="gd" open><summary><span class="sT">🏅 الترشيحات الذهبية</span><span class="sD" id="dgGd"></span></summary>
+  <div id="gdBox"></div>
+  <div class="infRow"><details class="inf"><summary>📋 حال عملاتك</summary><div class="infB" id="gdSt"></div></details><details class="inf" data-inf="gd"><summary>ⓘ شرح</summary></details></div>
 </details>
 
-<details class="box sec" id="secPT" data-sec="pt" open><summary><span class="sT">📋 الترشيحات ونتائجها</span><span class="sD" id="dgPT"></span></summary>
-  <div class="tabs" id="ptTabs"></div>
-  <div id="ptSum"></div>
-  <div id="jList"></div>
-  <div class="btnRow"><button class="btn2" id="ptMore" style="display:none">عرض المزيد</button><button class="btn2" id="jCsv2">⬇️ تصدير CSV</button></div>
-  <div class="muted" id="ptNote" style="margin-top:6px"></div>
-  <details class="inf" data-inf="pt"><summary>ⓘ شرح</summary></details>
-</details>
-
-<details class="box sec" id="secCh" data-sec="ch" open><summary><span class="sT">📈 الشارت: القناة + المستويات + الدايفرجنس</span><span class="sD" id="dgCh"></span></summary>
+<!-- ===== الشارت ===== -->
+<details class="box sec" id="secCh" data-pg="ch" data-sec="ch" open><summary><span class="sT">📈 الشارت</span><span class="sD" id="dgCh"></span></summary>
   <div class="tabs" id="chTabs"></div>
   <div class="chW" id="chW"><canvas id="chCv" class="chCv" role="img" aria-label="شارت الشموع مع القناة والمستويات والدايفرجنس ومؤشر تحت"></canvas><canvas id="chOv" class="chOv" aria-hidden="true"></canvas></div>
+  <div class="chps" id="drBar"></div><div class="muted" id="drNote"></div>
   <div class="chRd"><span id="chRt"><span class="muted">👆 المس الشارت وتعرف السعر وكم يبعد</span></span><button class="btn2 sm" id="xhX" title="شيل العلامة" aria-label="شيل العلامة" hidden>×</button></div>
   <div class="blRow"><input id="blIn" type="text" inputmode="decimal" autocomplete="off" placeholder="السعر" aria-label="سعر الجرس"><button class="btn2 blBt" id="blBtn">🔔 نبّهني هنا</button><span class="zBs"><button class="zB" id="zIn" title="كبّر الشموع" aria-label="كبّر الشموع">+</button><button class="zB" id="zOut" title="شموع أكثر" aria-label="شموع أكثر">−</button><button class="zB" id="zNow" title="رجوع لآخر شمعة" aria-label="رجوع لآخر شمعة">⇆</button></span></div>
   <div class="blL" id="blList"></div>
@@ -280,37 +296,77 @@ details.sec[open]>summary{margin-bottom:8px}
   <details class="inf" data-inf="ch"><summary>ⓘ شرح</summary></details>
 </details>
 
-<details class="box sec" id="secLiq" data-sec="liq" open><summary><span class="sT">🗺️ خريطة السيولة والجدران (معلومة)</span><span class="sD" id="dgLiq"></span></summary>
-  <div id="liqMap">بانتظار الدفتر...</div>
-  <h4>أكبر 5 مستويات داخل النطاق</h4><div id="walls">بانتظار...</div>
-  <details class="inf" data-inf="liq"><summary>ⓘ شرح</summary></details>
-</details>
-
-<details class="box sec" id="secLv" data-sec="lv" open><summary><span class="sT">📍 الدعوم والمقاومات</span><span class="sD" id="dgLv"></span></summary>
+<details class="box sec" id="secLv" data-pg="ch" data-sec="lv" open><summary><span class="sT">📍 الدعوم والمقاومات</span><span class="sD" id="dgLv"></span></summary>
   <div id="zones">بانتظار...</div>
   <div id="levels"></div>
   <details class="inf" data-inf="lv"><summary>ⓘ شرح</summary></details>
 </details>
 
-<details class="box sec" id="secTr" data-sec="tr"><summary><span class="sT">🧭 الاتجاه والفريمات والمؤشرات</span><span class="sD" id="dgTr"></span></summary>
+<details class="box sec" id="secTr" data-pg="ch" data-sec="tr" open><summary><span class="sT">🧭 الاتجاه والفريمات والمؤشرات</span><span class="sD" id="dgTr"></span></summary>
   <div class="mtf" id="mtf"></div><div id="mtfSum" style="margin-top:8px;font-weight:700">—</div>
   <div id="regime" style="margin-top:6px"></div>
   <details class="inf" data-inf="tr"><summary>ⓘ شرح</summary></details>
 </details>
 
-<details class="box sec" id="secFl" data-sec="fl"><summary><span class="sT">🐋 التدفق والحيتان وسوق العقود</span><span class="sD" id="dgFl"></span></summary>
+<!-- ===== السوق ===== -->
+<div id="evBar" data-pg="mk" class="evBar"></div>
+<section class="box" id="radarCard" data-pg="mk">
+  <div class="rHead"><h3 style="margin:0">📡 الرادار</h3><button class="btn2" id="radarBtn">📡 الرادار</button></div>
+  <div class="muted" id="radarNote" style="margin:6px 0">—</div>
+  <div id="radar" class="rgrid"></div>
+  <details class="inf" data-inf="radar"><summary>ⓘ شرح</summary></details>
+</section>
+
+<details class="box sec" id="secMv" data-pg="mk" data-sec="mv" open><summary><span class="sT">🔥 الأكثر حركة</span><span class="sD" id="dgMv"></span></summary>
+  <div id="mvBx"></div>
+  <div class="tabs" id="mvTabs"></div>
+  <div class="mv2" id="mvG"><div><div class="mvH green">🟢 أكثر <span class="n">10</span> صعود</div><div id="mvUp"></div></div><div><div class="mvH red">🔴 أكثر <span class="n">10</span> نزول</div><div id="mvDn"></div></div></div>
+  <div class="muted" id="mvNote">جاري التحميل...</div>
+  <div class="muted">للمتابعة، مو ترشيح • ⭐ من عملاتك</div>
+  <details class="inf" data-inf="mv"><summary>ⓘ شرح</summary></details>
+</details>
+
+<details class="box sec" id="secLo" data-pg="mk" data-sec="lo" open><summary><span class="sT">🧱 الأوامر الكبيرة الحية</span><span class="sD" id="dgLo"></span></summary>
+  <div id="loBox"></div>
+</details>
+
+<details class="box sec" id="secFl" data-pg="mk" data-sec="fl" open><summary><span class="sT">🐋 التدفق والحيتان وسوق العقود</span><span class="sD" id="dgFl"></span></summary>
   <div class="grid"><div id="flow">بانتظار...</div><div id="futs">بانتظار...</div></div>
   <details class="inf" data-inf="fl"><summary>ⓘ شرح</summary></details>
 </details>
 
-<details class="box sec" id="secJ" data-sec="j" open><summary><span class="sT">📊 إحصائيات الترشيحات</span><span class="sD" id="dgJ"></span></summary>
+<details class="box sec" id="secLiq" data-pg="mk" data-sec="liq"><summary><span class="sT">🗺️ خريطة السيولة والجدران</span><span class="sD" id="dgLiq"></span></summary>
+  <div id="liqMap">بانتظار الدفتر...</div>
+  <h4>أكبر 5 مستويات داخل النطاق</h4><div id="walls">بانتظار...</div>
+  <details class="inf" data-inf="liq"><summary>ⓘ شرح</summary></details>
+</details>
+
+<!-- ===== سجلي ===== -->
+<details class="box sec" id="secPT" data-pg="me" data-sec="pt" open><summary><span class="sT">📋 الترشيحات ونتائجها</span><span class="sD" id="dgPT"></span></summary>
+  <div class="tabs" id="ptTabs"></div>
+  <div id="ptSum"></div>
+  <div id="jList"></div>
+  <div class="btnRow"><button class="btn2" id="ptMore" style="display:none">عرض المزيد</button><button class="btn2" id="jCsv2">⬇️ تصدير CSV</button></div>
+  <div class="muted" id="ptNote" style="margin-top:6px"></div>
+  <details class="inf" data-inf="pt"><summary>ⓘ شرح</summary></details>
+</details>
+
+<details class="box sec" id="secJ" data-pg="me" data-sec="j" open><summary><span class="sT">📊 إحصائيات الترشيحات</span><span class="sD" id="dgJ"></span></summary>
   <div class="set" style="margin-top:0"><span>قسّم النتائج حسب</span><select id="jDim" class="selDim" aria-label="قسّم النتائج حسب"></select></div>
   <div id="jStats">—</div>
   <div class="btnRow"><button class="btn2" id="jCsv">⬇️ تصدير CSV</button><button class="btn2" id="jClear">🗑️ مسح المنتهية</button></div>
   <details class="inf" data-inf="j"><summary>ⓘ شرح</summary></details>
 </details>
 
-<details class="box sec" id="secSet" data-sec="set"><summary><span class="sT">⚙️ الإعدادات</span><span class="sD" id="dgSet"></span></summary>
+<details class="box sec" id="secRd" data-pg="me" data-sec="rd" open><summary><span class="sT">🔔 جاهز ينبهك؟</span><span class="sD" id="dgRd"></span></summary>
+  <div id="rdyRows"></div>
+  <div class="chps" id="rgChips"></div>
+  <div class="set" id="qSel" hidden><span>🌙 ساكت من</span><select id="qA" aria-label="بداية وقت السكوت"></select><span>لين</span><select id="qZ" aria-label="نهاية وقت السكوت"></select></div>
+  <div class="muted">صفقتك المفتوحة ترن دايم • يرن والصفحة مفتوحة بس</div>
+  <div class="infRow"><details class="inf"><summary>▶ جرّب الأصوات</summary><div class="infB chps" id="sndT"></div></details><details class="inf" data-inf="rd"><summary>ⓘ شرح</summary></details></div>
+</details>
+
+<details class="box sec" id="secSet" data-pg="me" data-sec="set"><summary><span class="sT">⚙️ الإعدادات</span><span class="sD" id="dgSet"></span></summary>
   <h4 style="margin-top:0">الرسوم</h4>
   <div class="set"><span>Maker %</span><input type="number" id="feeM" step="0.001" min="0" max="0.2"><span>Taker %</span><input type="number" id="feeT" step="0.001" min="0" max="0.2"><label><input type="checkbox" id="feeBnb"> أدفع بـ BNB (خصم 10%)</label></div>
   <div class="muted" id="feeNote">—</div>
@@ -323,6 +379,8 @@ details.sec[open]>summary{margin-bottom:8px}
   <details class="inf" data-inf="set"><summary>ⓘ شرح</summary></details>
 </details>
 <div class="muted foot" id="foot">الأرقام من Binance Futures — مو وعد بالربح.</div>
+
+<nav class="nav" id="nav" aria-label="أقسام الصفحة"><button data-nav="now" class="on" aria-current="page"><i>🎯</i>الآن<span id="nbNow"></span></button><button data-nav="ch"><i>📈</i>الشارت</button><button data-nav="mk"><i>🔥</i>السوق</button><button data-nav="me"><i>📒</i>سجلي</button></nav>
 <div class="toast" id="toast"></div>
 <script>
 'use strict';
@@ -358,13 +416,15 @@ const C={btcAtrMin:0.02,band:0.015,cvdWin:3e5,kLim:300,kMax:300,depthLim:1000,ri
   // الرادار وحدود Binance
   maxSyms:12,startGap:1500,jobGap:700,wBudget:1200,subChunk:50,subGap:300,alertKeep:10*6e4,alertMax:6,
   // 🔔 الأجراس • 🔥 الأكثر حركة
-  deadMs:1e4,evMax:60,evN:3,m24Late:10,bellMax:20,bellKeep:12*36e5,mvN:5,mvMs:3000,mvBase:12e4,mvSnap:15e3,mvWin:3e5};
+  deadMs:1e4,evMax:60,evN:3,m24Late:10,bellMax:20,bellKeep:12*36e5,mvN:10,mvMs:3000,mvBase:12e4,mvSnap:15e3,mvWin:3e5};
 
 // ===================== أدوات =====================
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // رقم أو كلمة إنجليزية معزولة عن اتجاه الجملة • لو فيها حرف عربي («35 ث») تنعزل باتجاه عربي عشان ما ينقلب ترتيبها
+// العدد مع الكلمة: واحد، اثنين، من 3 لين 10، والباقي • cnt(3,MN_W) = «3 دقايق»
+const cnt=(n,w)=>n===1?w[0]:n===2?w[1]:N(n.toLocaleString('en-US'))+' '+(n%100>=3&&n%100<=10?w[2]:w[3]),MN_W=['دقيقة','دقيقتين','دقايق','دقيقة'],SC_W=['ثانية','ثانيتين','ثواني','ثانية'],HR_W=['ساعة','ساعتين','ساعات','ساعة'],DY_W=['يوم','يومين','أيام','يوم'],TR_W=['صفقة وحدة','صفقتين','صفقات','صفقة'];
 const N=x=>'<span class="'+(/[\u0621-\u064A]/.test(x)?'nr':'n')+'">'+x+'</span>';
 // التخزين: localStorage + نسخة احتياطية في اسم التبويب (window.name) تبقى مع التحديث
 // السبب: كروم أحياناً يفتح الملف المحلي (file://) بعد التحديث بتخزين جديد فاضي — بدون الاحتياطية يختفي السجل والإعدادات
@@ -459,7 +519,7 @@ function cleanSyms(a){const o=[BTC];if(Array.isArray(a))for(const x of a)if(type
 function loadSyms(){try{const a=JSON.parse(lsGet('kfoo.card.list','null'));return Array.isArray(a)?cleanSyms(a):DEF_SYMS.slice()}catch(_){return DEF_SYMS.slice()}}
 function lsObj(k){try{const o=JSON.parse(lsGet(k,'{}'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(_){return {}}}
 const GS={act:lsGet('kfoo.card.sym','BTCUSDT'),list:loadSyms(),edit:false,radar:lsGet('kfoo.card.radar','1')!=='0',
-  bal:+lsGet('kfoo.card.bal','0'),risk:+lsGet('kfoo.card.risk','0.5'),openSec:lsObj('kfoo.card.open'),jdim:lsGet('kfoo.card.jdim','m'),ctf:(v=>['5m','15m','1h','4h'].includes(v)?v:'15m')(lsGet('kfoo.card.ctf','15m')),osc:(v=>['wt','rsi','macd'].includes(v)?v:'wt')(lsGet('kfoo.card.osc','wt')),ptf:(v=>PT_F[v]?v:'all')(lsGet('kfoo.card.ptf','all')),ptp:(v=>PT_P[v]?v:'d7')(lsGet('kfoo.card.ptp','d7')),ptN:3,xc:lsGet('kfoo.card.xc','1')!=='0',
+  bal:+lsGet('kfoo.card.bal','0'),risk:+lsGet('kfoo.card.risk','0.5'),openSec:lsObj('kfoo.card.open3'),jdim:lsGet('kfoo.card.jdim','m'),ctf:(v=>['5m','15m','1h','4h'].includes(v)?v:'15m')(lsGet('kfoo.card.ctf','15m')),osc:(v=>['wt','rsi','macd'].includes(v)?v:'wt')(lsGet('kfoo.card.osc','wt')),ptf:(v=>PT_F[v]?v:'all')(lsGet('kfoo.card.ptf','all')),ptp:(v=>PT_P[v]?v:'d7')(lsGet('kfoo.card.ptp','d7')),ptN:3,xc:lsGet('kfoo.card.xc','1')!=='0',
   lastCtxAt:0,sgBusy:false,sgAt:0,
   reqId:0,wsPub:null,wsMkt:null,rcPub:0,rcMkt:0,pubFails:0,mktFails:0,pubMsgAt:0,mktMsgAt:0,pubEverOpen:false,mktEverOpen:false,sockStart:Date.now(),
   pubSubs:new Set(),mktSubs:new Set(),subQ:[],subT:0,
@@ -1115,9 +1175,9 @@ function calcOI(){
   if(pch!=null){
     const pu=pch>=0.15,pd=pch<=-0.15,ou=oiUp>=0.5,od=oiUp<=-0.5;
     if(pu&&ou){q='lb';txt='السعر يصعد ومراكز جديدة تدخل — صعود مدعوم';cls='green'}
-    else if(pu&&od){q='sc';txt='السعر يصعد مع إغلاق شورتات — صعود أضعف';cls='gold'}
+    else if(pu&&od){q='sc';txt='السعر يصعد مع إغلاق شورتات — صعود أضعف';cls='wa'}
     else if(pd&&ou){q='sb';txt='السعر ينزل ومراكز بيع جديدة تدخل — هبوط مدعوم';cls='red'}
-    else if(pd&&od){q='ll';txt='السعر ينزل مع إغلاق لونقات — هبوط أضعف';cls='gold'}
+    else if(pd&&od){q='ll';txt='السعر ينزل مع إغلاق لونقات — هبوط أضعف';cls='wa'}
     else if(ou){q='acc';txt='مراكز جديدة تتجمع والسعر شبه ثابت — حركة قوية محتملة';cls='blue'}
     else if(od){q='unw';txt='مراكز تنقفل والسعر شبه ثابت — السوق يهدأ'}
     else{q='calm';txt='لا تغير واضح'}
@@ -1305,8 +1365,8 @@ function marketState(A){
   const h1=A.mtf.find(x=>x.tf==='1h'),h=h1?h1.dir:null,a=dm.adx,dw=dm.pdi>=dm.mdi?1:-1,tf=TFL[A.tf],up=dw>0;
   const hTxt=h==null?'':h===dw?' ومتوافق مع 1H':h===-dw?' عكس 1H ('+trendName(h)+') — غالباً تصحيح':' و1H متذبذب';
   let kind,txt,cls;
-  if(a>=25){kind=h===-dw?'trendx':'trend';txt=(up?'📈 اتجاه صاعد قوي':'📉 اتجاه هابط قوي')+' على '+tf+hTxt;cls=h===-dw?'gold':up?'green':'red'}
-  else if(a>=20){kind='early';txt='↗️ بداية اتجاه '+(up?'صاعد':'هابط')+' على '+tf+hTxt;cls='gold'}
+  if(a>=25){kind=h===-dw?'trendx':'trend';txt=(up?'📈 اتجاه صاعد قوي':'📉 اتجاه هابط قوي')+' على '+tf+hTxt;cls=h===-dw?'wa':up?'green':'red'}
+  else if(a>=20){kind='early';txt='↗️ بداية اتجاه '+(up?'صاعد':'هابط')+' على '+tf+hTxt;cls='wa'}
   else{kind='range';txt='↔️ سوق متذبذب على '+tf;cls='blue'}
   return {kind,txt,cls,adx:a,dw,h1:h,sq:A.bbTf!=null&&A.bbTf<=0.10,bb:A.bbTf};
 }
@@ -1658,8 +1718,8 @@ function xcOne(id,x){
   const nm=XC_NM[id];
   if(x.st!=='ok')return '<span class="muted">'+N(nm)+': '+XC_ST[x.st]+'</span>';
   if(x.conf)return '<span class="green">'+N(nm+' ✓ ×'+x.ratio.toFixed(1)+' ('+fusd(x.usd)+')')+'</span>';
-  if(x.ratio<XC_RATIO)return '<span class="gold">'+N(nm+' ✗ ×'+x.ratio.toFixed(1))+' (ما فيه تركّز)</span>';
-  return '<span class="gold">'+N(nm+' ✗')+' صغير ('+N(fusd(x.usd))+' = '+N(Math.round(x.share*100)+'%')+' من جدار Binance)</span>';
+  if(x.ratio<XC_RATIO)return '<span class="muted">'+N(nm+' ✗ ×'+x.ratio.toFixed(1))+' (ما فيه تركّز)</span>';
+  return '<span class="muted">'+N(nm+' ✗')+' صغير ('+N(fusd(x.usd))+' = '+N(Math.round(x.share*100)+'%')+' من جدار Binance)</span>';
 }
 function xcKbps(E){const now=Date.now(),s=(now-E.bytesAt)/1000,v=s>5?E.bytes/1024/s:null;if(s>120){E.bytes=0;E.bytesAt=now;if(v!=null)E.kbps=v}return v!=null?v:E.kbps!=null?E.kbps:null}
 function xcTxt(x){return x?XC_IDS.map(id=>xcOne(id,x.r[id])).join(' • '):''}
@@ -1946,12 +2006,15 @@ async function sgLoad(M){
     const pos=g.H?g.st.pos:sgPos(sym);
     if(pos&&te<min){const e=await sgFollow(pos,te,s0);if(sess!==M.sess)return;te=e}
     te=Math.floor(Math.max(te,min)/6e4)*6e4;
+    // السيناريو يحتاج آخر ساعة دقايق و 14 يوم ساعات
     const f=(tf,n)=>Math.floor(te/TF_MS[tf])*TF_MS[tf]-n*TF_MS[tf];
     // BTC: دايماً 48 ساعة دقايق (سعرها وقت ترشيح ونتيجة أي عملة)
     const isB=sym===BTC;
-    const [m1,k5,k15,k1h,k4h]=await Promise.all([sgPages(sym,'1m',(isB?Math.min(te,min):te)-10*6e4,s0),sgPages(sym,'5m',f('5m',isB?900:300),s0),sgPages(sym,'15m',f('15m',303),s0),sgPages(sym,'1h',f('1h',303),s0),sgPages(sym,'4h',f('4h',303),s0)]);
+    const [m1,k5,k15,k1h,k4h]=await Promise.all([sgPages(sym,'1m',(isB?Math.min(te,min):te)-65*6e4,s0),sgPages(sym,'5m',f('5m',isB?900:300),s0),sgPages(sym,'15m',f('15m',303),s0),sgPages(sym,'1h',f('1h',340),s0),sgPages(sym,'4h',f('4h',303),s0)]);
     if(sess!==M.sess)return;
     g.H={m1,k5,k15,k1h,k4h};g.st.te=te;g.st.row=null;g.st.pos=pos&&sgOpen(pos)?pos:null;g.err=null;g.loadedAt=Date.now();
+    // الدعوم والسيناريو على طول، بدل ما ننتظر الدقيقة الجاية (نفس حساب القواعد)
+    const rt=Math.floor(te/9e5)*9e5;if(!sgLate(g.H,rt))g.st.row=sgRow(g.H,rt)||null;
   }catch(e){if(sess===M.sess)g.err=errMsg(e)}
   finally{G.sgBusy=false;G.sgAt=Date.now();if(sess===M.sess)g.load=false}
   if(sess===M.sess&&g.H)refreshM(M);
@@ -2117,8 +2180,8 @@ function sgOrphans(now){
 
 // ===================== النتائج والإحصائيات =====================
 function sgStat(p,sNow){
-  if(p.st==='pend')return {t:'⏳ ينتظر السعر يوصل الدخول'+(sNow?' (باقي '+N(fcd(sgEnd(p)-sNow))+')':''),c:'gold'};
-  if(p.st==='in')return {t:'🟢 دخلت — ننتظر هدف 1 أو الستوب',c:'blue'};
+  if(p.st==='pend')return {t:'⏳ ينتظر السعر يوصل الدخول'+(sNow?' (باقي '+N(fcd(sgEnd(p)-sNow))+')':''),c:'wa'};
+  if(p.st==='in')return {t:'🟢 شغالة — ننتظر هدف 1 أو الستوب',c:'blue'};
   if(p.st==='half')return {t:'🎯 وصلت هدف 1 — الستوب صار على الدخول وننتظر هدف 2',c:'green'};
   if(p.st==='nf')return {t:'⏹️ ما وصلها السعر — انتهت مدة الدخول، ينلغي أمرها',c:'muted'};
   return p.out==='sl'?{t:'❌ ضربت الستوب',c:'red'}:p.out==='t1'?{t:'✅ وصلت الهدف',c:'green'}:p.out==='t2'?{t:'✅✅ وصلت هدف 1 وهدف 2',c:'green'}:p.out==='be'?{t:'✅ وصلت هدف 1 ثم رجعت للدخول',c:'green'}:p.t1!=null?{t:'✅ وصلت هدف 1 ثم خلصت المدة (48 س) — الباقي يتقفل بسعر السوق',c:'green'}:{t:'⌛ خلصت المدة (48 س) — تتقفل بسعر السوق',c:'muted'};
@@ -2261,7 +2324,7 @@ function renderBells(){
   if(sig!==BL.sig){BL.sig=sig;el.innerHTML=L.map(b=>'<span class="blC"><button data-bgo="'+b.t+'" title="عرض العملة">🔔 <span class="n">'+(b.s===G.act?'':short(b.s)+' ')+fpx(b.p,b.n)+'</span> <span class="n muted" id="bd'+b.t+'"></span></button><button data-bdel="'+b.t+'" title="حذف الجرس" aria-label="حذف الجرس">×</button></span>').join('')}
   let ps=0;
   for(const b of L){const m=MK.get(b.s),e=$('bd'+b.t),off=!m||(!G.radar&&b.s!==G.act);if(off)ps++;const t=off?'⏸':m.price>0?fpct((b.p-m.price)/m.price*100):'';if(e&&e.textContent!==t)e.textContent=t}
-  setHTML('blNote',!L.length?'':(bellMute()?'<span class="gold">👆 المس الصفحة مرة عشان يشتغل صوت الجرس</span>':'يرن والصفحة مفتوحة بس'+(G.wake||!('wakeLock' in navigator)?'':' — شغّل «☀️ خل الشاشة شغالة» من «جاهز ينبهك؟»'))+(ps?' • ⏸ الرادار مطفي فما نتابعها':''));
+  setHTML('blNote',!L.length?'':(bellMute()?'<span class="wa">👆 المس الصفحة مرة عشان يشتغل صوت الجرس</span>':'يرن والصفحة مفتوحة بس'+(G.wake||!('wakeLock' in navigator)?'':' — شغّل «☀️ خل الشاشة شغالة» من «جاهز ينبهك؟»'))+(ps?' • ⏸ الرادار مطفي فما نتابعها':''));
 }
 
 // ===================== 🔥 الأكثر حركة: كل عملات Binance Futures =====================
@@ -2269,12 +2332,12 @@ function renderBells(){
 // الترتيب من أسعار كل العملات كل 3 ث (وزن 2) • سعر قبل 24 ساعة كل دقيقتين (وزن 40) • العشر المعروضة من البث المباشر لحظة بلحظة
 const MVW={d1:'24 ساعة',m5:'آخر 5 دقايق'};
 const MV={o:new Map(),p:new Map(),at:new Map(),snaps:[],up:[],dn:[],win:(v=>MVW[v]?v:'d1')(lsGet('kfoo.card.mvw','d1')),baseAt:0,baseTry:0,prTry:0,okAt:0,busy:false,err:null,bad:0,infTry:0,path:'/fapi/v2/ticker/price',ws:null,subs:new Set(),subAt:0,msgAt:0,rcAt:0,fails:0,rendAt:0,rendT:0};
-const mvOn=()=>!document.hidden&&secOpen('secMv');
+const mvSee=()=>!document.hidden&&secOpen('secMv'),mvOn=()=>(!document.hidden&&$('secMv').open)||MVB.d>0;// الأسعار نجمعها وأنت بأي قسم (عشان آخر 5 دقايق تكون جاهزة) • البث المباشر والسوق قدامك بس
 // العملات بس: الأسهم والذهب نوع عقدها غير (ما تدخل G.info أصلاً)، وهنا نشيل عقود المؤشرات مثل BTCDOM
 const mvCoin=s=>{const x=G.info&&G.info[s];return !!x&&x[1]==='TRADING'&&!/^(INDEX|COMMODITY|FX|.*EQUITY)$/.test(x[5]||'')};
 function mvStep(now){
   if(!mvOn()){mvClose();setHTML('dgMv','');return}
-  mvNet(now);mvRank();mvSock(now);mvRender(now);// الترتيب ينحسب كل نص ثانية من السعر المباشر
+  mvNet(now);if(!mvSee()){mvClose();return}mvRank();mvSock(now);mvRender(now);// الترتيب ينحسب كل نص ثانية من السعر المباشر
 }
 function mvNet(now){
   if(MV.busy||now<G.backoffUntil)return;
@@ -2284,9 +2347,9 @@ function mvNet(now){
   getJSON(base?'/fapi/v1/ticker/24hr':MV.path,false,true).then(j=>{
     if(!Array.isArray(j)||!j.length)throw new ApiErr('parse',200,0,'');const t=Date.now();
     if(base){MV.o.clear();MV.baseAt=t;mvNew(j,t)}
-    for(const x of j){const s=x.symbol,p=+(base?x.lastPrice:x.price);if(!(p>0))continue;if(base){const o=+x.openPrice;if(o>0)MV.o.set(s,o)}
+    for(const x of j){const s=x.symbol,p=+(base?x.lastPrice:x.price);if(!(p>0))continue;if(base){const o=+x.openPrice;if(o>0)MV.o.set(s,o);if(+x.quoteVolume>0)MVB.q.set(s,+x.quoteVolume)}
       if(t-(MV.at.get(s)||0)>2500)MV.p.set(s,p)}// البث المباشر أحدث من رد REST
-    MV.okAt=t;MV.err=null;MV.bad=0;mvSnap(t);mvRank();
+    MV.okAt=t;MV.err=null;MV.bad=0;mvSnap(t);mvBell(t);mvRank();
   }).catch(e=>{
     if(!base&&(e.status===404||e.status===400)&&MV.path!=='/fapi/v1/ticker/price'){MV.path='/fapi/v1/ticker/price';MV.prTry=0;return}// العنوان الجديد مو موجود ← القديم
     MV.err=errMsg(e);MV.bad++;
@@ -2332,7 +2395,7 @@ function mvSock(now){
   MV.subAt=now;MV.subs=want;
   try{if(add.length)w.send(JSON.stringify({method:'SUBSCRIBE',params:add,id:++G.reqId}));if(del.length)w.send(JSON.stringify({method:'UNSUBSCRIBE',params:del,id:++G.reqId}))}catch(_){}
 }
-function mvLater(){if(MV.rendT||!mvOn())return;MV.rendT=setTimeout(()=>{MV.rendT=0;if(mvOn())mvRender(Date.now())},Math.max(0,200-(Date.now()-MV.rendAt)))}
+function mvLater(){if(MV.rendT||!mvSee())return;MV.rendT=setTimeout(()=>{MV.rendT=0;if(mvSee())mvRender(Date.now())},Math.max(0,200-(Date.now()-MV.rendAt)))}
 function mvInit(){
   const r=k=>Array.from({length:C.mvN},(_,i)=>'<a class="mvR" id="mv'+k+i+'" target="_blank" rel="noopener" hidden><span class="mvN"></span><b class="n mvP '+(k==='U'?'green':'red')+'"></b><span class="n mvX"></span></a>').join('');
   $('mvUp').innerHTML=r('U');$('mvDn').innerHTML=r('D');
@@ -2342,8 +2405,8 @@ const STILL=(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)
 function mvRow(k,i,s){
   const el=$('mv'+k+i);if(!el)return;if(!s){if(!el.hidden)el.hidden=true;el.removeAttribute('data-mv');return}
   const p=MV.p.get(s),x=G.info[s],c=mvPc(s),[n,b,q]=el.children,mine=G.list.includes(s),same=el.getAttribute('data-mv')===s,tP=c==null?'—':fpct(c,Math.abs(c)>=100?1:2),tX=(mine?'⭐ ':'')+fpx(p,Math.min(12,decOf(x?x[0]:'0.01'))),tN=short(s);
-  if(!same){el.setAttribute('data-mv',s);el.href=binUrl(s);el.title=mine?'اعرضها هنا':'افتحها في Binance'}
-  if(n.textContent!==tN)n.textContent=tN;if(b.textContent!==tP)b.textContent=tP;
+  if(!same){el.setAttribute('data-mv',s);el.href=binUrl(s);el.title=mine?'اعرضها بقسم الآن':'افتحها في Binance'}
+  if(n.textContent!==tN){n.textContent=tN;n.classList.toggle('lg',tN.length>8)}if(b.textContent!==tP)b.textContent=tP;
   if(q.textContent!==tX){const o=+q.dataset.p;q.textContent=tX;q.dataset.p=p;const t=Date.now();if(same&&!STILL&&el.animate&&t-(+el.dataset.f||0)>900){el.dataset.f=t;el.animate([{backgroundColor:p>=o?'rgba(34,197,94,.34)':'rgba(239,68,68,.34)'},{backgroundColor:'rgba(0,0,0,.22)'}],{duration:650})}}
   if(el.classList.contains('mine')!==mine)el.classList.toggle('mine',mine);if(el.hidden)el.hidden=false;
 }
@@ -2351,9 +2414,10 @@ function mvRender(now){
   MV.rendAt=now;
   for(let i=0;i<C.mvN;i++){mvRow('U',i,MV.up[i]);mvRow('D',i,MV.dn[i])}
   setHTML('mvTabs',Object.keys(MVW).map(k=>'<button class="tab'+(MV.win===k?' active':'')+'" data-mvw="'+k+'">'+MVW[k]+'</button>').join(''));
+  if(!tapHeld())setHTML('mvBx',mvbHTML());
   const live=now-MV.okAt<15e3,s0=MV.snaps[0],age=s0?now-s0.t:0,part=MV.win==='m5'&&age<C.mvWin-2e4,no=!MV.up.length&&!MV.dn.length;
   setHTML('dgMv',live?'<span class="live">● مباشر</span>':MV.okAt?'<span class="live off">● متوقف</span>':'');
-  setHTML('mvNote',now<G.backoffUntil?'إيقاف مؤقت 60 ث بعد تحذير حد الطلبات من Binance':!live&&MV.err?'⚠️ '+esc(MV.err)+' — نعيد المحاولة':!MV.okAt?'جاري التحميل...':part?'من '+N(fdur(age))+' دقيقة بس — نجمع لين تكمل 5':no?'ما فيه حركة للحين':'');
+  setHTML('mvNote',now<G.backoffUntil?'Binance طلبت نخفف الطلبات — نوقف دقيقة ونرجع':!live&&MV.err?'⚠️ '+esc(MV.err)+' — نعيد المحاولة':!MV.okAt?'جاري التحميل...':part?'جمعنا '+N(fdur(age))+' من '+N('5')+' دقايق':no?'ما فيه حركة للحين':'');
   setCls('mvG','mv2'+(live||!MV.okAt?'':' old'));
 }
 function mvWin(k){if(!MVW[k]||k===MV.win)return;MV.win=k;lsSet('kfoo.card.mvw',k);mvRank();mvRender(Date.now())}
@@ -2361,7 +2425,7 @@ function mvWin(k){if(!MVW[k]||k===MV.win)return;MV.win=k;lsSet('kfoo.card.mvw',k
 // ===================== روابط العملة وسجلها على البطاقة =====================
 const binUrl=s=>'https://www.binance.com/en/futures/'+encodeURIComponent(s),tvUrl=s=>'https://www.tradingview.com/chart/?symbol='+encodeURIComponent('BINANCE:'+s+'.P');
 function linkRow(s){const a=(u,t)=>'<a target="_blank" rel="noopener" href="'+esc(u)+'">'+t+' ↗</a>';return '<div class="lnkR">'+a(binUrl(s),'افتحها في Binance')+a(tvUrl(s),'TradingView')+'</div>'}
-const nTrades=n=>n===1?'صفقة وحدة':n===2?'صفقتين':N(n)+(n%100>=3&&n%100<=10?' صفقات':' صفقة');
+const nTrades=n=>cnt(n,TR_W);
 // المنتهية من ترشيحات العملة في سجلك • ربحت = صافيها بعد الرسوم موجب (نفس أرقام السجل)
 function coinRec(s){
   const L=J.L.filter(p=>p.s===s&&p.ok===1&&p.st==='done'),nm=N(short(s));if(!L.length)return '<div class="muted recL">📒 سجل '+nm+': ما فيه صفقات منتهية للحين</div>';
@@ -2372,10 +2436,12 @@ function coinRec(s){
 // ===================== «وش أسوي الآن» =====================
 // جوابك على الترشيح: p.u = 1 دخلت • 0 ما دخلت • بدون = ما جاوبت (نعتبرك ما دخلت) • p.ut وقت الجواب • p.rg رنّ وقت ما طلع • p.ak ضغطت «تم»
 // عرض وتنبيه بس: ما يغيّر الترشيح ولا نتيجته
-const minTxt=ms=>{if(ms<12e4)return N(fcd(ms));const m=Math.ceil(ms/6e4);return m===2?'دقيقتين':N(m)+(m<=10?' دقايق':' دقيقة')};
+// كم باقي: تحت دقيقتين عداد، تحت ساعتين دقايق، وفوقها ساعات
+const minTxt=ms=>{if(ms<12e4)return N(fcd(ms));const m=Math.ceil(ms/6e4),h=Math.floor(m/60),x=m%60;return m<120?cnt(m,MN_W):cnt(h,HR_W)+(h<6&&x?' و'+cnt(x,MN_W):'')};
 const lateIn=(p,sNow)=>sNow>=sgEnd(p);// انتهت مدة أمر الدخول
 function doNow(p,sNow){
   const f=x=>N(fpx(x,edp(p))),e=f(p.e),u=p.u,one=p.p2==null,left=sgEnd(p)-sNow,tm=x=>'<span class="nw">باقي '+minTxt(x)+'</span>';
+  if(lateP(p,sNow)){const l=lateDo(p,sNow);if(l)return {...l,s:l.s+' • '+tm(left)}}
   if(p.st==='pend')return u===0?{i:'👀',c:'dM',t:'ما دخلتها — للمتابعة بس',s:'مدة الدخول '+tm(left)}:{i:'⏳',c:'dY',t:u===1?'أمرك عند '+e+' — انتظر السعر يوصله':'حط أمر '+(p.d>0?'شراء':'بيع')+' عند '+e,s:tm(left)+(p.bk?' • ترشحت والصفحة مقفلة':'')};
   if(p.st==='in'){
     const late=lateIn(p,sNow),again='أمر عند '+e+' لسا صالح، '+tm(left);
@@ -2386,15 +2452,16 @@ function doNow(p,sNow){
   if(p.st==='half')return u===0?{i:'👀',c:'dM',t:'ما دخلتها — وصلت هدف 1',s:'للمتابعة بس'}:{i:'🎯',c:'dG',t:'وصل هدف 1 — انقل الستوب لسعر الدخول '+e,s:u===1?'ونص الكمية طلع عند الهدف':'لو دخلت معها'};
   // المنتهية: لين تضغط «تم» • اللي ما جاوبت عليها نذكّرك تلغي أمرها ساعتين بس
   const ago=sNow-p.tx;if(u===0||p.ak||ago>864e5||(u!==1&&ago>72e5))return null;
-  if(p.st==='nf')return {i:'✋',c:'dR',t:'انتهى الوقت — الغِ الأمر من Binance',s:u===1?'لو انفذ أمرك قبلها: الستوب '+f(p.sl)+' والهدف '+f(p.p1):'لو حطيت أمر',ak:1};
+  if(p.st==='nf')return {i:'✋',c:'dR',t:'انتهى الوقت — الغِ الأمر من Binance',s:u===1?'لو انفذ أمرك قبلها: الستوب '+f(p.sl)+' والهدف '+f(p.p1):'لو حطيت أمر'+(gdOf(p.s)?' للترشيح العادي — أمر الذهبي خله':''),ak:1};
   if(p.out==='to')return {i:'🕐',c:'dB',t:'خلصت المدة — '+(p.t1!=null?'اقفل الباقي':'اقفلها')+' بسعر السوق',s:u===1?'مرّت 48 ساعة':'لو دخلت معها',ak:1};
   if(u!==1)return null;
   return p.out==='sl'?{i:'⛔',c:'dR',t:'ضرب الستوب — تأكد إنها تقفلت في Binance',s:'',ak:1}:p.out==='be'?{i:'↩️',c:'dB',t:'رجع لسعر الدخول — تأكد إن الباقي تقفل',s:'هدف 1 وصلته قبلها',ak:1}:{i:'✅',c:'dG',t:'وصل '+(one?'الهدف — اطلع بالكل':'هدف 2 — اطلع بالباقي'),s:'',ak:1};
 }
 function doHTML(p,sNow){
+  const me=meOf(p.id);if(me)return meHTML(me);
   const o=doNow(p,sNow);if(!o)return '';const id=esc(p.id),op=sgOpen(p);
   return '<div class="doN '+o.c+'"><span class="doI">'+o.i+'</span><div><b>'+o.t+'</b>'+(o.s?'<span class="doS">'+o.s+'</span>':'')+'</div>'+(o.ak?'<button class="btn2 sm" data-ack="'+id+'">✓ تم</button>':op&&p.u!=null?'<button class="btn2 sm" data-use="" data-id="'+id+'" title="غيّر جوابك">تغيير</button>':'')+'</div>'
-    +(op&&p.u==null?'<div class="doB"><button class="btn2 yes" data-use="1" data-id="'+id+'">'+(p.st==='pend'?'✓ حطيت الأمر':'✓ دخلت')+'</button><button class="btn2" data-use="0" data-id="'+id+'">ما دخلت</button></div>':'');
+    +(op&&lateP(p,sNow)?'<div class="doB'+(o.no?'':' b3')+'">'+(o.no?'':'<button class="btn2 yes" data-mkt="'+id+'">✓ دخلت بالسوق</button>')+'<button class="btn2" data-use="1" data-id="'+id+'">أمري محطوط</button><button class="btn2" data-use="0" data-id="'+id+'">تركتها</button></div>':op&&p.u==null?'<div class="doB"><button class="btn2 yes" data-use="1" data-id="'+id+'">'+(p.st==='pend'?'✓ حطيت الأمر':'✓ دخلت')+'</button><button class="btn2" data-use="0" data-id="'+id+'">ما دخلت</button></div>':'');
 }
 function useSet(id,v){
   const p=J.L.find(q=>q.id===id);if(!p)return;p.u=v===''?null:+v;p.ut=Date.now();J.ver++;J.need=true;ensureAudio();jSave();
@@ -2404,36 +2471,41 @@ function useSet(id,v){
 function ackSet(id){const p=J.L.find(q=>q.id===id);if(!p)return;p.ak=1;J.ver++;J.need=true;jSave();tapAt=0;reRender()}
 
 // ===================== «فات القطار؟» =====================
-// لو دخلت بسعر السوق الآن: كم تربح لين هدف 1 وكم تخسر عند الستوب من كل 100$ (بنفس رسوم الصفحة) • bad = هدف 1 صار أقرب من مرة ونص الستوب
+// لو دخلت بسعر السوق الآن: كم تربح لين هدف 1 وكم تخسر عند الستوب من كل 100$ (بنفس رسوم الصفحة) • bad = الهدف صار أقرب من نص الستوب (بالقياس: قبلها قرب الهدف ما خسّر أكثر)
 function trainOf(p,px){
   const f=feeNow(),mk=f.maker/100,tk=(f.taker+SG.slip)/100,d=p.d,rk=sgRk(p),o={w0:sgNet(p,p.p1,0)*rk,l0:sgNet(p,p.sl,1)*rk};if(!(px>0))return o;
   const net=(x,k)=>(d*(x-px)-px*tk-x*k)/px*100,up=d*(p.p1-px),dn=d*(px-p.sl);
-  return Object.assign(o,{w:net(p.p1,mk),l:net(p.sl,tk),far:d*(px-p.e)/p.e*100,past:up<=0,bad:up<1.5*dn});
+  return Object.assign(o,{w:net(p.p1,mk),l:net(p.sl,tk),far:d*(px-p.e)/p.e*100,past:up<=0,bad:up<.5*dn});
 }
 const usd1=x=>N('$'+Math.abs(x).toFixed(1));
 function trainHTML(p,A){
   const o=trainOf(p,A.price),one=p.p2==null,late=p.st!=='pend'&&lateIn(p,A.sNow);
+  // وصلت هدف 1: الستوب صار على الدخول، فالباقي يا يرجع للدخول أو يوصل هدف 2
+  if(p.st==='half'){
+    const u=sgOuts(p),us=x=>'<b class="'+(x<0?'red':'green')+'">'+N((x<0?'−$':'+$')+Math.abs(x).toFixed(1))+'</b>';
+    return '<div class="trn">💵 من كل '+N('$100')+': لو رجع للدخول '+us(u.be*sgRk(p))+' • لو وصل هدف 2 '+us(u.t2*sgRk(p))+' <span class="muted">بعد الرسوم</span></div>';
+  }
   // داخل فيها أو السعر عند الدخول: الأرقام الأصلية بس
-  if(p.u===1||p.st==='half'||o.w==null||(o.far<=0.05&&!late))
+  if(p.u===1||o.w==null||(o.far<=0.05&&!late))
     return '<div class="trn">💵 من كل '+N('$100')+': '+(one?'الهدف':'هدف 1')+' <b class="green">'+N('+$'+o.w0.toFixed(1))+'</b>'+(one?'':' • الهدفين <b class="green">'+N('+$'+(sgOuts(p).t2*sgRk(p)).toFixed(1))+'</b>')+' • الستوب <b class="red">'+N('−$'+Math.abs(o.l0).toFixed(1))+'</b> <span class="muted">بعد الرسوم</span></div>';
-  const no=late?'فات وقت الدخول — لا تلحقها':o.past?'السعر عدّى الهدف — لا تلحقها':o.bad?'لا تلحقها':'';
+  const lt=lateP(p,A.sNow),no=lt?'':late?'فات وقت الدخول — لا تلحقها':o.past?'السعر عدّى الهدف — لا تلحقها':o.bad?'الهدف صار قريب والستوب بعيد — لا تلحقها':'';
   return '<div class="trn'+(no?' bad':'')+'"><div>🚆 <b>فات القطار؟</b> لو دخلت الآن '+N(fpx(A.price,edp(p)))+' بدل '+N(fpx(p.e,edp(p)))+' <span class="muted">(من كل '+N('$100')+(one?'':' لين هدف 1')+')</span></div>'
     +(o.past?'':'<div class="trR"><span>'+(o.w>=0?'تربح <b class="green">':'تخسر حتى عند الهدف <b class="red">')+usd1(o.w)+'</b> <span class="muted">بدل '+usd1(o.w0)+'</span></span><span>تخسر <b class="red">'+usd1(o.l)+'</b> <span class="muted">بدل '+usd1(o.l0)+'</span></span></div>')
-    +(no?'<b class="red">🚫 '+no+'</b>'+(late||o.past?'':' <span class="muted">— الأمر عند الدخول بس</span>'):'<span class="gold">لسا ما فات، بس الأمر عند الدخول أربح لك</span>')+'</div>';
+    +(no?'<b class="red">🚫 '+no+'</b>'+(late||o.past?'':' <span class="muted">— الأمر عند الدخول بس</span>'):lt?'':'<span class="wa">لسا ما فات، بس الأمر عند الدخول أربح لك</span>')+'</div>';
 }
 
 // ===================== وش اللي يرن =====================
 // b شراء • s بيع • A V P النماذج • q وقت السكوت من a لين z (ساعة جهازك)
-const RKEY='kfoo.card.ring',hrOk=x=>Number.isInteger(x)&&x>=0&&x<=23;
-const RG=(o=>({b:o.b===0?0:1,s:o.s===0?0:1,A:o.A===0?0:1,V:o.V===0?0:1,P:o.P===0?0:1,q:o.q===1?1:0,a:hrOk(o.a)?o.a:0,z:hrOk(o.z)?o.z:7}))(lsObj(RKEY));
-const RG_K=['b','s','A','V','P'];
+const RKEY='kfoo.card.ring',rgV=x=>x===2||x===3?x:1,hrOk=x=>Number.isInteger(x)&&x>=0&&x<=23;
+const RG=(o=>({b:o.b===0?0:1,s:o.s===0?0:1,A:o.A===0?0:rgV(o.A),g:o.g===0?0:1,V:o.V===0?0:rgV(o.V),P:o.P===0?0:rgV(o.P),q:o.q===1?1:0,a:hrOk(o.a)?o.a:0,z:hrOk(o.z)?o.z:7}))(lsObj(RKEY));
+const RG_K=['b','s','A','V','P','g'];
 const rgSave=()=>lsSet(RKEY,JSON.stringify(RG));
 const hrTxt=h=>N(h%12||12)+' '+(h<4?'بالليل':h<6?'الفجر':h<12?'الصبح':h<15?'الظهر':h<18?'العصر':h<19?'المغرب':'بالليل');
 function quietNow(){if(!RG.q||RG.a===RG.z)return false;const h=new Date().getHours();return RG.a<RG.z?h>=RG.a&&h<RG.z:h>=RG.a||h<RG.z}
-const ringOk=p=>!!((p.d>0?RG.b:RG.s)&&RG[p.m]&&!quietNow());
+const ringOk=p=>!!((p.d>0?RG.b:RG.s)&&dirOk(RG[p.m],p.d)&&!quietNow());
 // صفقتك اللي قلت «دخلت» ترن دايم • اللي رنّت وقت ما طلعت تكمل ترن بباقي خطواتها • غيرها على اختيارك
 function rings(p,k){if(p.u===1)return true;if(!G.sound||p.u===0)return false;return k!=='new'&&p.rg===1?true:ringOk(p)}
-function ringSet(k){if(!RG_K.includes(k))return;RG[k]=RG[k]?0:1;rgSave();renderReady()}
+function ringSet(k){if(!RG_K.includes(k))return;RG[k]='AVP'.includes(k)?(RG[k]+1)%4:RG[k]?0:1;rgSave();renderReady()}
 
 // ===================== الأصوات: كل حدث له نغمة واهتزاز =====================
 // [الموجة، العلو، النغمات [متى، التردد، الطول]، الاهتزاز]
@@ -2479,19 +2551,19 @@ function readyRows(now){
 }
 function renderReady(){
   if(!$('rdyRows'))return;const now=Date.now(),R=readyRows(now),bad=R.find(r=>r.ok===0),wt=R.find(r=>r.ok===2),q=quietNow();
-  setHTML('rdChip','🔔 '+(bad?'<span class="red">✗ '+bad.c+'</span>':wt?'<span class="gold">…</span>':'<span class="green">✓</span>'));
-  setHTML('dgRd',bad?'<b class="red">✗ '+bad.s+'</b>':wt?'<span class="gold">'+wt.s+'</span>':q?'<span class="blue">🌙 ساكت لين '+hrTxt(RG.z)+'</span>':'<b class="green">✓ جاهز</b>');
+  setHTML('rdChip','🔔 '+(bad?'<span class="red">✗ '+bad.c+'</span>':wt?'<span class="wa">…</span>':'<span class="green">✓</span>'));
+  setHTML('dgRd',bad?'<b class="red">✗ '+bad.s+'</b>':wt?'<span class="wa">'+wt.s+'</span>':q?'<span class="blue">🌙 ساكت لين '+hrTxt(RG.z)+'</span>':'<b class="green">✓ جاهز</b>');
   if(!secOpen('secRd')||tapHeld())return;
-  setHTML('rdyRows',R.map(r=>'<div class="rdR"><span>'+r.t+'</span>'+(r.b?'<button class="btn2 sm" id="'+r.b[0]+'">'+r.b[1]+'</button>':'')+(r.ok===3?'':'<b class="'+(r.ok===1?'green':r.ok===0?'red':'gold')+'">'+(r.ok===1?'✓':r.ok===0?'✗':'…')+'</b>')+'</div>').join(''));
-  const nm={b:'شراء',s:'بيع',A:SG_IC.A+' ارتداد القناة',V:SG_IC.V+' شمعة حجم',P:SG_IC.P+' بداية انفجار'};
-  setHTML('rgChips',RG_K.map(k=>'<button class="chp'+(RG[k]?' on':'')+'" data-rg="'+k+'" aria-pressed="'+!!RG[k]+'">'+nm[k]+'</button>').join('')+'<button class="chp nt'+(RG.q?' on':'')+'" id="qBtn" aria-pressed="'+!!RG.q+'">🌙 '+(RG.q?'ساكت من '+hrTxt(RG.a)+' لين '+hrTxt(RG.z):'وقت السكوت: ما فيه')+'</button>');
+  setHTML('rdyRows',R.map(r=>'<div class="rdR"><span>'+r.t+'</span>'+(r.b?'<button class="btn2 sm" id="'+r.b[0]+'">'+r.b[1]+'</button>':'')+(r.ok===3?'':'<b class="'+(r.ok===1?'green':r.ok===0?'red':'wa')+'">'+(r.ok===1?'✓':r.ok===0?'✗':'…')+'</b>')+'</div>').join(''));
+  const nm={b:'شراء',s:'بيع',A:SG_IC.A+' ارتداد القناة',V:SG_IC.V+' شمعة حجم',P:SG_IC.P+' بداية انفجار',g:'🏅 الذهبي'};
+  setHTML('rgChips',RG_K.map(k=>'<button class="chp'+(RG[k]?' on':'')+'" data-rg="'+k+'" aria-pressed="'+!!RG[k]+'">'+nm[k]+(RG[k]===2?' (شراء بس)':RG[k]===3?' (بيع بس)':'')+'</button>').join('')+'<button class="chp nt'+(RG.q?' on':'')+'" id="qBtn" aria-pressed="'+!!RG.q+'">🌙 '+(RG.q?'ساكت من '+hrTxt(RG.a)+' لين '+hrTxt(RG.z):'وقت السكوت: ما فيه')+'</button>');
   const el=$('qSel');if(el&&el.hidden!==!RG.q)el.hidden=!RG.q;
 }
 function readyInit(){
   const o=Array.from({length:24},(_,h)=>'<option value="'+h+'">'+stripTags(hrTxt(h))+'</option>').join('');
   for(const [id,k] of [['qA','a'],['qZ','z']]){const el=$(id);el.innerHTML=o;el.value=String(RG[k]);
     el.addEventListener('change',()=>{const v=+el.value;if(!hrOk(v))return;if(v===RG[k==='a'?'z':'a']){toast('البداية والنهاية نفس الساعة');el.value=String(RG[k]);return}RG[k]=v;rgSave();renderReady()})}
-  setHTML('foot','الأرقام من Binance Futures. بالقياس من '+N('2021')+' القواعد خسرت بالمتوسط '+N(Math.abs(YR_AVG).toFixed(2)+'%')+' بكل صفقة بعد الرسوم — مو وعد بالربح.');
+  setHTML('foot','الأرقام من Binance Futures. بالقياس من '+N('2021')+' القواعد خسرت بالمتوسط '+N(Math.abs(YR_AVG).toFixed(2)+'%')+' بكل صفقة بعد الرسوم — مو وعد بالربح. • الإصدار '+N($('ver').textContent));
   setHTML('sndT',Object.keys(SND_NM).map(k=>'<button class="chp" data-snd="'+k+'">▶ '+SND_NM[k]+'</button>').join(''));
 }
 
@@ -2566,6 +2638,406 @@ function renderEv(){
 // نفس القواعد على نفس الـ12 عملة (3 صفقات كحد أقصى، بعد الرسوم): مجموع كل سنة بالدولار لو حجم كل صفقة 100$ • انقاست خارج الصفحة على شموع Binance Futures
 const YR_M={n:5671,sum:-1193,y:[[2021,-118],[2022,-69],[2023,-279],[2024,-385],[2025,-319],[2026,-23]]};
 const YR_AVG=YR_M.sum/YR_M.n;// % من حجم الصفقة
+// ===================== إضافات 9.3 =====================
+// ===================== 🎲 السيناريو المتوقع =====================
+// احتمال إن السعر يلمس مستوى خلال ساعة أو 4 أو 24 (لمس بس، مو اتجاه) • انقاس على 36 عملة: لما نقول 60% صار 59 لين 62 على عملاتك
+// b = معادلة المدى المتوقع • p = احتمال اللمس (بالألف) عند 0.05 .. 2 من المدى
+const RC_M={60:{b:[2.24321,0.49165,0.0956,0.24431,0.06524,0.07865],p:[927,866,803,742,683,624,569,516,467,422,380,342,307,275,246,220,197,176,158,142,128,115,104,94,85,77,70,64,58,53,49,45,41,38,35,32,30,28,26,24]},240:{b:[2.80829,0.29658,0.11098,0.31659,0.08697,0.1455],p:[933,869,805,741,681,622,567,514,464,420,378,340,306,275,246,222,200,180,162,146,132,120,108,98,89,80,73,67,61,56,51,46,43,40,37,34,31,29,27,25]},1440:{b:[3.29787,0.14091,0.14222,0.23026,0.24805,0.12995],p:[935,870,806,743,682,623,567,515,465,420,378,340,306,274,246,221,198,178,161,144,130,118,107,97,88,80,72,66,60,55,50,46,43,40,36,34,31,29,27,25]}};
+const RC_H=[60,240,1440],RC_N={60:'خلال ساعة',240:'خلال 4 ساعات',1440:'خلال 24 ساعة'},PK4=4*Math.LN2;
+const pkV=k=>{const x=Math.log(k.h/k.l);return x*x/PK4};
+function rcSig(H,te){
+  const cut=(a,n,ms)=>{let j=a.length-1;while(j>=0&&a[j].t+ms>te)j--;return j+1<n?null:a.slice(j+1-n,j+1)},vs=(a,m)=>a?Math.sqrt(a.reduce((s,k)=>s+pkV(k),0)/(a.length*m)):0;
+  const s1=vs(cut(H.m1,60,6e4),1),s4=vs(cut(H.k5,48,3e5),5),s24=vs(cut(H.k5,288,3e5),5),h=cut(H.k1h,336,36e5);if(!h)return null;
+  const s7=vs(h.slice(-168),60),o={};if(!(s1>0&&s4>0&&s24>0&&s7>0))return null;
+  // نفس الساعات من آخر 14 يوم
+  for(const m of RC_H){const q=m/60;let v=0;for(let g=1;g<=14;g++)for(let i=0;i<q;i++)v+=pkV(h[336-24*g+i]);const sh=Math.sqrt(v/14/m);if(!(sh>0))return null;
+    const b=RC_M[m].b;o[m]=Math.exp(b[0]+b[1]*Math.log(s1)+b[2]*Math.log(s4)+b[3]*Math.log(s24)+b[4]*Math.log(s7)+b[5]*Math.log(sh))}
+  return o;
+}
+// r = البعد كنسبة من السعر (0.01 = 1%)
+function rcP(e,m,r){const p=RC_M[m].p,x=r/e[m]/.05;if(x>=40)return Math.min(p[39],p[39]*40/x)/1000;const i=Math.floor(x),a=i?p[i-1]:1000,b=p[i];return (a+(b-a)*(x-i))/1000}
+function rcD(e,m,q){let a=0,b=2*e[m];for(let i=0;i<30;i++){const c=(a+b)/2;if(rcP(e,m,c)>q)a=c;else b=c}return a}
+// أقرب مستويات معروفة فوق وتحت (نفس دعوم ومقاومات الصفحة، المتوسط والقوي)
+function scOf(A){
+  const H=S.sg.H,px=A.price;if(!H||!A.row||!(px>0)||!A.ready)return null;const te=S.sg.st.te,c=S.cx;
+  if(!c.rc||c.rc.te!==te)c.rc={te,e:rcSig(H,te)};const e=c.rc.e;if(!e)return null;
+  const U=[],D=[];const Z=srOf(px);if(!Z)return null;for(const z of Z.up.concat(Z.dn)){if(z.lo>px*1.0005)U.push({p:z.lo,s:z.s,w:z.w});else if(z.hi<px*.9995)D.push({p:z.hi,s:z.s,w:z.w})}
+  U.sort((a,b)=>a.p-b.p);D.sort((a,b)=>b.p-a.p);
+  for(const L of [U,D])for(const x of L){x.r=Math.abs(x.p/px-1);x.q=RC_H.map(m=>rcP(e,m,x.r))}
+  // أول مستوى له معنى: مو ملاصق للسعر
+  const far=L=>L.find(x=>x.r>=.12*e[1440])||L[L.length-1],u=far(U),d=far(D),up=u&&d?(px-d.p)/(u.p-d.p):null;// أيهم أول
+  return {e,U,D,u,d,up,rng:RC_H.map(m=>rcD(e,m,.6))};
+}
+const pcC=q=>q>=.6?'green':q>=.4?'':'muted',pc0=q=>N(Math.round(q*100)+'%');
+function scHTML(A){
+  const o=scOf(A),H=S.sg.H;if(!o)return '<div class="muted">'+(H&&H.k1h.length<336&&A.ready?'العملة جديدة — السيناريو يحتاج شموع '+N('14')+' يوم':'نحسب السيناريو...')+'</div>';const px=A.price,up=o.up,first=up==null?null:up>=.5?[1,up,o.u,o.d]:[-1,1-up,o.d,o.u],P=p=>N(fp(p)),pc=p=>N(fpct((p/px-1)*100));
+  let h='';
+  if(first){const [d,q,a,b]=first,ok=q>=.6;
+    h+='<div class="scT '+(ok?d>0?'up':'dn':'')+'"><span class="scI">'+(ok?d>0?'⬆️':'⬇️':'↔️')+'</span><div>'+(ok?'<b>الأقرب إنه '+(d>0?'يطلع إلى ':'ينزل إلى ')+P(a.p)+'</b> '+pc(a.p)+'<span class="doS">لأنه الأقرب، قبل ما '+(d>0?'ينزل إلى ':'يطلع إلى ')+P(b.p)+' '+pc(b.p)+'</span>':'<b>الجهتين متقاربة</b><span class="doS">فوق '+P(o.u.p)+' وتحت '+P(o.d.p)+'</span>')+'</div><b class="scP '+pcC(q)+'">'+pc0(q)+'</b></div>'}
+  h+='<table class="tbl scB"><tr><th></th><th>نازل إلى</th><th>طالع إلى</th></tr>'+RC_H.map((m,i)=>'<tr><td>'+RC_N[m]+'</td><td class="n red">'+fp(px*(1-o.rng[i]))+'</td><td class="n green">'+fp(px*(1+o.rng[i]))+'</td></tr>').join('')+'</table><div class="muted">كل سعر بالجدول احتمال يلمسه السعر '+N('60%')+'</div>';
+  const ln=(x,u)=>'<div class="scR"><span class="'+(u?'red':'green')+'">'+(u?'مقاومة':'دعم')+(x.w>=SG.tw?(u?' قوية':' قوي'):'')+'</span><span>'+P(x.p)+' <span class="muted">'+pc(x.p)+'</span></span><span class="scQ">'+x.q.map(q=>'<b class="n '+pcC(q)+'">'+Math.round(q*100)+'%</b>').join('')+'</span></div>';
+  const L=o.U.slice(0,3).reverse().map(x=>ln(x,1)).concat(o.D.slice(0,3).map(x=>ln(x,0)));
+  if(L.length)h+='<div class="scR scH"><span>المستوى</span><span></span><span class="scQ"><i>ساعة</i><i>4 س</i><i>24 س</i></span></div>'+L.join('');
+  const w=scWhale(A);return h+(w?'<div class="trn">'+w+'</div>':'')+'<div class="muted">النسبة = كم احتمال السعر يوصل المستوى، مو كم احتمال تربح</div>';
+}
+// كميات الحيتان: صفقاتهم المنفذة وأكبر جدار بكل جهة • معلومة بس
+function scWhale(A){
+  const w=A.whales,o=[];if(w&&w.thr!=null&&w.nB+w.nS)o.push('🐋 الحيتان آخر 5 دقايق: شراء <b class="green">'+N(fusd(w.wB))+'</b> • بيع <b class="red">'+N(fusd(w.wS))+'</b>');
+  const g=s=>(A.wallList||[]).filter(x=>x.side===s).sort((a,b)=>b.usd-a.usd)[0],a=g('ask'),b=g('bid');
+  if(a||b)o.push('🧱 أكبر جدار:'+(b?' شراء '+N(fusd(b.usd))+' عند '+N(fp(b.price)):'')+(a&&b?' •':'')+(a?' بيع '+N(fusd(a.usd))+' عند '+N(fp(a.price)):''));
+  return o.join('<br>');
+}
+
+// ===================== نسبة وصول الهدف لكل ترشيح =====================
+// احتمال هدف 1 قبل الستوب: قرب الهدف + كم الستوب يبعد + مين الأقوى آخر 24 ساعة + مشي آخر 7 أيام • انحسبت من 2021-2024 وانفحصت على 2025-2026
+const CQ={k:[-1.05543,-.02763,-.23447,2.31826,.00311],b:.1791},CQ_C=new Map();
+function cqOf(p){
+  if(p.cq!=null)return p.cq;if(CQ_C.has(p.id))return CQ_C.get(p.id);const M=MK.get(p.s),H=M&&M.sg&&M.sg.H;if(!H)return null;let v=null;
+  const j=sgIdx(H.k15,p.te),i=sgIdx(H.k1h,p.te);
+  if(j>=95&&i>=168){let q=0,t=0,no=0;for(let x=j-95;x<=j;x++){const c=H.k15[x];if(c.tb==null)no=1;else{q+=c.v;t+=c.tb}}
+    if(!no&&q>0){const r=Math.log(clamp(Math.abs(p.p1-p.e)/Math.abs(p.e-p.sl),.05,8)),sd=Math.log(clamp(Math.abs(p.e-p.sl)/p.e*100,.05,20)),k=CQ.k,c7=H.k1h[i-168].c,z=CQ.b+k[0]*r+k[1]*r*r+k[2]*sd+k[3]*p.d*(t/q-.5)+k[4]*p.d*(H.k15[j].c/c7-1)*100;v=Math.round(100/(1+Math.exp(-z)))}}
+  if(v!=null){p.cq=v;J.need=true}else if(serverNow()-p.te>864e5)CQ_C.set(p.id,null);return v;
+}
+const cqC=v=>v>=55?'cqH':v>=40?'cqM':'cqL';
+function cqTag(p){const v=cqOf(p);return v==null?'':' <span class="cq '+cqC(v)+'" title="احتمال يوصل '+(p.p2==null?'الهدف':'هدف 1')+' قبل الستوب">🎯 '+N(v+'%')+'</span>'}
+// بعد هدف 1 ما عاد للنسبة معنى: تبقى بالسجل بس
+const cqNow=p=>p.st==='half'?'':cqTag(p);
+function cqHTML(p){const v=p.st==='half'?null:cqOf(p);return v==null?'':'<div class="cqR '+cqC(v)+'"><b>🎯 '+N(v+'%')+'</b><span>احتمال يوصل '+(p.p2==null?'الهدف':'هدف 1')+' قبل الستوب'+(v>=55?' <span class="nw">(عالية، غالبًا لأن الهدف قريب)</span>':v<40?' <span class="nw">(ضعيفة)</span>':'')+'</span></div>'}
+
+// ===================== 🏅 الترشيح الذهبي: ارتداد من نزلة قوية بعملة صاعدة =====================
+// كل ساعتين (01، 03 .. 23 UTC): المستوى = السعر − نص حركة اليوم المعتادة • أمر شراء معلّق ينتظر النزلة
+// منفصل عن ترشيحات الصفحة وسجلها: له مخزنه لحاله
+const GKEY='kfoo.card.star',GD={L:[],D:{},ver:0,busy:false,sv:0,need:false,at:0},GDC={per:2*36e5,w0:57,w1:235,dl:3,cap:3,tp:.01,mx:1440};
+// نتيجة القياس: 12 عملة، 3 صفقات كحد أقصى، بعد الرسوم، مجموع كل سنة بالدولار لو كل صفقة 100$
+const GD_M={n:1024,w:86,avg:.36,y:[[2021,15],[2022,48],[2023,80],[2024,106],[2025,54],[2026,65]],mo:14,fill:7};
+const gdOpen=p=>p.st==='pend'||p.st==='in';
+function gdOk(p){return !!(p&&typeof p.id==='string'&&/^[A-Z0-9]{1,30}USDT$/.test(p.s)&&['pend','in','nf','done'].includes(p.st)&&[p.te,p.dt,p.at,p.e,p.sl,p.tp].every(jNum)&&p.sl>0&&p.sl<p.e&&p.tp>p.e&&(p.st!=='in'||jNum(p.tf))&&(p.st!=='done'||(jNum(p.r)&&jNum(p.tx))))}
+function gdLoad(){try{const o=JSON.parse(lsGet(GKEY,'[]'));if(Array.isArray(o))GD.L=o.filter(gdOk).slice(-200)}catch(_){}GD.ver++}
+function gdSave(){
+  // تبويبين مفتوحين: الأكمل لكل ترشيح
+  const m=new Map(),rk=p=>({pend:0,in:1,nf:2,done:2}[p.st]);let a=[];try{a=JSON.parse(lsRaw(GKEY)||'[]')}catch(_){}
+  for(const p of (Array.isArray(a)?a.filter(gdOk):[]).concat(GD.L)){const q=m.get(p.id);if(!q||rk(p)>=rk(q))m.set(p.id,p)}
+  GD.L=[...m.values()].sort((x,y)=>x.te-y.te).slice(-200);GD.need=false;GD.sv=Date.now();lsSet(GKEY,JSON.stringify(GD.L));
+}
+// بيانات العملة: 4 ساعات (الاتجاه)، ساعة 30 يوم (الحجم)، يومي 21، التمويل • تتجدد كل ساعة
+async function gdData(sym,sNow,old){
+  const f=(tf,n)=>getJSON('/fapi/v1/klines?symbol='+sym+'&interval='+tf+'&limit='+n).then(j=>j.map(x=>parseK(x,sNow)).filter(k=>k.x));
+  const [h4,h1,d1,fr]=await Promise.all([f('4h',old?4:900),f('1h',old?6:760),f('1d',old?3:30),getJSON('/fapi/v1/fundingRate?symbol='+sym+'&limit=2').catch(()=>null)]);
+  const l=Array.isArray(fr)&&fr.length?fr.reduce((a,b)=>+a.fundingTime>+b.fundingTime?a:b):null;
+  // أول مرة كامل، وبعدها الشموع الجديدة بس (نوفر النت) • فيه فراغ = نجيبه كامل
+  const ad=(a,b,ms,n)=>{if(!old)return b;const r=a.slice();for(const k of b){const z=r[r.length-1];if(k.t<=z.t)continue;if(k.t!==z.t+ms)return null;r.push(k)}return r.slice(-n)},o={h4:ad(old&&old.h4,h4,144e5,900),h1:ad(old&&old.h1,h1,36e5,760),d1:ad(old&&old.d1,d1,864e5,30)};
+  if(!o.h4||!o.h1||!o.d1)return gdData(sym,sNow);return Object.assign(o,{f:l?+l.fundingRate:null,at:sNow,hr:Math.floor(sNow/36e5)});
+}
+const lastIdx=(a,ms,te)=>{let j=a.length-1;while(j>=0&&a[j].t+ms>te)j--;return j};
+// صاعدة = إغلاق 4 ساعات فوق أعلى 120 شمعة، ولا انكسر بعدها أدنى 60
+function gdUp(h4,te){
+  const n=lastIdx(h4,144e5,te);let u=0;const mx=(i,w,k)=>{let v=k==='h'?-Infinity:Infinity;for(let j=i-w;j<i;j++)v=k==='h'?Math.max(v,h4[j].h):Math.min(v,h4[j].l);return v};
+  for(let i=120;i<=n;i++){const c=h4[i].c;if(c>mx(i,120,'h'))u=1;else if(c<mx(i,120,'l'))u=-1;else if((u===1&&c<mx(i,60,'l'))||(u===-1&&c>mx(i,60,'h')))u=0}
+  return u;
+}
+// حالة العملة عند الزيارة T: الحجم وحركة 24 و72 ساعة
+function gdVisit(d,T){
+  const j=lastIdx(d.h1,36e5,T);if(j<719||d.h1[j].t+36e5!==T)return null;const q=n=>{let s=0;for(let i=j-n+1;i<=j;i++)s+=d.h1[i].q;return s},c=d.h1[j].c;
+  return {p:c,r:q(24)/(q(720)/30),a:(c/d.h1[j-24].c-1)*100,b:(c/d.h1[j-72].c-1)*100};
+}
+function gdMoving(V){if(!V.length)return false;const r=median(V.map(v=>v.r)),a=median(V.map(v=>v.a)),b=median(V.map(v=>v.b));return r>1.3||a<=-8||a>=4||b<=-12||b>=6}
+// ترشيح من زيارة T على شموع الدقيقة لين te (نفس الاختبار بالضبط) • يرجع {p} أو سبب
+function gdRun(d,m1,T,mov,te){
+  const v=gdVisit(d,T);if(!v)return {no:'data'};if(!(v.r>=2||(mov&&v.r>=1)))return {no:'vol'};
+  const dy=lastIdx(d.d1,864e5,T);if(dy<20)return {no:'data'};let s=0;for(let i=dy-13;i<=dy;i++){const k=d.d1[i],pc=d.d1[i-1].c;s+=Math.max(k.h,pc)-Math.min(k.l,pc)}
+  const D=s/14,L=v.p-.5*D;if(D/v.p>.2||!(L>0))return {no:'data'};const lo=n=>{let x=Infinity;for(let i=dy-n+1;i<=dy;i++)x=Math.min(x,d.d1[i].l);return x},lo20=lo(20),o={L,D};
+  const i0=m1.findIndex(k=>k.t>=T);if(i0<0||m1[i0].t!==T)return Object.assign(o,{no:'data'});
+  let at=null,atK=-1;
+  for(let i=i0;i<m1.length;i++){
+    const k=m1[i],j=Math.round((k.t-T)/6e4);if(j>=GDC.w1-3||k.t+6e4>te)break;if(k.l<=L)return Object.assign(o,{no:'hit'});if(j<GDC.w0||k.c>L*1.015)continue;
+    const h=lastIdx(d.h1,36e5,k.t+6e4);if(h<719)continue;if(!at)at=rmaATR(d.h1);const A=at[h];let q=0;for(let x=h-719;x<=h;x++)q+=d.h1[x].q;
+    if(d.h1[h].q>2.2*q/720||L-lo20<7*A)continue;if(d.f!=null&&d.f>.0001)continue;if(atK!==h){atK=h;o.up=gdUp(d.h4,k.t+6e4)}if(o.up!==1)continue;
+    const C=[];for(let y=Math.max(3,h-119);y<=h-2;y++){const x=d.h1[y].l;let ok=true;for(let z=y-3;z<=y+2;z++)if(d.h1[z].l<x){ok=false;break}if(ok)C.push(x)}
+    let l24=Infinity;for(let x=i;x>=0&&x>i-1440;x--)l24=Math.min(l24,m1[x].l);for(let x=h;x>h-23;x--)if(d.h1[x].t>=k.t-1439*6e4)l24=Math.min(l24,d.h1[x].l);
+    C.push(d.d1[dy].l,lo(3),lo(7),lo20,l24);const B=C.filter(x=>1-x/L>=.025&&1-x/L<=.05);
+    return Object.assign(o,{p:{te:k.t+6e4,T,e:L,sl:B.length?Math.max(...B)-.3*A:L*.965,tp:L*(1+GDC.tp),dt:T+GDC.w1*6e4}});
+  }
+  return o;
+}
+function rmaATR(k){const p=14,tr=i=>{const pc=i?k[i-1].c:k[0].o;return Math.max(k[i].h,pc)-Math.min(k[i].l,pc)},o=new Array(k.length).fill(null);let a=0;for(let i=0;i<p;i++)a+=tr(i);a/=p;o[p-1]=a;for(let i=p;i<k.length;i++){a=(a*(p-1)+tr(i))/p;o[i]=a}return o}
+// متابعة الترشيح دقيقة بدقيقة: الستوب أول، والهدف ما ينحسب بنفس دقيقة الدخول
+function gdBar(p,k){
+  const te=k.t+6e4,net=(x,mk)=>{const f=feeNow();return (x*(1-(mk?f.maker:f.taker+SG.slip)/100)-p.e*(1+f.maker/100))/p.e*100},end=(o,x,mk)=>{p.st='done';p.out=o;p.x=x;p.tx=te;p.r=net(x,mk);return true};
+  if(p.st==='pend'){if(k.t<p.at)return false;if(k.t>=p.dt){p.st='nf';p.tx=p.dt;return true}if(!(k.l<p.e))return false;p.st='in';p.tf=k.t;p.ov=GD.L.filter(q=>q!==p&&q.st==='in').length>=GDC.cap||GD.L.some(q=>q!==p&&q.s===p.s&&q.st==='in')?1:0;if(k.l<=p.sl)return end('sl',p.sl,0);return true}
+  if(p.st!=='in')return false;
+  if(k.l<=p.sl)return end('sl',k.o>p.sl?p.sl:k.o,0);if(k.t>p.tf&&k.h>p.tp)return end('tp',p.tp,1);if(k.t>=p.tf+(GDC.mx-1)*6e4)return end('to',k.c,0);return false;
+}
+async function gdCoin(M,sNow){
+  const s=M.sym,upto=Math.floor(sNow/6e4)*6e4;let d=GD.D[s];
+  if(!d||d.hr!==Math.floor(sNow/36e5)&&sNow%36e5>4e3){const n=await gdData(s,sNow,d);d=GD.D[s]=Object.assign(n,{no:d?d.no:null})}
+  const T0v=Math.floor((sNow-36e5)/GDC.per)*GDC.per+36e5,open=GD.L.filter(p=>p.s===s&&gdOpen(p)),V=[T0v,T0v-GDC.per].filter(T=>sNow-T<GDC.w1*6e4&&!GD.L.some(p=>p.s===s&&p.T===T));
+  let from=Math.min(...open.map(p=>p.mt||p.at),...(V.length?[Math.min(...V)]:[]),upto);from=Math.floor(from/6e4)*6e4;if(from>=upto)return;
+  // شموع الدقيقة: اللي عند الصفحة تكفي غالبًا، والناقص من Binance
+  const H=M.sg.H&&M.sg.H.m1,own=H&&H.length&&H[0].t<=from&&H[H.length-1].t+6e4>=upto-6e4;const m1=own?H.filter(k=>k.t>=from):await sgPages(s,'1m',from,sNow);if(!m1.length)return;const last=m1[m1.length-1].t+6e4;
+  for(const p of open)for(const k of m1){if(k.t<(p.mt||p.at))continue;p.mt=k.t+6e4;if(gdBar(p,k)){gdEvent(p);if(!gdOpen(p))break}}
+  d.no=null;
+  for(const T of V){
+    const o=gdRun(d,m1,T,gdMove(T),last);d.no=o.no||null;d.L=o.L;d.up=o.up;if(!o.p||GD.L.some(p=>p.s===s&&p.T===T))continue;
+    // طلع من زمان والصفحة مقفلة: ما نعرضه كأنه جديد
+    const p=Object.assign(o.p,{id:s+'|g'+o.p.te,s,st:'pend',at:o.p.te+GDC.dl*6e4,bk:sNow-o.p.te>9e4?1:0});GD.L.push(p);gdEvent(p,1);
+    for(const k of m1){if(k.t<p.at)continue;p.mt=k.t+6e4;if(gdBar(p,k)){gdEvent(p);if(!gdOpen(p))break}}
+  }
+}
+// السوق يتحرك = وسيط عملاتك (نحتاج 5 على الأقل)
+function gdMove(T){const V=G.list.map(s=>GD.D[s]&&gdVisit(GD.D[s],T)).filter(Boolean);return V.length>=5&&gdMoving(V)}
+function gdStep(now){
+  if(now-GD.at<900||GD.busy||now<G.backoffUntil||now-T0<12e3)return;const sNow=serverNow();GD.at=now;
+  // ترشيحات الصفحة تتحمل أول
+  if(now-T0<9e4&&[...MK.values()].some(m=>m.running&&!(m.sg&&m.sg.H&&!m.sg.more)))return;
+  // عملة وحدة بكل مرة • البيانات أول لكل العملات ثم الحساب كل دقيقة
+  const Ms=[...MK.values()].filter(m=>m.running&&m.sg&&m.sg.H&&G.list.includes(m.sym)),mn=Math.floor(sNow/6e4),M=Ms.find(m=>!GD.D[m.sym])||(Ms.every(m=>GD.D[m.sym])?Ms.find(m=>GD.D[m.sym].mn!==mn&&sNow%6e4>2500):null);
+  if(M){GD.busy=true;const s=M.sym;(GD.D[s]?gdCoin(M,sNow):gdData(s,sNow).then(d=>{GD.D[s]=d})).then(()=>{if(GD.D[s])GD.D[s].mn=GD.D[s].mn===undefined?-1:mn}).catch(()=>{GD.at=Date.now()+15e3}).finally(()=>{GD.busy=false})}
+  if(GD.need||now-GD.sv>6e4)gdSave();
+}
+function gdTxt(p){return p.st==='pend'?'حط أمر شراء معلّق عند '+fpx(p.e,gdp(p)):p.st==='in'?'السعر وصل الدخول':p.st==='nf'?'ما وصلها السعر — الغِ الأمر':p.out==='tp'?'وصلت الهدف':p.out==='sl'?'ضربت الستوب':'خلصت 24 ساعة — اقفلها بسعر السوق'}
+const gdp=p=>{const m=MK.get(p.s);return m&&m.tick>0?decOf(String(m.tick)):Math.max(2,5-Math.floor(Math.log10(p.e)))};
+function gdEvent(p,isNew){
+  GD.ver++;GD.need=true;const t=isNew?p.te:p.st==='in'?p.tf:p.tx;if(serverNow()-t>18e4||(p.st==='in'&&p.ov)||(p.st==='done'&&p.ov))return;
+  toast('🏅 '+short(p.s)+' — '+gdTxt(p));if(G.sound&&RG.g!==0&&!quietNow()){flashTxt='🏅 '+short(p.s)+' '+gdTxt(p);flashUntil=Date.now()+2e4;playSnd(isNew?'gold':p.st==='in'?'in':p.st==='nf'?'nf':p.out==='tp'?'tp':p.out==='sl'?'sl':'to')}
+}
+SND.gold=['sine',.3,[[0,880,.14],[.16,1109,.14],[.32,1319,.14],[.48,1760,.4]],[80,60,80,60,300]];SND_NM.gold='🏅 الذهبي';
+const gdOf=s=>GD.L.filter(p=>p.s===s&&gdOpen(p)&&!p.ov).sort((a,b)=>(a.st==='in'?0:1)-(b.st==='in'?0:1)||b.te-a.te)[0]||null;
+const gdRow=(c,t,v,p)=>{const x=fpx(v,gdp(p));return '<div class="tgt '+c+' cp" data-cp="'+x+'" tabindex="0" role="button" title="اضغط للنسخ"><span>'+t+'</span><b class="n">'+x+'</b><b class="n tp">'+(v===p.e?'':fpct((v/p.e-1)*100))+'</b></div>'};
+function gdCard(p,A){
+  const sNow=A?A.sNow:serverNow(),lo=((p.sl/p.e-1)*100-.08-.02).toFixed(1);
+  return '<div class="gdB"><div class="gdH">🏅 <b>ترشيح ذهبي — شراء</b> <span class="muted">ارتداد من نزلة</span></div><div class="doN '+(p.st==='in'?'dG':'dY')+'"><span class="doI">'+(p.st==='in'?'🟢':'⏳')+'</span><div><b>'+(p.st==='in'?'السعر وصل الدخول — انتظر الهدف أو الستوب':'حط أمر شراء معلّق ومعه الهدف والستوب')+'</b><span class="doS">باقي '+minTxt((p.st==='in'?p.tf+GDC.mx*6e4:p.dt)-sNow)+(p.st==='in'?' ثم اقفلها بسعر السوق':' ثم الغِ الأمر')+'</span></div></div>'
+    +gdRow('tE','الدخول',p.e,p)+gdRow('t1','🎯 الهدف — اطلع بالكل',p.tp,p)+gdRow('tS','⛔ الستوب',p.sl,p)
+    +'<div class="trn">بالقياس: '+N(GD_M.w)+' من كل '+N('100')+' وصلت الهدف. تربح تقريبًا <b class="green">'+N('+$1')+'</b> وتخسر <b class="red">'+N('−$'+Math.abs(lo).toFixed(1))+'</b> من كل '+N('$100')+'، فلا تشيل الستوب</div></div>';
+}
+function gdWhy(s){const d=GD.D[s];if(!d)return 'جاري التحميل';const j=d.h4&&d.h4.length?gdUp(d.h4,serverNow()):0;return j!==1?'مو صاعدة':d.f!=null&&d.f>.0001?'التمويل غالي':d.no==='vol'?'الحجم هادي':d.L>0&&!d.no?'تنتظر نزلة قرب '+N(fpx(d.L,gdp({s,e:d.L}))):'تنتظر'}
+function renderGold(){
+  const el=$('secGd');if(!el)return;const act=GD.L.filter(p=>gdOpen(p)&&!p.ov),n=act.length;setHTML('dgGd',n?'<b class="gold">'+N(n)+' الآن</b>':'ما فيه الآن');
+  const a=actM(),p=a&&gdOf(a.sym);if(!tapHeld())setHTML('gdNow',p?gdCard(p,a.A):'');if(!secOpen('secGd')||tapHeld())return;
+  const row=q=>'<button class="evR" data-go2="'+q.s+'"><span class="muted n">'+ptHM(q.st==='pend'?q.te:q.tf||q.te)+'</span><span class="evX">'+(q.st==='pend'?'⏳':q.st==='in'?'🟢':q.st==='nf'?'✋':q.out==='tp'?'✅':q.out==='sl'?'⛔':'🕐')+' <b class="n">'+short(q.s)+'</b> '+(q.st==='nf'?'ما وصلها السعر':gdTxt(q).replace('حط أمر شراء معلّق','أمر شراء').replace(/([\d.,]+)$/,x=>N(x)))+(gdOpen(q)?'':' <span class="muted">'+ptDay(q.tx)+'</span>')+'</span>'+(q.r!=null?pTxt(q.r):'')+'</button>';
+  const D=GD.L.filter(q=>!gdOpen(q)&&!q.ov).sort((x,y)=>y.tx-x.tx),F=D.filter(q=>q.st==='done'),sum=F.reduce((s,q)=>s+q.r,0),H=[];
+  H.push(n?act.map(row).join(''):'<div class="muted">ما فيه ترشيح ذهبي الآن. يطلع أكثر وقت ما السوق يتحرك.</div>');
+  if(F.length)H.push('<div class="recL">📒 سجلك: '+nTrades(F.length)+' • ربح '+N(F.filter(q=>q.r>0).length)+' وخسر '+N(F.filter(q=>q.r<=0).length)+' • المجموع '+pTxt(sum)+'</div>');
+  if(D.length)H.push(D.slice(0,4).map(row).join(''));
+  setHTML('gdSt','<div class="gdW">'+G.list.map(s=>'<span><b class="n">'+short(s)+'</b> <span class="muted">'+(gdOf(s)?'🏅 شغال':gdWhy(s))+'</span></span>').join('')+'</div>');
+  H.push('<h4>القياس من '+N('2021')+' على 12 عملة</h4><table class="tbl"><tr>'+GD_M.y.map(y=>'<th class="n">'+y[0]+'</th>').join('')+'</tr><tr>'+GD_M.y.map(y=>'<td class="n green">+$'+y[1]+'</td>').join('')+'</tr></table><div class="muted">لو كل صفقة '+N('$100')+' بعد الرسوم • تقريبًا '+N(GD_M.mo)+' صفقة بالشهر • أمر واحد من كل '+N(GD_M.fill)+' يوصله السعر • قياس على الماضي، مو وعد</div>');
+  setHTML('gdBox',H.join(''));
+}
+
+// ===================== تأخرت؟ دخول بسعر السوق =====================
+// بالقياس: أمر الانتظار اللي ينحط بعد دقيقتين خسر أكثر من الدخول بسعر السوق • ME = دخولك من السوق: نتابعه لحاله لين يخلص
+const MEK='kfoo.card.mkt',LATE_MS=12e4,ME={L:(()=>{try{const a=JSON.parse(lsGet(MEK,'[]'));return Array.isArray(a)?a.filter(m=>m&&typeof m.id==='string'&&[m.d,m.e,m.sl,m.p1,m.t].every(jNum)&&(m.p2==null||jNum(m.p2))&&['in','half','done'].includes(m.st)).slice(-40):[]}catch(_){return []}})()};
+const meSave=()=>lsSet(MEK,JSON.stringify(ME.L)),meOf=id=>ME.L.find(m=>m.id===id&&!m.ak);
+const lateP=(p,sNow)=>p.st==='pend'&&p.u==null&&sNow-p.te>LATE_MS;
+function lateDo(p,sNow){
+  const M=MK.get(p.s),px=M&&M.price;if(!(px>0))return null;const o=trainOf(p,px),no=o.past||o.bad||p.d*(px-p.sl)<=0;
+  return {no,px,i:no?'🚫':'⏱️',c:no?'dM':'dY',t:no?'فاتت — اتركها':'مرّت '+cnt(Math.floor((sNow-p.te)/6e4),MN_W)+' — ادخل بسعر السوق أو اتركها',s:no?(o.past?'السعر عدّى الهدف':p.d*(px-p.sl)<=0?'السعر عند الستوب':'الهدف صار قريب والستوب بعيد'):'لا تحط أمر انتظار الآن'};
+}
+function meAdd(id){
+  const p=J.L.find(q=>q.id===id),M=p&&MK.get(p.s);if(!p||!M||!(M.price>0))return;if(p.d*(M.price-p.sl)<=0){toast('السعر عند الستوب — اتركها');return}
+  ME.L=ME.L.filter(m=>m.id!==id);ME.L.push({id,s:p.s,d:p.d,e:M.price,sl:p.sl,p1:p.p1,p2:p.p2,dp:edp(p),t:serverNow(),st:'in'});if(ME.L.length>40)ME.L.shift();meSave();p.u=0;p.ut=Date.now();J.ver++;J.need=true;jSave();dismissAlerts(p.s);ensureAudio();toast('تمام — دخلت بسعر السوق، وبننبهك للستوب والهدف');tapAt=0;reRender();
+}
+function meStep(){
+  let ch=false;const n=serverNow();
+  for(const m of ME.L){
+    if(m.st==='done')continue;const M=MK.get(m.s);if(!M||!(M.price>0))continue;const px=M.price,f=m.d>0,H=M.sg&&M.sg.H&&M.sg.H.m1;let hi=px,lo=px;
+    // الدقايق اللي ما شفناها (الصفحة نايمة): من شموع الدقيقة
+    if(H)for(let i=H.length-1;i>=0&&H[i].t>(m.k||m.t);i--){hi=Math.max(hi,H[i].h);lo=Math.min(lo,H[i].l)}if(H&&H.length)m.k=Math.max(m.k||m.t,H[H.length-1].t);
+    const S1=m.st==='half'?m.e:m.sl,bad=f?lo<=S1:hi>=S1,g=x=>x!=null&&(f?hi>=x:lo<=x),end=o=>{m.st='done';m.out=o;m.tx=n;ch=true;meRing(m,o)};
+    if(bad)end(m.st==='half'?'be':'sl');else if(m.st==='in'&&g(m.p1)){if(m.p2==null)end('tp');else{m.st='half';ch=true;meRing(m,'half')}}else if(m.st==='half'&&g(m.p2))end('tp');else if(n-m.t>SG.maxMin*6e4)end('to');
+  }
+  if(ch){meSave();J.ver++;reRender()}
+}
+const ME_T={sl:['⛔','dR','ضرب الستوب — تأكد إنها تقفلت في Binance'],be:['↩️','dB','رجع لسعر الدخول — تأكد إن الباقي تقفل'],tp:['✅','dG','وصل الهدف — اطلع'],to:['🕐','dB','خلصت 48 ساعة — اقفلها بسعر السوق']};
+function meRing(m,k){const t=k==='half'?'وصل هدف 1 — اطلع بالنص وانقل الستوب لدخولك':ME_T[k][2];toast(short(m.s)+' — '+t);flashTxt=short(m.s)+' '+t;flashUntil=Date.now()+2e4;playSnd(k)}
+function meHTML(m){
+  const f=x=>N(fpx(x,m.dp)),id=esc(m.id),x=m.st==='done'?ME_T[m.out]:m.st==='half'?['🎯','dG','وصل هدف 1 — اطلع بالنص وانقل الستوب لدخولك '+f(m.e)]:['🟢','dG','دخلت من السوق عند '+f(m.e)+' — الستوب '+f(m.sl)+' والهدف '+f(m.p1)];
+  return '<div class="doN '+x[1]+'"><span class="doI">'+x[0]+'</span><div><b>'+x[2]+'</b></div><button class="btn2 sm" data-meak="'+id+'">'+(m.st==='done'?'✓ تم':'قفلتها')+'</button></div>';
+}
+function meAck(id){const m=ME.L.find(q=>q.id===id);if(!m)return;m.ak=1;if(m.st!=='done'){m.st='done';m.out='me';m.tx=serverNow()}meSave();tapAt=0;reRender()}
+
+// ===================== علامات الدخول الخمس (نفس فكرة كفوو) =====================
+// للمعلومة: بالقياس على 1,414 دخول من 2023، الخمس مع بعض خسرت مثل الدخول العشوائي
+function s5Of(A){
+  const k=closedK(S.k['15m'],A.sNow);if(!k||k.length<60)return null;const n=k.length-1,pv=(i,h)=>{for(let j=i-3;j<=i+3;j++)if(j!==i&&(h?k[j].h>k[i].h:k[j].l<k[i].l))return false;return true};
+  const last=(e,h)=>{for(let i=e-3;i>=3;i--)if(pv(i,h))return h?k[i].h:k[i].l;return null},dv=dvGet('15m',A.sNow),X=dv&&dv.X,w=X&&X.wt[n]!=null&&X.wt2[n]!=null?Math.sign(X.wt[n]-X.wt2[n]):0,im=A.dep&&A.dep.imb1;
+  const mk=d=>{const h=d>0,l1=last(n,h),l0=last(n-1,h),br=l1!=null&&d*(k[n].c-l1)>0,hold=l0!=null&&d*(k[n-1].c-l0)>0&&d*(k[n].c-l0)>0;
+    return {d,v:[br,hold,im==null?null:d*im>=.0909,w===d,A.mtfReady?A.mtf.filter(x=>x.tf!=='1m').every(x=>x.dir===d):null]}};
+  const a=mk(1),b=mk(-1),c=o=>o.v.filter(x=>x===true).length;return c(b)>c(a)?b:a;
+}
+function s5HTML(A){
+  const o=s5Of(A);if(!o)return '';const u=o.d>0,T=[u?'كسر المقاومة':'كسر الدعم',u?'ثبت فوقها':'ثبت تحته',u?'أوامر الشراء أقوى':'أوامر البيع أقوى','الموجة معه','كل الفريمات معه'],n=o.v.filter(x=>x===true).length;
+  return '<div class="mini s5"><b>🖐️ علامات الدخول الخمس: '+(u?'<span class="green">شراء</span>':'<span class="red">بيع</span>')+' '+N(n+'/5')+'</b><div>'+T.map((t,i)=>'<span class="gch '+(o.v[i]?'ok':o.v[i]===null?'':'no')+'">'+(o.v[i]?'✓ ':o.v[i]===null?'… ':'✗ ')+t+'</span>').join('')+'</div><div class="muted">للمعلومة: قسناها من '+N('2023')+'، والخمس مع بعض خسرت مثل الدخول العشوائي</div></div>';
+}
+
+// ===================== قائمة الأوامر الحية: كم صار عمر كل جدار =====================
+function loHTML(A){
+  const n=A.now,R=[];for(const w of S.walls.values())if(!w.gone&&w.q>0)R.push({s:w.side,p:w.price,u:w.q*w.price,a:n-w.born,k:wallDef(w)});
+  const px=A.price,top=s=>R.filter(x=>x.s===s&&(s==='ask'?x.p>=px:x.p<=px)).sort((a,b)=>b.u-a.u).slice(0,5).sort((a,b)=>b.p-a.p),a=top('ask'),b=top('bid');if(!a.length&&!b.length)return '<div class="muted">نجمع الأوامر الكبيرة...</div>';
+  const mx=Math.max(...a.concat(b).map(x=>x.u)),row=x=>{const m=x.a/6e4;return '<div class="loR"><span class="n">'+fp(x.p)+'<small>'+fpct((x.p/px-1)*100)+'</small></span><span class="loB"><i class="'+(x.s==='ask'?'a':'b')+(m>=5?' s':'')+'" style="width:'+Math.max(4,x.u/mx*100).toFixed(0)+'%"></i></span><b class="n">'+fusd(x.u)+'</b><span class="'+(m>=5?'green':m>=1?'':'muted')+'">'+(x.k&&x.k.k==='spoof'?'ينسحب':m>=1?'من '+N(Math.floor(m))+' د':'توه طلع')+'</span></div>'};
+  return a.map(row).join('')+'<div class="loM">السعر '+N(fp(px))+'</div>'+b.map(row).join('')+'<div class="muted">أغلب الجدران تختفي بدقايق • الأخضر ثابت من '+N('5')+' دقايق أو أكثر، من وقت ما فتحت العملة</div>';
+}
+
+// ===================== 🔥 جرس السوق كله =====================
+// عملة تحركت 5% أو أكثر خلال 5 دقايق وحجمها اليومي فوق 5 مليون • للمتابعة، مو ترشيح
+const MVK='kfoo.card.mvbell',MVB={d:(v=>[0,1,2,3].includes(v)?v:0)(+lsGet(MVK,'0')),L:[],cd:new Map(),pc:5,q:new Map()},DR_T=['مطفي','صعود ونزول','صعود بس','نزول بس'];
+const dirOk=(v,d)=>v===1||(v===2&&d>0)||(v===3&&d<0);
+function mvBell(t){
+  const o=MV.snaps[0];if(!o||t-o.t<6e4||!G.info)return;
+  for(const [s,p] of MV.p){const a=o.m.get(s);if(!(a>0)||!mvCoin(s))continue;const c=(p/a-1)*100,d=c>0?1:-1;if(Math.abs(c)<MVB.pc||(MVB.q.get(s)||0)<5e6||t-(MVB.cd.get(s+d)||0)<18e5)continue;
+    MVB.cd.set(s+d,t);MVB.L.unshift({s,d,c,p,t});if(MVB.L.length>6)MVB.L.length=6;
+    if(dirOk(MVB.d,d)){toast('🔥 '+short(s)+' '+(d>0?'صعدت ':'نزلت ')+fpct(c,1)+' خلال دقايق');if(G.sound&&!quietNow())playSnd('mov')}}
+}
+SND.mov=['triangle',.25,[[0,523,.1],[.13,659,.1],[.26,784,.22]],[90,60,90]];SND_NM.mov='عملة تتحرك بقوة';
+function mvbHTML(){
+  return '<div class="blRow"><button class="chp'+(MVB.d?' on':'')+'" id="mvbBtn">🔔 جرس الحركة القوية: '+DR_T[MVB.d]+'</button></div>'+MVB.L.slice(0,4).map(e=>{const px=MV.p.get(e.s),c=px>0?(px/e.p-1)*100:null;return '<div class="mvE"><span class="muted n">'+ptHM(e.t+G.clockOff)+'</span><span><b class="n">'+short(e.s)+'</b> '+(e.d>0?'صعدت':'نزلت')+' <b class="n '+(e.d>0?'green':'red')+'">'+fpct(e.c,1)+'</b>'+(c==null?'':' <span class="muted">وبعدها '+N(fpct(c,1))+'</span>')+'</span>'+mvAdd(e.s)+'</div>'}).join('');
+}
+const mvAdd=s=>G.list.includes(s)?'<span class="muted">⭐ عندك</span>':'<button class="btn2 sm" data-mva="'+s+'">+ أضفها</button>';
+function mvPut(s){if(G.list.includes(s))return;if(G.list.length>=C.maxSyms){toast('القائمة كاملة ('+C.maxSyms+') — احذف وحدة من ✏️ أول');return}const o=G.list;setList(o.concat(s));listChanged(o);toast('انضافت '+short(s)+' لعملاتك ✓')}
+
+// ===================== 🐋 حيتان البتكوين فوق =====================
+// نجمع نوافذ 5 دقايق من صفقات BTC من وقت ما فتحت الصفحة لين ساعة
+const BW={L:[],at:0};
+function bwStep(now){
+  const M=MK.get(BTC),A=M&&M.A,w=A&&A.whales;if(!w||w.thr==null||now-BW.at<C.cvdWin||(!BW.at&&w.cov<C.cvdWin*.8))return;BW.at=now;
+  BW.L.push({t:now,b:w.nB,s:w.nS,B:w.wB,S:w.wS});while(BW.L.length>12||(BW.L[0]&&now-BW.L[0].t>36e5))BW.L.shift();
+}
+function bwHTML(){
+  const M=MK.get(BTC),A=M&&M.A,w=A&&A.whales;if(!w||w.thr==null)return '';let b=0,s=0,m=5;if(BW.L.length){m=BW.L.length*5;for(const x of BW.L){b+=x.B;s+=x.S}}else{b=w.wB;s=w.wS}
+  const t=b+s,q=t>0?b/t:.5;if(!(t>0))return '🐋 ما فيه صفقات حيتان على '+N('BTC')+' آخر '+(m>=60?'ساعة':cnt(m,MN_W));return '🐋 حيتان '+N('BTC')+' آخر '+(m>=60?'ساعة':cnt(m,MN_W))+': شراء <b class="green">'+N(fusd(b))+'</b> • بيع <b class="red">'+N(fusd(s))+'</b>'+(t>0&&(q>=.6||q<=.4)?' • '+(q>=.6?'<span class="green">الشراء أقوى</span>':'<span class="red">البيع أقوى</span>'):'');
+}
+
+// ===================== ✏️ أدوات الرسم =====================
+// خط • منطقة • مسطرة • قالب لونق وشورت: محفوظة لكل عملة بالوقت والسعر، فتبان على أي فريم
+const DKEY='kfoo.card.draw',DR={L:lsObj(DKEY),tool:null,sel:null,d:null,pv:null},DR_K={ln:'➖ خط',zn:'▭ منطقة',rl:'📏 مسطرة',lg:'🟢 لونق',st:'🔴 شورت'};
+const drPos=x=>x.k==='lg'||x.k==='st',drL=()=>{const a=DR.L[S.sym];return Array.isArray(a)?a:[]};
+function drSave(){for(const k in DR.L)if(!Array.isArray(DR.L[k])||!DR.L[k].length)delete DR.L[k];lsSet(DKEY,JSON.stringify(DR.L))}
+const drX=t=>{const q=chG;return ((t-q.ts[0])/TF_MS[q.tf]+.5)*q.bw},drT=x=>{const q=chG;return Math.round(q.ts[0]+Math.round(x/q.bw-.5)*TF_MS[q.tf])},drP=y=>{const q=chG;return q.hi-(clamp(y,4,q.H1-4)-4)/(q.H1-8)*(q.hi-q.lo)};
+// مقابض الشكل: [x، y، الحقل]
+function drH(x){if(drPos(x)){const b=drX(x.u);return [[b,chY(x.g),'g'],[b,chY(x.p),'p'],[b,chY(x.s),'s']]}return [[drX(x.t),chY(x.p),'a'],[drX(x.u),chY(x.r),'b']]}
+function drHit(x,X0,Y0){
+  if(drPos(x)){const a=drX(x.t),b=drX(x.u),y1=chY(Math.max(x.g,x.s)),y2=chY(Math.min(x.g,x.s));return X0>=Math.min(a,b)-6&&X0<=Math.max(a,b)+6&&Y0>=y1-6&&Y0<=y2+6}
+  const a=drX(x.t),b=drX(x.u),c=chY(x.p),d=chY(x.r);if(x.k==='zn')return X0>=Math.min(a,b)-6&&X0<=Math.max(a,b)+6&&Y0>=Math.min(c,d)-6&&Y0<=Math.max(c,d)+6;
+  const L=Math.hypot(b-a,d-c)||1,k=clamp(((X0-a)*(b-a)+(Y0-c)*(d-c))/(L*L),0,1);return Math.hypot(X0-a-k*(b-a),Y0-c-k*(d-c))<12;
+}
+// ربح وخسارة القالب بعد الرسوم من كل 100$: الدخول والهدف معلّق والستوب سوق
+function drNet(x){const f=feeNow(),d=x.k==='lg'?1:-1,mk=f.maker/100,tk=(f.taker+SG.slip)/100,n=(v,k)=>(d*(v-x.p)-x.p*mk-v*k)/x.p*100;return {w:n(x.g,mk),l:n(x.s,tk)}}
+function drPaint(g,q){
+  const L=drL().slice();if(DR.pv)L.push(DR.pv);if(!L.length)return;const f=t=>lri(t);g.save();g.beginPath();g.rect(0,0,q.PW,q.H1);g.clip();
+  for(const x of L){
+    const on=x===DR.pv||x.id===DR.sel,a=drX(x.t),b=drX(x.u),y=chY(x.p);
+    if(drPos(x)){
+      const l=Math.min(a,b),w=Math.max(8,Math.abs(b-a)),yg=chY(x.g),ys=chY(x.s),n=drNet(x);g.fillStyle='rgba(34,197,94,.24)';g.fillRect(l,Math.min(y,yg),w,Math.abs(yg-y));g.fillStyle='rgba(239,68,68,.24)';g.fillRect(l,Math.min(y,ys),w,Math.abs(ys-y));
+      g.strokeStyle='#e2e8f0';g.lineWidth=1.4;g.beginPath();g.moveTo(l,y);g.lineTo(l+w,y);g.stroke();
+      const c=l+w/2,up=yg<y;chLabel(g,'تربح '+f('$'+n.w.toFixed(1)),c,yg+(up?-9:9),'#86efac','c',q.PW);chLabel(g,'تخسر '+f('$'+Math.abs(n.l).toFixed(1)),c,ys+(up?9:-9),'#fca5a5','c',q.PW);
+    }else{
+      const z=chY(x.r);
+      if(x.k==='zn'){g.fillStyle='rgba(96,165,250,.18)';g.strokeStyle='#60a5fa';g.lineWidth=1;g.fillRect(Math.min(a,b),Math.min(y,z),Math.abs(b-a),Math.abs(z-y));g.strokeRect(Math.min(a,b),Math.min(y,z),Math.abs(b-a),Math.abs(z-y))}
+      else{g.strokeStyle=x.k==='rl'?'#67e8f9':'#60a5fa';g.lineWidth=2;g.setLineDash(x.k==='rl'?[5,4]:[]);g.beginPath();g.moveTo(a,y);g.lineTo(b,z);g.stroke();g.setLineDash([])}
+      if(x.k==='rl'){const m=Math.round(Math.abs(x.u-x.t)/6e4),d=m>=1440?(m/1440).toFixed(1)+' يوم':m>=60?+(m/60).toFixed(1)+' ساعة':m+' دقيقة';chLabel(g,f(fpct((x.r/x.p-1)*100))+' • '+d,(a+b)/2,Math.min(y,z)-11,'#67e8f9','c',q.PW)}
+    }
+    if(on)for(const [hx,hy] of drH(x)){g.fillStyle='#0b1220';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(clamp(hx,7,q.PW-7),hy,6,0,7);g.fill();g.stroke()}
+  }
+  g.restore();
+}
+function drMake(k,t,p,A){
+  if(k==='lg'||k==='st'){const d=k==='lg'?1:-1,a=(A&&A.atr)||p*.005,q=chG,n=Math.max(6,Math.round(q.NB*.28));let t2=t+n*TF_MS[q.tf];if(drX(t2)>q.PW-12){t2=drT(q.PW-14);t=t2-n*TF_MS[q.tf]}return {k,t,u:t2,p,g:roundTick(p+d*3*a),s:roundTick(p-d*1.5*a)}}
+  return {k,t,u:t,p,r:p};
+}
+function drMove(x,h,X0,Y0,o){
+  const p=roundTick(drP(Y0)),t=drT(X0);
+  if(h==='a'){x.t=t;x.p=p}else if(h==='b'){x.u=t;x.r=p}else if(h==='g'||h==='s'||h==='p'){const d=x.k==='lg'?1:-1,e=S.tick>0?S.tick:x.p*1e-5;
+    if(h==='g')x.g=d>0?Math.max(p,x.p+e):Math.min(p,x.p-e);else if(h==='s')x.s=d>0?Math.min(p,x.p-e):Math.max(p,x.p+e);else{const m=p-x.p;x.p=p;x.g=roundTick(x.g+m);x.s=roundTick(x.s+m)}x.u=Math.max(t,x.t+3*TF_MS[chG.tf])}
+  else if(h==='m'){const dt=t-drT(o.x),dp=drP(Y0)-drP(o.y);x.t=o.c.t+dt;x.u=o.c.u+dt;for(const k of ['p','r','g','s'])if(o.c[k]!=null)x[k]=roundTick(o.c[k]+dp)}
+}
+function drTool(k){DR.tool=DR.tool===k?null:k;DR.sel=null;drBar();overNow()}
+function drDel(){const L=drL();if(!L.length)return;if(DR.sel)DR.L[S.sym]=L.filter(x=>x.id!==DR.sel);else{if(!window.confirm('تمسح كل الرسم على '+short(S.sym)+'؟'))return;DR.L[S.sym]=[]}DR.sel=null;drSave();drBar();overNow()}
+function drBar(){
+  const n=drL().length,x=drL().find(q=>q.id===DR.sel),w=$('chW');if(w)w.classList.toggle('drw',!!DR.tool);
+  setHTML('drBar',Object.keys(DR_K).map(k=>'<button class="chp'+(DR.tool===k?' on':'')+'" data-dr="'+k+'">'+DR_K[k]+'</button>').join('')+(n?'<button class="chp" id="drDel">🗑️ '+(x?'امسح المحدد':'امسح الكل')+'</button>':''));
+  const z=x&&drPos(x)?drNet(x):null;setHTML('drNote',DR.tool?'👆 '+(DR.tool==='lg'||DR.tool==='st'?'المس مكان الدخول':'اسحب إصبعك على الشارت'):z?'الدخول '+N(fp(x.p))+' • الهدف '+N(fp(x.g))+' • الستوب '+N(fp(x.s))+'<br>من كل '+N('$100')+': تربح <b class="green">'+N('$'+z.w.toFixed(1))+'</b> أو تخسر <b class="red">'+N('$'+Math.abs(z.l).toFixed(1))+'</b> بعد الرسوم':x?'اسحب الدواير عشان تعدّل':'');
+}
+function drInit(){
+  const w=$('chW');if(!w)return;const pos=e=>{const r=w.getBoundingClientRect();return [e.clientX-r.left-w.clientLeft,e.clientY-r.top-w.clientTop]},ok=()=>!!chG&&chG.sym===G.act&&chG.tf===G.ctf,inA=fn=>{const m=actM();if(m)inM(m,fn)};
+  // وش تحت الإصبع: مقبض الشكل المحدد، أو الشكل المحدد نفسه
+  const grab=(x,y)=>{const s=drL().find(q=>q.id===DR.sel);if(!s)return null;let b=null,bd=22;for(const [hx,hy,k] of drH(s)){const d=Math.hypot(clamp(hx,7,chG.PW-7)-x,hy-y);if(d<bd){bd=d;b=k}}return b?{s,h:b}:drHit(s,x,y)?{s,h:'m'}:null};
+  let tap=null;
+  w.addEventListener('pointerdown',e=>{
+    if(!ok()||e.button>0||!e.isPrimary)return;const [x,y]=pos(e);if(y>chG.H1+4||x>chG.PW)return;
+    inA(()=>{
+      if(DR.tool){const s=drMake(DR.tool,drT(x),roundTick(drP(y)),S.A);DR.pv=s;DR.d={id:e.pointerId,s,h:drPos(s)?'n':'b',nw:1,x,y,c:{...s}}}
+      else{const g=grab(x,y);if(g)DR.d={id:e.pointerId,s:g.s,h:g.h,x,y,c:{...g.s}}}
+      if(DR.d){e.stopPropagation();e.preventDefault();try{w.setPointerCapture(e.pointerId)}catch(_){}drawOver()}else tap={x,y,t:Date.now()};
+    });
+  },true);
+  w.addEventListener('pointermove',e=>{const d=DR.d;if(!d||e.pointerId!==d.id)return;e.stopPropagation();const [x,y]=pos(e);if(Math.hypot(x-d.x,y-d.y)>5)d.mv=1;if(d.mv&&d.h!=='n')inA(()=>{drMove(d.s,d.h,clamp(x,0,chG.PW),y,d);drBar();drawOver()})},true);
+  const end=(e,no)=>{
+    const d=DR.d;if(!d||e.pointerId!==d.id){if(tap&&!no&&ok()){const [x,y]=pos(e);if(Math.hypot(x-tap.x,y-tap.y)<8&&Date.now()-tap.t<350)inA(()=>{const h=drL().slice().reverse().find(q=>drHit(q,x,y)),id=h?h.id:null;if(id!==DR.sel){DR.sel=id;if(h)e.stopPropagation();drBar();drawOver()}})}tap=null;return}
+    e.stopPropagation();DR.d=null;
+    inA(()=>{if(d.nw){DR.pv=null;const small=!drPos(d.s)&&!d.mv;if(!no&&!small){d.s.id='d'+Date.now().toString(36)+Math.floor(Math.random()*1e3);const a=drL().concat(d.s);if(a.length>20)a.shift();DR.L[S.sym]=a;DR.sel=d.s.id;DR.tool=null}else if(small)toast('اسحب إصبعك عشان ترسم')}else if(no)Object.assign(d.s,d.c);drSave();drBar();drawOver()});
+  };
+  w.addEventListener('pointerup',e=>end(e),true);w.addEventListener('pointercancel',e=>end(e,1),true);
+  const hold=e=>{if(!ok()||e.touches.length>1)return;const [x,y]=pos(e.touches[0]);if(DR.d||(e.type==='touchstart'&&y<=chG.H1+4&&x<=chG.PW&&(DR.tool||(()=>{let r=false;inA(()=>{r=!!grab(x,y)});return r})())))if(e.cancelable)e.preventDefault()};
+  w.addEventListener('touchstart',hold,{passive:false,capture:true});w.addEventListener('touchmove',hold,{passive:false,capture:true});
+}
+
+// ===================== حلقة 9.3 =====================
+function newStep(now){bwStep(now);meStep();gdStep(now)}
+let nwKey='';
+function newRender(A){
+  if(PG.v==='now'){
+    const op=secOpen('secSc');setHTML('btcWh',S.sym===BTC&&op?'':bwHTML());const o=op?null:scOf(A),u=o&&o.up;setHTML('scBox',op?scHTML(A):'');setHTML('dgSc',u==null?'':u>=.6?'⬆️ '+pc0(u):u<=.4?'⬇️ '+pc0(1-u):'↔️ متقاربة');
+    if(secOpen('more'))setHTML('s5Box',s5HTML(A));renderGold();
+  }
+  if(secOpen('secLo'))setHTML('loBox',loHTML(A));const k=S.sym+DR.sel+DR.tool+drL().length;if(k!==nwKey){if(nwKey&&!nwKey.startsWith(S.sym)){DR.sel=null;DR.tool=null}nwKey=k;drBar()}
+}
+// ===================== الأقسام الأربعة: الآن • الشارت • السوق • سجلي =====================
+// كل قطعة بالصفحة مكتوب عليها قسمها (data-pg)، واللي بدون علامة تبان بكل الأقسام • القسم المخفي ما ينرسم (أخف على الجوال)
+const PG={v:'now',y:{}},pgOf=el=>{const s=el&&el.closest('[data-pg]');return s?s.dataset.pg.split(' '):null},pgHas=el=>{const p=pgOf(el);return !p||p.includes(PG.v)};
+// القطعة مفتوحة وقدامك الآن
+function secOpen(id){const el=$(id);return !el||(el.open!==false&&pgHas(el))}
+function pgShow(k,top){
+  const same=k===PG.v;if(!same){PG.y[PG.v]=window.scrollY;PG.v=k;document.body.dataset.p=k;for(const b of document.querySelectorAll('[data-nav]')){const on=b.dataset.nav===k;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
+  if(!same){tapAt=0;reRender();renderRadar(true);renderTrades(true);renderJournal(true);renderReady();renderEv();if(mvSee()){mvRank();mvRender(Date.now())}}
+  // كل قسم يرجع لمكانه • ضغطة ثانية على نفس الزر = لفوق
+  window.scrollTo({top:same||top?0:PG.y[k]||0,behavior:same?'smooth':'auto'});
+}
+// نفتح قسم القطعة أول، بعدها ننزل لها (تحت شريط العملات والتنبيهات)
+function toEl(el){
+  if(!el)return;const p=pgOf(el);if(p&&!p.includes(PG.v))pgShow(p[0],true);const ab=$('alertBar'),cb=$('coins'),off=8+(cb&&!G.edit?cb.offsetHeight:0)+(ab&&ab.style.display!=='none'?ab.offsetHeight:0);
+  try{window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-off),behavior:'smooth'})}catch(_){}
+}
+const toCard=()=>pgShow('now',true);
+// العملة المختارة تبان بالشريط • نحرّك الشريط لحاله بدون ما تتحرك الصفحة
+function tabSee(){const b=$('tabs'),t=b&&b.querySelector('.active');if(!t||G.edit)return;const r=t.getBoundingClientRect(),w=b.getBoundingClientRect();if(r.left<w.left+4||r.right>w.right-4)b.scrollLeft+=(r.left+r.right-w.left-w.right)/2}
+// اللي عليها ترشيح أول: ذهبي أو ينتظر الدخول، ثم شغالة، ثم قريبة، والباقي على ترتيبك
+const tabO={};let tabT=0;
+function tabOrder(s,k,g){
+  const o=g||k==='pend'?-3:k==='in'||k==='half'?-2:k==='near'?-1:0,el=$('tb_'+s);if(o===(tabO[s]||0)||tapHeld())return;
+  tabO[s]=o;if(el){el.style.order=o;clearTimeout(tabT);tabT=setTimeout(tabSee,50)}
+}
+// ===================== الترشيحات الشغالة بباقي عملاتك =====================
+function openRows(){
+  const R=[],mine=s=>s!==G.act&&G.list.includes(s);
+  for(const p of GD.L)if(gdOpen(p)&&!p.ov&&mine(p.s))R.push({o:0,t:p.te,s:p.s,h:'🏅 <b class="n">'+short(p.s)+'</b> <span class="green">شراء</span> <b class="gold">ذهبي</b> <span class="muted">'+(p.st==='pend'?'ينتظر الدخول':'وصل الدخول')+'</span>'});
+  for(const p of J.L){
+    if(p.ok!==1||!sgOpen(p)||!mine(p.s))continue;const M=MK.get(p.s),r=p.st!=='pend'&&M&&M.price!=null?sgNowR(p,M.price)*sgRk(p):null;
+    R.push({o:p.st==='pend'?1:2,t:p.te,s:p.s,h:SG_IC[p.m]+' <b class="n">'+short(p.s)+'</b> '+sideS(p.d)+cqNow(p)+' <span class="'+(p.st==='pend'?'wa':'muted')+'">'+(p.st==='pend'?'ينتظر الدخول':p.st==='half'?'وصلت هدف 1':'شغالة')+'</span>',r});
+  }
+  return R.sort((a,b)=>a.o-b.o||b.t-a.t);
+}
+// فيه ترشيح على العملة المعروضة: القائمة تحت البطاقة • ما فيه: داخلها فوق
+function renderOpen(A){
+  const R=openRows(),m=actM(),n=R.length+(A&&A.pos?1:0)+(gdOf(G.act)?1:0),g=GD.L.some(p=>gdOpen(p)&&!p.ov);
+  setHTML('nbNow',n?'<b class="n'+(g?' gd':'')+'" title="ترشيحات شغالة الآن">'+n+'</b>':'');if(PG.v!=='now'||tapHeld())return;
+  const h=R.length?'<div class="opL"><b>ترشيحات شغالة الآن</b>'+R.map(x=>'<button class="evR" data-go2="'+x.s+'"><span class="evX">'+x.h+'</span>'+(x.r==null?'':pTxt(x.r))+'<span class="muted">←</span></button>').join('')+'</div>':'',up=!!(m&&A&&!A.pos&&!gdOf(G.act));
+  setHTML('opA',up?h:'');setHTML('opB',up?'':h);
+}
+// شريط العملة فوق الشارت والسوق: السعر والترشيح، وضغطة ترجّعك للترشيح
+function renderSymBar(A){
+  if(!pgHas($('symBar')))return;const p=A.pos,g=gdOf(S.sym),o=S.t24&&S.t24.o,c=o>0&&S.price!=null?(S.price/o-1)*100:null;
+  setHTML('symBar','<b class="n">'+short(S.sym)+'</b><span class="n sbP">'+(S.price==null?'…':fp(S.price))+'</span>'+(c==null?'':'<span class="n '+(c>=0?'green':'red')+'">'+fpct(c)+'</span>')
+    +'<span class="sbS">'+(p?(p.st==='pend'?'⏳ ':'')+sideS(p.d)+(p.st==='pend'?' <span class="wa">ينتظر الدخول</span>':' '+pTxt(sgNowR(p,A.price)*sgRk(p))):g?'<b class="gold">🏅 ذهبي</b>':'<span class="muted">ما فيه ترشيح</span>')+'</span>');
+}
 
 // ===================== العرض (العملة المعروضة) =====================
 let rafP=0;
@@ -2573,7 +3045,7 @@ function schedPrice(){if(!rafP)rafP=requestAnimationFrame(()=>{rafP=0;const m=ac
 function renderPrice(){
   if(S.price==null)return;const el=$('price');const t=fp(S.price);if(el.textContent!==t)el.textContent=t;
   const c='big n'+(S.prevPrice==null||S.price===S.prevPrice?'':S.price>S.prevPrice?' flashUp':' flashDn');if(el.className!==c)el.className=c;
-  const o=S.t24&&S.t24.o;if(o>0){const ch=(S.price-o)/o*100;setHTML('chg','24 ساعة: <span class="n '+(ch>=0?'green':'red')+'">'+(ch>=0?'▲ ':'▼ ')+fpct(ch)+'</span>')}else setHTML('chg','');
+  const o=S.t24&&S.t24.o;if(o>0){const ch=(S.price-o)/o*100;setHTML('chg','24 ساعة <span class="n '+(ch>=0?'green':'red')+'">'+fpct(ch)+'</span>')}else setHTML('chg','');
   overSoon();
 }
 const lastH={};
@@ -2588,7 +3060,6 @@ function tfLeft(tf,sNow){const m=TF_MS[tf];return (Math.floor(sNow/m)+1)*m-sNow}
 // خانات أرقام الترشيح (أكثر خانات بين الدخول والأهداف والستوب)
 function edp(p){return Math.min(10,Math.max(decOf(String(p.e)),decOf(String(p.p1)),p.p2==null?0:decOf(String(p.p2)),decOf(String(p.sl))))}
 function fusd2(v){if(v==null||!isFinite(v))return '—';return Math.abs(v)>=1000?fusd(v):(v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
-function secOpen(id){const el=$(id);return !el||el.open}
 const sideTxt=s=>s==='bid'?'<span class="green">شراء</span>':'<span class="red">بيع</span>';
 function render(A){
   const m=MK.get(A.sym);if(!m)return;if(S!==m)return inM(m,()=>render(A));
@@ -2601,7 +3072,7 @@ function render(A){
   setText('priceAge',S.price==null?'—':S.priceFromTicker?'السعر من ملخص 24 ساعة':'آخر صفقة قبل '+fage(now-S.priceAt));
   if(isFinite(A.bestBid)&&isFinite(A.bestAsk))setHTML('baLine',N('Bid '+fp(A.bestBid))+' • '+N('Ask '+fp(A.bestAsk))+' • السبريد '+(A.spreadTicks!=null?N(A.spreadTicks)+' تك':N(fp(A.spread)))+' ('+N(A.spreadPct.toFixed(3)+'%')+')');
   else setText('baLine',S.errs.depth?'الدفتر: '+S.errs.depth:'بانتظار الدفتر...');
-  renderState(A);renderDecision(A);
+  if(pgHas($('decCard'))){renderState(A);renderDecision(A)}newRender(A);renderOpen(A);renderSymBar(A);
   if(secOpen('secCh'))renderChart(A);
   // الأقسام المقفلة ما نرسمها (نوفر على الجوال) — تنرسم أول ما تفتحها
   if(secOpen('secLiq'))renderLiq(A);
@@ -2611,17 +3082,17 @@ function render(A){
   renderJournal();renderTrades();renderSettings();renderDigests(A);
 }
 function renderLive(A){
-  if(A.mktLive){setCls('liveDot','live');setText('liveDot','● مباشر'+latTxt())}
-  else if(A.priceFresh){setCls('liveDot','live rest');setText('liveDot','● REST')}
-  else if(A.mktOpen&&!S.mktDataAt){setCls('liveDot','live rest');setText('liveDot','● متصل بلا بيانات')}
-  else{setCls('liveDot','live off');setText('liveDot',G.mktFails>0||G.mktEverOpen||S.lastPollOk?'● منقطع':'● جاري الاتصال')}
+  if(A.mktLive){setCls('liveDot','live');setHTML('liveDot','● مباشر<span class="ms">'+latTxt()+'</span>')}
+  else if(A.priceFresh){setCls('liveDot','live rest');setHTML('liveDot','● كل كم ثانية')}
+  else if(A.mktOpen&&!S.mktDataAt){setCls('liveDot','live rest');setHTML('liveDot','● متصل بلا بيانات')}
+  else{setCls('liveDot','live off');setHTML('liveDot',G.mktFails>0||G.mktEverOpen||S.lastPollOk?'● منقطع':'● جاري الاتصال')}
   // سطر قصير بالمشاكل فقط (يختفي لما كل شي سليم)
   const w=[],now=A.now;
-  if(!A.mktLive&&A.priceFresh)w.push('الصفقات والشموع عن طريق REST كل 3 ث (البث المباشر منقطع أو محجوب)');
+  if(!A.mktLive&&A.priceFresh)w.push('البث المباشر منقطع أو محجوب — نجيب الصفقات والشموع كل '+cnt(3,SC_W));
   else if(!A.priceFresh&&S.price!=null)w.push('الأسعار متوقفة — نعيد الاتصال تلقائياً');
-  if(S.book.has&&!A.pubLive)w.push(S.book.src==='rest'?'الدفتر REST كل 3 ث':'الدفتر يعيد المزامنة');
-  else if(!S.book.has&&S.price!=null)w.push(S.errs.depth?'الدفتر: '+esc(S.errs.depth):'بانتظار الدفتر');
-  if(now<G.backoffUntil)w.push('إيقاف مؤقت 60 ث بعد تحذير حد الطلبات من Binance');
+  if(S.book.has&&!A.pubLive)w.push(S.book.src==='rest'?'دفتر الأوامر نجيبه كل '+cnt(3,SC_W):'دفتر الأوامر يعيد الاتصال');
+  else if(!S.book.has&&S.price!=null)w.push(S.errs.depth?'الدفتر: '+esc(S.errs.depth):'بانتظار دفتر الأوامر');
+  if(now<G.backoffUntil)w.push('Binance طلبت نخفف الطلبات — نوقف دقيقة ونرجع');
   const nm={trades:'الصفقات',ticker:'ملخص 24س',mark:'التمويل',oi:'العقود المفتوحة',dw:'مستويات اليوم',ls:'نسبة الجمهور'},g={};
   for(const k in S.errs){const v=S.errs[k];if(!v||k==='depth')continue;const n=nm[k]||(k[0]==='k'?'شموع '+(TFL[k.slice(1)]||k.slice(1)):k);(g[v]=g[v]||[]).push(n)}
   for(const msg in g)w.push(g[msg].join('، ')+': '+esc(msg));
@@ -2631,9 +3102,10 @@ function renderLive(A){
   const l=latInfo(),el=$('liveDot');if(el){const t=l?'تأخير البث (وسيط آخر 60 تحديث): '+l.ms+' مللي ثانية ± '+l.err+' (هامش قياس فرق الساعة مع Binance)':'حالة البيانات';if(el.title!==t)el.title=t}
 }
 function renderState(A){
+  if(!secOpen('more'))return;
   const ms=A.ms;
   let h=ms?'<span class="'+ms.cls+'">'+ms.txt+'</span> <span class="muted n">ADX '+ms.adx.toFixed(1)+'</span>':'<span class="muted">حالة السوق: بانتظار شموع '+TFL[A.tf]+'</span>';
-  if(ms&&ms.sq)h+=' • <span class="gold">🗜️ بولنجر ضيق</span>';
+  if(ms&&ms.sq)h+=' • <span class="wa">🗜️ بولنجر ضيق</span>';
   setHTML('stateLine',h);
   const si=sessInfo(Date.now()),ov=si.open.includes('لندن')&&si.open.includes('نيويورك');
   let s='🕒 '+(si.open.length?'مفتوحة: '+si.open.join(' + ')+(ov?' (تداخل)':''):'الجلسات مقفلة (سيولة أقل)');
@@ -2689,18 +3161,20 @@ function tgtRow(cls,lb,px,dp,p,done){return '<div class="tgt '+cls+(done?' tDone
 function posPanel(p,A){
   const d=p.d,dp=edp(p),px=A.price,sNow=A.sNow,rk=sgRk(p),one=p.p2==null,half=p.st==='half';
   let h=doHTML(p,sNow);
-  h+=tgtRow('tE','الدخول'+(px!=null&&p.st==='pend'?srcTxt('السعر الآن يبعد '+N(fpct((px-p.e)/p.e*100))):''),p.e,dp,p)
-    +tgtRow('t1','🎯 '+(one?'الهدف — اطلع بالكل':'هدف 1 — اطلع بنص الكمية')+srcTxt('قبل '+sgSrc(p.s1)),p.p1,dp,p,p.t1!=null)
-    +(one?'':tgtRow('t2','🎯 هدف 2 — الباقي'+srcTxt('قبل '+sgSrc(p.s2)),p.p2,dp,p,p.out==='t2'))
+  h+=cqHTML(p);
+  h+=tgtRow('tE','الدخول'+(px!=null&&p.st==='pend'?srcTxt('السعر يبعد '+N(fpct((px-p.e)/p.e*100))):''),p.e,dp,p)
+    +tgtRow('t1','🎯 '+(one?'الهدف — اطلع بالكل':'هدف 1 — بالنص')+srcTxt('قبل '+sgSrc(p.s1)),p.p1,dp,p,p.t1!=null)
+    +(one?'':tgtRow('t2','🎯 هدف 2 — بالباقي'+srcTxt('قبل '+sgSrc(p.s2)),p.p2,dp,p,p.out==='t2'))
     +tgtRow('tS','⛔ '+(half?'الستوب صار على الدخول':'الستوب')+(half?'':srcTxt(p.ss?'ورا '+sgSrc(p.ss):'ورا بداية الحركة')),half?p.e:p.sl,dp,p);
   if(px!=null&&p.st!=='pend'){
-    const gr=d*(px-p.e)/p.e*100,rn=sgNowR(p,px)*rk,sl=p.sl,span=(one?p.p1:p.p2)-sl,pos=x=>clamp((x-sl)/span,0,1),rt=x=>((1-pos(x))*100).toFixed(1)+'%';
+    const gr=d*(px-p.e)/p.e*100,rn=sgNowR(p,px)*rk,sl=half?p.e:p.sl,span=(one?p.p1:p.p2)-sl,pos=x=>clamp((x-sl)/span,0,1),rt=x=>((1-pos(x))*100).toFixed(1)+'%';
     h+='<div style="margin-top:6px">السعر الآن '+N(fpx(px,dp))+' • <b class="n '+(gr>=0?'green':'red')+'">'+fpct(gr)+'</b> • لو قفلت الآن <b class="n '+(rn>=0?'green':'red')+'">'+fpct(rn)+'</b> <span class="muted">بعد الرسوم</span></div>'
-      +'<div class="pbar"><div class="mk" style="right:'+rt(p.e)+'"><span>الدخول</span></div>'+(one?'':'<div class="mk" style="right:'+rt(p.p1)+'"><span>هدف 1</span></div>')+'<div class="now" style="right:'+rt(px)+'" title="السعر الآن"></div></div>'
-      +'<div style="display:flex;justify-content:space-between" class="muted"><span>🎯 '+(one?'الهدف':'هدف 2')+'</span><span>⛔ الستوب</span></div>';
+      +'<div class="pbar">'+(half?'':'<div class="mk" style="right:'+rt(p.e)+'"><span>الدخول</span></div>')+(one?'':'<div class="mk" style="right:'+rt(p.p1)+'"><span>هدف 1</span></div>')+'<div class="now" style="right:'+rt(px)+'" title="السعر الآن"></div></div>'
+      +'<div style="display:flex;justify-content:space-between" class="muted"><span>🎯 '+(one?'الهدف':'هدف 2')+'</span><span>⛔ '+(half?'الدخول (الستوب)':'الستوب')+'</span></div>';
   }
   h+=trainHTML(p,A);
   h+='<div class="why">💡 '+sgWhy(p)+'</div>';
+  if(p.tf!=null)h+='<div class="muted">⌛ لو ما وصلت الهدف ولا الستوب، مدتها تخلص '+ptAt(Math.floor(p.tf/6e4)*6e4+SG.maxMin*6e4)+'</div>';
   return h+(p.st==='pend'||!p.bk?sizeLine(p):'');
 }
 // أشياء تستاهل الانتباه حول الترشيح — ما تلغيه ولا تغيّر أرقامه
@@ -2736,7 +3210,7 @@ function chkRows(c){
     {ok:!!d,c:'اتجاه 1H',t:'اتجاه '+tfN('1h')+' واضح',v:trendName(c.tr1)},
     {ok:c.ok4,c:'4H معه',t:'اتجاه '+tfN('4h')+' بنفس الجهة',v:trendName(c.tr4)},
     {ok:c.chOk,c:'قناة 15m',t:'قناة '+tfN('15m')+' واضحة بنفس الاتجاه'+(side?' '+side:''),v:ch?(ch.k===2?'واضحة ':ch.k===1?'ضعيفة ':'')+(ch.k?(ch.dir>0?'صاعدة':'هابطة'):'لا قناة'):'—'},
-    {ok:c.edOk,c:'عند الحد',t:'آخر شمعة لمست '+(d?(up?'الحد السفلي':'الحد العلوي'):'حد')+' للقناة ('+N('≤ '+Math.round(SG.edge*100)+'%')+' من عرضها)',v:c.edge!=null&&ch&&ch.k?'على بعد '+N(Math.round(c.edge*100)+'%'):'—'},
+    {ok:c.edOk,c:'عند الحد',t:'آخر شمعة لمست '+(d?(up?'الحد السفلي':'الحد العلوي'):'حد')+' للقناة ('+N('≤ '+Math.round(SG.edge*100)+'%')+' من عرضها)',v:c.edge!=null&&ch&&ch.k?(c.edge<0?'تعدّته بـ ':'على بعد ')+N(Math.round(Math.abs(c.edge)*100)+'%'):'—'},
     {ok:c.dvOk,c:'دايفرجنس',t:'دايفرجنس '+(d?(up?'إيجابي':'سلبي'):'')+' من '+N(SG.mn)+' مؤشرات أو أكثر (آخر '+N(DV_AGE)+' شموع)',v:N(c.dvN+'/'+DV_IND.length)}
   ];
 }
@@ -2746,15 +3220,15 @@ function renderDecision(A){
   let dec,why,plan='';
   if(p){
     dec=(p.st==='pend'?'✅ ':'🔒 ')+sideL(p.d)+' <span class="mIc">'+SG_IC[p.m]+' '+SG_NM[p.m]+'</span>';
-    why='ترشحت '+ptAt(p.te)+(p.bk?' 🕐':'')+' (قبل '+fspanP(sNow-p.te)+')'+(p.tf==null?' • الأرقام ثابتة وتبقى لين الهدف أو الستوب':' • وصل الدخول '+ptAt(p.tf)+(p.t1!=null?' • هدف 1 '+ptAt(p.t1):'')+' • تخلص مدتها '+ptAt(Math.floor(p.tf/6e4)*6e4+SG.maxMin*6e4));
+    why='ترشحت '+ptAt(p.te)+(p.bk?' 🕐':'')+' (قبل '+fspanP(sNow-p.te)+')'+(p.tf==null?' • الأرقام ثابتة':' • وصل الدخول '+ptAt(p.tf)+(p.t1!=null?' • هدف 1 '+ptAt(p.t1):''));
     // الترشيح اللي قبلها لسا يبي منك شي (الغِ الأمر مثلاً)
     const e=sgLastEnd(S.sym),q=e&&e.te<p.te&&e.u===1?doHTML(e,sNow):'';plan=(q?'<div class="muted">الصفقة اللي قبلها:</div>'+q:'')+posPanel(p,A);
   }else{
-    dec='<span class="gold">⏸️ ما فيه ترشيح الآن</span>';why=A.price==null?'بانتظار أول سعر...':whyNone(A);
+    const g=gdOf(S.sym);dec=g?'<span class="gold">🏅 ترشيح ذهبي</span>':'⏸️ ما فيه ترشيح الآن على '+N(short(S.sym));why=(g?'الترشيح العادي: ':'')+(A.price==null?'بانتظار أول سعر...':whyNone(A));
     const e=sgLastEnd(S.sym);if(e&&sNow-e.tx<864e5){const st=sgStat(e);plan=doHTML(e,sNow)+'<div class="info">آخر ترشيح: '+sideS(e.d)+' '+SG_IC[e.m]+' '+ptAt(e.te)+' ← <span class="'+st.c+'">'+st.t+'</span>'+(e.R!=null?' '+pTxt(sgPc(e)):'')+whyLine(e)+'</div>'}
   }
   setHTML('decision',dec);setHTML('decWhy',why);if(!tapHeld())setHTML('plan',plan);
-  setHTML('recLine',coinRec(S.sym));setHTML('lnkBox',linkRow(S.sym));
+  setHTML('lnkBox',linkRow(S.sym));
   const W=p?posNotes(p,A):[];setHTML('warns',W.length?'<div class="warn">للعلم (ما تلغي الترشيح):<br>⚠️ '+W.join('<br>⚠️ ')+'</div>':'');
   const c=A.chk;
   if(c&&!p){const L=chkRows(c),ok=L.filter(g=>g.ok).length;
@@ -2762,8 +3236,8 @@ function renderDecision(A){
     setHTML('gates',L.map(g=>'<li><span class="'+(g.ok?'ok':'no')+'">'+(g.ok?'✓ ':'✗ ')+g.t+'</span><b>'+g.v+'</b></li>').join('')
       +'<li><span>📊 حجم آخر شمعة '+tfN('15m')+' (نحتاج '+N('≥ ×'+SG.vr)+' وجسم '+N('≥ '+SG.body+' ATR')+' مع الاتجاه)</span><b>'+N('×'+c.vr.toFixed(1))+' • '+N((c.body>=0?'+':'')+c.body.toFixed(1)+' ATR')+'</b></li>')}
   else{setHTML('gateChips','');setHTML('gates','')}
-  setHTML('dirBox',dirBoxHTML(A));setHTML('expBox',boomHTML(A));setHTML('bounceBox',srBar(A));
-  const wl=eventHTML(A);setHTML('evLine',wl);setHTML('dvLine',dvLineHTML(A));setHTML('chRow',chRowHTML(A));
+  setHTML('bounceBox',srBar(A));setHTML('evLine',eventHTML(A));
+  if(secOpen('more')){setHTML('dirBox',dirBoxHTML(A));setHTML('expBox',boomHTML(A));setHTML('dvLine',dvLineHTML(A));setHTML('chRow',chRowHTML(A));setHTML('recLine',coinRec(S.sym))}
 }
 function dirBoxHTML(A){
   const c=A.chk;let h='<b>🧭 الاتجاه</b><br>';
@@ -2776,8 +3250,8 @@ function dirBoxHTML(A){
 function boomHTML(A){
   const b=A.boom;let h='<b>🔥 حركة كبيرة خلال ساعتين</b><br>';
   if(!b)return h+'<span class="muted">بانتظار الشموع</span>';
-  h+='<span class="n '+(b.hot?'gold':b.p<BM.base?'muted':'')+'" style="font-size:18px;font-weight:900">'+b.p.toFixed(0)+'%</span> <span class="muted">المعتاد '+N(BM.base.toFixed(0)+'%')+'</span>';
-  if(b.hot)h+='<br><b class="gold">🔥 انتبه — انفجار أو انهيار محتمل</b>';
+  h+='<span class="n '+(b.hot?'wa':b.p<BM.base?'muted':'')+'" style="font-size:18px;font-weight:900">'+b.p.toFixed(0)+'%</span> <span class="muted">المعتاد '+N(BM.base.toFixed(0)+'%')+'</span>';
+  if(b.hot)h+='<br><b class="wa">🔥 انتبه — انفجار أو انهيار محتمل</b>';
   const w=[b.tm?'وقت افتتاح أمريكا':'',b.vol?'حجم عالي '+N('×'+b.vr.toFixed(1)):'',b.sq?'بولنجر ضيق':''].filter(Boolean);
   return h+'<br><span class="muted">'+(w.length?w.join(' + ')+' • ':'')+'يقول الحجم مو الاتجاه</span>';
 }
@@ -2786,7 +3260,7 @@ function srBar(A){
   const z=A.sr,p=A.price;if(!z||p==null)return '<b>📍 السعر بين الدعم والمقاومة</b><br><span class="muted">بانتظار الشموع</span>';
   const u=z.up[0],d=z.dn[0],c=z.cur[0],hi=u?u.lo:null,lo=d?d.hi:null,at=hi!=null&&lo!=null?clamp((hi-p)/(hi-lo),0,1):hi!=null?.12:lo!=null?.88:.5;
   const side=(x,v,t,k,no)=>'<div class="'+k+'">'+(x?t+' '+N(fp(v))+(x.w>=SG.tw?' 💪':'')+'<br>'+N(fpct((v-p)/p*100)):'<span class="muted">'+no+'</span>')+'</div>';
-  return '<b>📍 السعر بين الدعم والمقاومة</b>'+(c?'<br><span class="gold">السعر الآن داخل منطقة <span class="nw">'+zPx(c)+'</span></span>':'')
+  return '<b>📍 السعر بين الدعم والمقاومة</b>'+(c?'<br>السعر الآن داخل منطقة <b class="nw">'+zPx(c)+'</b>':'')
     +'<div class="srb"><i style="right:'+(at*100).toFixed(1)+'%" title="السعر الآن"></i></div><div class="srL">'+side(u,hi,'مقاومة','red','ما فيه مقاومة قوية فوق')+side(d,lo,'دعم','green','ما فيه دعم قوي تحت')+'</div>';
 }
 // حركة قوية بحجم عالي الآن، وليش ما ترشحت • (الحيتان والتصفيات في «آخر اللي صار بعملاتك»)
@@ -2853,7 +3327,7 @@ function vpHTML(vp,p){
   return h+'</div>';
 }
 // الدعوم والمقاومات بالوزن — نفس اللي ينبني عليها الستوب والأهداف • تتحدث مع كل إغلاق 15m
-const zStr=w=>w>=SG.tw?'<b class="gold">قوي</b>':w>=SG.sw?'متوسط':'<span class="muted">عادي</span>';
+const zStr=w=>w>=SG.tw?'<b>قوي</b>':w>=SG.sw?'متوسط':'<span class="muted">عادي</span>';
 function renderLevels(A){
   const p=A.price,x=A.row,sr=A.sr;
   if(p==null||!x||!sr){const t=p==null?'بانتظار السعر...':'بانتظار الشموع...';setHTML('zones',t);setHTML('levels','');return}
@@ -2883,9 +3357,9 @@ function mtfSummary(A){
   if(A.nDn===5)return '<span class="red">▼ الخمسة هابطة — توافق كامل</span>';
   if(A.nUp>=3&&A.nUp>A.nDn)return '<span class="green">▲ '+A.nUp+' من 5 صاعدة — توافق '+(A.nUp===4?'قوي':'متوسط')+'</span> <span class="muted">(المخالف: '+others(1)+')</span>';
   if(A.nDn>=3&&A.nDn>A.nUp)return '<span class="red">▼ '+A.nDn+' من 5 هابطة — توافق '+(A.nDn===4?'قوي':'متوسط')+'</span> <span class="muted">(المخالف: '+others(-1)+')</span>';
-  if(A.nNt===5)return '<span class="gold">◆ الخمسة متذبذبة — لا يوجد مسار واضح</span>';
+  if(A.nNt===5)return '<span class="muted">◆ الخمسة متذبذبة — لا يوجد مسار واضح</span>';
   const grp=d=>A.mtf.filter(x=>x.dir===d).map(x=>tfN(x.tf)).join('، ')||'—';
-  return '<span class="gold">◆ الفريمات مختلفة — لا توافق</span> <span class="muted">(صاعد: '+grp(1)+' • هابط: '+grp(-1)+' • متذبذب: '+grp(0)+')</span>';
+  return '<span class="muted">◆ الفريمات مختلفة — لا توافق</span> <span class="muted">(صاعد: '+grp(1)+' • هابط: '+grp(-1)+' • متذبذب: '+grp(0)+')</span>';
 }
 function kfDirTxt(x,up,dn,nt){return x===1?'<span class="green">▲ '+up+'</span>':x===-1?'<span class="red">▼ '+dn+'</span>':x===0?'<span class="muted">◆ '+nt+'</span>':''}
 function renderTrend(A){
@@ -2961,7 +3435,7 @@ function renderFuts(A){
     h+='<div class="row"><span>تغير العقود • السعر</span><b class="n">'+fpct(oi.chQ!=null?oi.chQ:oi.ch)+' • '+(oi.pch!=null?fpct(oi.pch):'—')+'</b></div>';
     if(oi.ch4!=null)h+='<div class="row"><span>تغير العقود آخر '+N(Math.round(oi.span4/36e5))+' س</span><b class="n">'+fpct(oi.ch4)+'</b></div>';
     const Q=[['lb','📈 سعر ↑ عقود ↑','صعود مدعوم'],['sc','📈 سعر ↑ عقود ↓','إغلاق شورتات'],['sb','📉 سعر ↓ عقود ↑','هبوط مدعوم'],['ll','📉 سعر ↓ عقود ↓','إغلاق لونقات']];
-    h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">'+Q.map(q=>'<div class="mini" style="'+(oi.q===q[0]?'border-color:#f5c518;color:#f5c518;font-weight:800':'opacity:.65')+'">'+q[1]+'<br>'+q[2]+'</div>').join('')+'</div>';
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">'+Q.map(q=>'<div class="mini" style="'+(oi.q===q[0]?'border-color:#3b82f6;color:#bfdbfe;font-weight:800':'opacity:.65')+'">'+q[1]+'<br>'+q[2]+'</div>').join('')+'</div>';
     h+=oi.q==='na'?'<div class="muted">ما قدرنا نقارن بالسعر (شموع 5m ناقصة)</div>':'<div class="'+(oi.cls==='muted'?'muted':'info')+'"><span class="'+oi.cls+'">'+oi.txt+'</span></div>';
     h+='<div class="muted">آخر تحديث قبل '+N(fage(Date.now()-oi.at))+'</div>';
   }else h+='<div class="muted">'+(S.errs.oi?'غير متاح الآن: '+esc(S.errs.oi):'جاري التحميل...')+'</div>';
@@ -2969,17 +3443,18 @@ function renderFuts(A){
   if(q&&q.ok){
     h+='<div class="row"><span>حسابات اللونق الآن (نسبة L/S)</span><b>'+N(Math.round(q.lsL*100)+'%')+' ('+N(q.lsR.toFixed(2))+') • '+rankTxt(q.lsP,q.lsA,'آخر 14 يوم')+'</b></div>';
     h+='<div class="row"><span>الجمهور</span><b class="'+(q.crowd>0?'red':q.crowd<0?'green':'')+'">'+(q.crowd>0?'لونق مزدحم':q.crowd<0?'شورت مزدحم':'متوازن')+'</b></div>';
-    h+='<div class="row"><span>العقود المفتوحة خلال 4 س</span><b class="'+(q.oi4>=SQ_OI?'gold':'')+'">'+N(fpct(q.oi4*100,1))+(q.oi4>=SQ_OI?' ↑ مراكز جديدة تتكدس':'')+'</b></div>';
+    h+='<div class="row"><span>العقود المفتوحة خلال 4 س</span><b class="'+(q.oi4>=SQ_OI?'wa':'')+'">'+N(fpct(q.oi4*100,1))+(q.oi4>=SQ_OI?' ↑ مراكز جديدة تتكدس':'')+'</b></div>';
     h+='<div class="row"><span>آخر تمويل مسوّى (لكل 8 س)</span><b>'+(q.fN!=null?N(fpct(q.fN*100,4))+(q.fP!=null?' • '+rankTxt(q.fP,q.fA,'آخر '+N(Math.round(q.fD))+' يوم')+(q.fC?' ← '+(q.fC>0?'لونق مزدحم':'شورت مزدحم'):''):''):'—')+'</b></div>';
     h+=q.active?'<div class="info">🧲 '+sqTxt(q,A.tf)+'</div>':'<div class="info">ما فيه ازدحام مع عقود جديدة'+(q.crowd&&q.oi4<SQ_OI?' — الجمهور مزدحم والعقود ما زادت '+N('3%'):!q.crowd&&q.oi4>=SQ_OI?' — العقود تزيد والجمهور متوازن':'')+'</div>';
   }else h+='<div class="muted">'+esc(q&&q.why||'جاري التحميل...')+'</div>';
   setHTML('futs',h);
 }
 // ===================== الترشيحات ونتائجها =====================
-// مدة قصيرة: 3د • 1س36د • 2ي
-function fspanP(ms){if(!(ms>=0))return N('0')+'د';const m=Math.round(ms/6e4);if(m<60)return N(m)+'د';const h=Math.floor(m/60);if(h<48)return N(h)+'س'+(m%60?N(m%60)+'د':'');return N(Math.round(h/24))+'ي'}
+// مدة قصيرة: 3د • 1س36د • يومين
+function fspanP(ms){if(!(ms>=0))return N('0')+'د';const m=Math.round(ms/6e4);if(m<60)return N(m)+'د';const h=Math.floor(m/60);if(h<48)return N(h)+'س'+(m%60?N(m%60)+'د':'');return cnt(Math.round(h/24),DY_W)}
 function ptHM(x){const d=new Date(x-(G.clockOff||0));return p2(d.getHours())+':'+p2(d.getMinutes())}
-function ptDay(x){const d=new Date(x-(G.clockOff||0));return d.toDateString()===new Date().toDateString()?'اليوم':N(p2(d.getMonth()+1)+'/'+p2(d.getDate()))}
+// اليوم، أمس، بكرة، وغيرها يوم/شهر
+function ptDay(x){const d=new Date(x-(G.clockOff||0)),n=new Date(),k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return k===0?'اليوم':k===-1?'أمس':k===1?'بكرة':N(d.getDate()+'/'+(d.getMonth()+1))}
 const ptAt=x=>{const d=ptDay(x);return N(ptHM(x))+(d==='اليوم'?'':' ('+d+')')};
 // كل النسب من حجم الصفقة بعد الرسوم (بدون رافعة)
 const pTxt=(x,d)=>'<span class="n '+(x>=0?'green':'red')+'">'+fpct(x,d)+'</span>';
@@ -2987,7 +3462,7 @@ const pTxt=(x,d)=>'<span class="n '+(x>=0?'green':'red')+'">'+fpct(x,d)+'</span>
 function whyLine(p){
   if(sgOpen(p)||p.mf==null)return '';const y=p.y;if(!y)return '<div class="whyR muted">📝 السبب: ننتظر إغلاق الشمعة...</div>';
   const t=y.g.map((k,i)=>(i?'':'<b>')+WY[k]+((k==='btc0'||k==='btc1')&&y.bt!=null?' ('+N(fpct(p.d*y.bt))+')':(k==='vol0'||k==='vol1')&&y.v?' ('+N('×'+y.v.toFixed(0))+')':'')+(i?'':'</b>'));
-  return '<div class="whyR">📝 السبب: '+t.join(' • ')+(y.a4===1?' • <span class="gold">'+(p.st==='nf'?'السعر راح للهدف بدونها':'رجع ووصل الهدف بعد الستوب')+'</span>':'')
+  return '<div class="whyR">📝 السبب: '+t.join(' • ')+(y.a4===1?' • <span class="wa">'+(p.st==='nf'?'السعر راح للهدف بدونها':'رجع ووصل الهدف بعد الستوب')+'</span>':'')
     +(p.st==='done'?'<br><span class="muted">أبعد ما وصلت: معنا '+N(fpct(p.mf*sgRk(p)))+' • ضدنا '+N(fpct(-p.ma*sgRk(p)))+'</span>':'')+'</div>';
 }
 const usdS=v=>(v>=0?'+':'−')+'$'+Math.abs(v).toFixed(Math.abs(v)>=1000?0:2);
@@ -3002,7 +3477,7 @@ function ptRow(p){
     if(p.st==='done')tl+=' ← بعد '+fspanP(p.tx-(p.t1!=null&&p.out!=='t1'?p.t1:p.tf))+' '+{sl:'⛔ ستوب',t1:'🎯 الهدف',be:'↩️ رجع للدخول',t2:'🎯2',to:'⌛ انتهت المدة'}[p.out];
   }
   const M=MK.get(p.s),now=sgOpen(p)&&p.st!=='pend'&&M&&M.price!=null?sgNowR(p,M.price)*sgRk(p):null;
-  return '<div class="ptR '+cls+'"><div class="ptH"><span><b class="n">'+short(p.s)+'</b> '+sideS(p.d)+' <span class="muted">'+SG_IC[p.m]+' '+SG_NM[p.m]+'</span>'+(p.bk?' <span title="ترشحت والصفحة مقفلة">🕐</span>':'')+'</span><span class="muted">'+ptDay(p.te)+'</span></div>'
+  return '<div class="ptR '+cls+'"><div class="ptH"><span><b class="n">'+short(p.s)+'</b> '+sideS(p.d)+' <span class="muted">'+SG_IC[p.m]+' '+SG_NM[p.m]+'</span>'+cqTag(p)+(p.bk?' <span title="ترشحت والصفحة مقفلة">🕐</span>':'')+'</span><span class="muted">'+ptDay(p.te)+'</span></div>'
     +'<div class="ptO '+st.c+'">'+st.t+(p.R!=null?' • '+pTxt(sgPc(p)):now!=null?' • الآن '+pTxt(now):'')+'</div>'+whyLine(p)
     +'<div>'+[['دخول',p.e],[p.p2==null?'الهدف':'هدف 1',p.p1],['هدف 2',p.p2],['ستوب',p.sl]].filter(x=>x[1]!=null).map(x=>'<span class="nw">'+x[0]+' '+px(x[1])+'</span>').join(' • ')+'</div>'
     +'<div class="muted">'+'الستوب ورا '+(p.ss?sgSrc(p.ss):'بداية الحركة')+' • '+(p.p2==null?'الهدف':'هدف 1')+' قبل '+sgSrc(p.s1)+(p.s2?' • هدف 2 قبل '+sgSrc(p.s2):'')+'</div><div class="muted">'+tl+'</div></div>';
@@ -3010,6 +3485,7 @@ function ptRow(p){
 const pctOf=(a,b)=>N(Math.round(a/b*100)+'%');
 let ptKey='';
 function renderTrades(force){
+  if(!pgHas($('secPT')))return;
   const key=[J.ver,G.ptf,G.ptp,G.ptN,Math.floor(Date.now()/1e4)].join('|');
   if(!force&&key===ptKey)return;ptKey=key;
   setHTML('ptTabs',Object.keys(PT_P).map(k=>'<button class="tab'+(G.ptp===k?' active':'')+'" data-ptp="'+k+'">'+PT_P[k]+'</button>').join('')+'<span class="chSep"></span>'+Object.keys(PT_F).map(k=>'<button class="tab'+(G.ptf===k?' active':'')+'" data-ptf="'+k+'">'+PT_F[k]+'</button>').join(''));
@@ -3026,12 +3502,13 @@ function renderTrades(force){
   setHTML('jList',L.length?L.map(ptRow).join(''):'<div class="muted" style="margin-top:8px">'+(J.L.length?'ما فيه ترشيحات بهذا الفلتر خلال '+PT_P[G.ptp]+'.':'ما فيه ترشيحات بعد — تنحفظ هنا تلقائياً.')+'</div>');
   const mb=$('ptMore');if(mb){mb.style.display=F.length>L.length?'':'none';mb.textContent='عرض المزيد ('+(F.length-L.length)+' باقي)'}
   setHTML('dgPT',s.n?N(s.n)+' • ✅ '+N(s.win)+' • ❌ '+N(s.sl)+(s.live?' • 🟢 '+N(s.live):'')+(s.end?' • '+pTxt(s.pc):''):'فاضي');
-  setHTML('ptNote',LS_OK?'':'<span class="gold">⚠️ هذا المتصفح يمنع الحفظ الدائم — نزّل CSV قبل ما تسكّر التبويب</span>');
+  setHTML('ptNote',LS_OK?'':'<span class="wa">⚠️ هذا المتصفح يمنع الحفظ الدائم — نزّل CSV قبل ما تسكّر التبويب</span>');
 }
 
 // ===================== الإحصائيات =====================
 let jVerR=-1,jRendAt=0,jDimR='';
 function renderJournal(force){
+  if(!pgHas($('secJ')))return;
   if(!force&&J.ver===jVerR&&G.jdim===jDimR&&Date.now()-jRendAt<5000)return;jVerR=J.ver;jDimR=G.jdim;jRendAt=Date.now();
   const St=jStats(G.jdim),all=St.all,m=SG_M.all,o=oldLog();
   // القياس الكامل أول (2021–2026)، و2026 لحالها جنبه
@@ -3084,12 +3561,15 @@ function placeholders(){
   ['dirBox','expBox','bounceBox'].forEach(i=>setHTML(i,'—'));
   ['flow','futs','walls','liqMap','zones'].forEach(i=>setText(i,'جاري...'));
   ['levels','mtf','regime','dgLiq','dgLv','dgTr','dgFl','dgCh','recLine'].forEach(i=>setText(i,''));setText('mtfSum','—');chClear();setHTML('chNote','بانتظار الشموع...');
+  // ما نخلي شي من العملة اللي قبلها
+  ['opA','opB','gdNow','s5Box','loBox','dgSc'].forEach(i=>setHTML(i,''));setHTML('scBox','<div class="muted">نحسب السيناريو...</div>');setHTML('symBar','<b class="n">'+short(S.sym)+'</b><span class="muted">جاري التحميل...</span>');
 }
 function renderTabs(){
   const n=allSyms().length;
-  setHTML('tabs',allSyms().map(s=>{const act=s===G.act,t='<button class="tab'+(act&&!G.edit?' active':'')+'" data-sym="'+s+'" title="'+s+'">'+short(s)+'<i class="bd" id="bd_'+s+'"></i></button>';
+  setHTML('tabs',allSyms().map(s=>{const act=s===G.act,t='<button class="tab'+(act&&!G.edit?' active':'')+'" data-sym="'+s+'" title="'+s+'"'+(G.edit?'':' id="tb_'+s+'" style="order:'+(tabO[s]||0)+'"')+'>'+short(s)+'<i class="bd" id="bd_'+s+'"></i></button>';
     return !G.edit?t:'<span class="tabWrap'+(act?' active':'')+'">'+t+(s===BTC?'':'<button class="tabX" data-del="'+s+'" title="حذف '+s+'" aria-label="حذف '+s+'">×</button>')+'</span>'}).join('')
-    +'<button class="tab tEd" id="symEdit">'+(G.edit?'✓ تم':'✏️ تعديل')+'</button>'+(G.edit?'<button class="tab tEd" id="symDef">↺ القائمة الأصلية</button><span class="muted">'+N(n+'/'+C.maxSyms)+' • BTC ثابتة</span>':''));
+    +(G.edit?'<button class="tab tEd" id="symDef">↺ القائمة الأصلية</button><span class="muted">'+N(n+'/'+C.maxSyms)+' • BTC ثابتة</span>':''));
+  setText('symEdit',G.edit?'✓ تم':'✏️');setCls('coins','coins'+(G.edit?' ed':''));$('addRow').hidden=!G.edit;
 }
 
 // ===================== خانات القنوات =====================
@@ -3097,7 +3577,7 @@ const CH_KIND={strong:'واضحة',weak:'ضعيفة'};
 function chBox(tf,c){
   if(!c)return '<div class="chB nt"><b class="n">'+TFL[tf]+'</b> <span class="muted">بانتظار الشموع</span></div>';
   const dir=c.dir,cls=dir>0?'up':dir<0?'dn':'nt',nm=dir>0?'↗ صاعدة':dir<0?'↘ هابطة':'↔ لا قناة';
-  const pos=c.pos!=null&&isFinite(c.pos)?c.brk>0?'<span class="'+(dir<0?'green':'gold')+'">كسر ↑ فوق القناة</span>':c.brk<0?'<span class="'+(dir>0?'red':'gold')+'">كسر ↓ تحت القناة</span>':'داخلها عند '+N(Math.round(c.pos*100)+'%'):'—';
+  const pos=c.pos!=null&&isFinite(c.pos)?c.brk>0?'<span class="'+(dir<0?'green':'wa')+'">كسر ↑ فوق القناة</span>':c.brk<0?'<span class="'+(dir>0?'red':'wa')+'">كسر ↓ تحت القناة</span>':'داخلها عند '+N(Math.round(c.pos*100)+'%'):'—';
   const tip=(dir?'قناة '+(dir>0?'صاعدة':'هابطة')+' '+CH_KIND[c.kind]:'ما فيه قناة واضحة (عرضي أو متذبذب)')+' على '+TFL[tf]+': آخر '+c.n+' شمعة مغلقة • وضوحها '+Math.round(Math.abs(c.r)*100)+'% • الخط تحرك '+c.move.toFixed(1)+' ATR • عرض القناة '+c.wid.toFixed(1)+' ATR • لمسات الحد العلوي '+c.tU+' والسفلي '+c.tL+(c.pos!=null?' • السعر عند '+Math.round(c.pos*100)+'% (0% الحد السفلي، 100% العلوي)':'');
   return '<div class="chB '+cls+'" title="'+esc(tip)+'"><b class="n">'+TFL[tf]+'</b> '+nm+(dir?' <small>'+CH_KIND[c.kind]+'</small>':'')+'<br>'+pos+'</div>';
 }
@@ -3191,7 +3671,7 @@ function chartMain(A,force){
   if(A.row&&px!=null)for(const z of sgLv(A.row)){
     if(z.w<SG.sw||z.ch)continue;const u=z.lo>px,q={z,u,p:u?z.lo:z.hi,st:z.w>=SG.tw};
     if(u||z.hi<px)(u&&q.p>hi?offU:!u&&q.p<lo?offD:all).push(q);
-    else if(q.st){const y1=Y(Math.min(hi,z.hi)),y2=Y(Math.max(lo,z.lo));g.fillStyle='rgba(245,197,24,.13)';g.fillRect(0,y1-1.5,PW,Math.max(3,y2-y1+3))}// السعر داخل منطقة قوية
+    else if(q.st){const y1=Y(Math.min(hi,z.hi)),y2=Y(Math.max(lo,z.lo));g.fillStyle='rgba(226,232,240,.13)';g.fillRect(0,y1-1.5,PW,Math.max(3,y2-y1+3))}// السعر داخل منطقة قوية
   }
   offU.sort(near);offD.sort(near);all.sort(near);
   // أماكن الأسماء: خطوط الترشيح لها الأولوية (والمتقاربة نبعدها عن بعض)، بعدها أقرب 3 من كل جهة بدون تراكب
@@ -3218,7 +3698,7 @@ function chartMain(A,force){
   g.globalAlpha=1;
   // خطوط الترشيح + علامة وقته
   if(pl){
-    if(iN>=off&&iN<e1){g.fillStyle='#f5c518';g.textAlign='center';g.fillText(pl.d>0?'▲':'▼',X(iN),Y(pl.d>0?k[iN].l:k[iN].h)+(pl.d>0?11:-11))}
+    if(iN>=off&&iN<e1){g.fillStyle='#fff';g.textAlign='center';g.fillText(pl.d>0?'▲':'▼',X(iN),Y(pl.d>0?k[iN].l:k[iN].h)+(pl.d>0?11:-11))}
     for(const [p,col] of trL){const y=Y(p);g.strokeStyle=col;g.setLineDash([6,4]);g.lineWidth=1.2;g.beginPath();g.moveTo(0,y);g.lineTo(PW,y);g.stroke();g.setLineDash([])}
   }
   // الدايفرجنس على السعر: خط بين القمتين/القاعين بعدد المؤشرات (3 وفوق) • متصل = عادي • متقطع = مخفي
@@ -3260,7 +3740,7 @@ function chartMain(A,force){
   // القناة والدايفرجنس مكتوبة بالبطاقة فوق • هنا بس وين واقف الشارت لو رجعت لورا
   const recent=shown.filter(z=>z.p.age<=DV_AGE);
   const f0=k[off].t+(G.clockOff||0),f1=k[e1-1].t+(G.clockOff||0);
-  setHTML('chNote',live?'':'<span class="gold">تشوف من '+ptAt(f0)+' لين '+ptAt(f1)+'</span> — اضغط ⇆ وترجع للآن');
+  setHTML('chNote',live?'':'<span class="wa">تشوف من '+ptAt(f0)+' لين '+ptAt(f1)+'</span> — اضغط ⇆ وترجع للآن');
   setCls('zNow','zB'+(live&&!ZV.n?'':' on'));
   setHTML('dgCh',TFL[tf]+(ch&&ch.dir?(ch.dir>0?' ↗':' ↘'):'')+(recent.length?' • دايفرجنس '+N(recent.length):''));
   chG={sym:S.sym,tf,lo,hi,W,H,H1,PW,bw,dpr,off,NB,live,ts:k.slice(off,e1).map(c=>c.t),nm:trL.map(x=>[x[0],x[2]]).concat(lvl.map(q=>[q.p,lvN(q)])),bx,tU:offU.length>0,tD:offD.length>0};
@@ -3286,13 +3766,14 @@ function drawOver(){
   const B=BL.L.filter(b=>b.r==null&&b.s===S.sym&&b.p<=q.hi&&b.p>=q.lo).sort((a,b)=>b.p-a.p),n=B.length,b0=q.tU?26:8,b1=q.H1-(q.tD?25:8),st=Math.min(15.5,(b1-b0)/Math.max(1,n-1)),yy=[],nx=(y,w)=>q.bx.some(([v,e])=>Math.abs(v-y)<15&&e+2>PW-3-w);
   for(let i=0;i<n;i++)yy[i]=Math.max(chY(B[i].p),i?yy[i-1]+st:b0);
   for(let i=n-1;i>=0;i--)yy[i]=Math.min(yy[i],i<n-1?yy[i+1]-st:b1);
-  B.forEach((b,i)=>{const y=chY(b.p),t='🔔 '+lri(fpx(b.p,b.n));hl(y,'#f5c518',[2,4]);chLabel(g,(px!=null&&Math.abs(y-chY(px))<45)||nx(yy[i],txW(g,t)+8)?'🔔':t,PW-3,yy[i],'#f5c518','r')});// قريب من السعر أو من اسم: الرمز بس عشان ما يغطي شي
+  B.forEach((b,i)=>{const y=chY(b.p),t='🔔 '+lri(fpx(b.p,b.n));hl(y,'#fb923c',[2,4]);chLabel(g,(px!=null&&Math.abs(y-chY(px))<45)||nx(yy[i],txW(g,t)+8)?'🔔':t,PW-3,yy[i],'#fdba74','r')});// قريب من السعر أو من اسم: الرمز بس عشان ما يغطي شي
+  drPaint(g,q);
   let h1='<span class="muted">👆 المس الشارت وتعرف السعر وكم يبعد</span>';
   if(XH){
     if(XH.tf!==q.tf){XH.tf=q.tf;XH.t=null;XH.nm=''}
     const c=XH.t!=null?k.find(z=>z.t===XH.t):null,i=c?q.ts.indexOf(XH.t):-1,pc=px>0?(XH.p-px)/px*100:null;
     if(i>=0)ln((i+0.5)*q.bw,0,(i+0.5)*q.bw,q.H,'rgba(226,232,240,.75)',[3,3]);
-    if(XH.p<=q.hi&&XH.p>=q.lo){const y=chY(XH.p);hl(y,'rgba(226,232,240,.75)',[3,3]);g.fillStyle='#f5c518';g.fillRect(PW+1,y-8,q.W-PW-1,16);g.fillStyle='#0b1220';g.font='700 11px system-ui,sans-serif';g.fillText(fp(XH.p),PW+4,y)}
+    if(XH.p<=q.hi&&XH.p>=q.lo){const y=chY(XH.p);hl(y,'rgba(226,232,240,.75)',[3,3]);g.fillStyle='#e2e8f0';g.fillRect(PW+1,y-8,q.W-PW-1,16);g.fillStyle='#0b1220';g.font='700 11px system-ui,sans-serif';g.fillText(fp(XH.p),PW+4,y)}
     h1='👆 '+N(fp(XH.p))+(pc==null?'':' <b class="n '+(pc>0?'green':pc<0?'red':'')+'">'+fpct(pc)+'</b> عن السعر الآن')+(XH.nm?' • '+XH.nm:'')+(i>=0?' <span class="muted">• شمعة '+ptAt(c.t+(G.clockOff||0))+': أعلى '+N(fp(c.h))+' وأدنى '+N(fp(c.l))+'</span>':'');
   }
   setHTML('chRt',h1);const x=$('xhX');if(x&&x.hidden!==!(XH&&XH.pin))x.hidden=!(XH&&XH.pin);
@@ -3347,8 +3828,7 @@ function chTouch(){
 }
 function bellIn(){if(bellAdd($('blIn').value))xhClear()}
 function toChart(){
-  const el=$('secCh');if(!el)return;if(!el.open)el.open=true;const ab=$('alertBar'),off=ab&&ab.style.display!=='none'?ab.offsetHeight+8:8;
-  try{window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-off),behavior:'smooth'})}catch(_){}
+  const el=$('secCh');if(!el)return;if(!el.open)el.open=true;toEl(el);
 }
 
 // ===================== تأخير البث + تنبيه المتصفح الداخلي =====================
@@ -3366,6 +3846,8 @@ function infoTexts(){
   const mr=(n,m)=>'<tr><td>'+n+'</td><td>'+K(m[0])+'</td><td>'+P(m[1],0)+'</td><td>'+Rr(m[2])+'</td></tr>',M=SG_M;
   const dv=tf=>{const y=DV_Y[tf],q=(n,a,b)=>'<tr><td>'+n+' '+tfN(tf)+'</td><td>'+P(a[0])+'</td><td>'+P(b)+'</td><td>'+K(a[1])+'</td></tr>';return q('إيجابي عادي',y.regL,y.base[0])+q('إيجابي مخفي',y.hidL,y.base[0])+q('سلبي عادي',y.regS,y.base[1])+q('سلبي مخفي',y.hidS,y.base[1])};
   return {
+    sc:ul(['<b>الصندوق فوق:</b> أي مستوى يوصله السعر أول، الأقرب فوق أو الأقرب تحت. الأقرب احتماله أعلى.','<b>الجدول:</b> السعر اللي احتمال يلمسه '+N('60%')+' خلال ساعة أو 4 أو 24. ممكن يلمس الجهتين.','<b>كم دقته؟</b> جربناه على سنتين ما شافها من قبل: لما يقول '+N('60%')+' صار بين '+N('59%')+' و'+N('62%')+' على عملاتك.','<b>انتبه:</b> هذا احتمال وصول، مو ربح. الستوب القريب احتماله بعد عالي.','<b>الحيتان:</b> للمعلومة. بالقياس ما زادت دقة التوقع.']),
+    gd:ul(['<b>الفكرة:</b> عملة صاعدة بقوة، وحجمها عالي، ينزل سعرها نزلة سريعة. نحط أمر شراء تحت ونطلع مع أول ارتداد '+N('1%')+'.','<b>وش تسوي؟</b> حط أمر شراء معلّق ومعه الهدف والستوب. لو خلصت المدة وما وصله السعر، الغِ الأمر.','<b>كم تطلع؟</b> 3 إلى 4 أوامر باليوم، وواحد من كل '+N(GD_M.fill)+' يوصله السعر.','<b>الخسارة أكبر من الربح:</b> تربح تقريبًا '+N('$1')+' وتخسر من '+N('$3')+' إلى '+N('$5')+' من كل '+N('$100')+'. النجاح الكثير هو اللي يعوض، فلا تشيل الستوب.','<b>الحد:</b> 3 صفقات مع بعض، وصفقة وحدة لكل عملة.','<b>منفصلة</b> عن الترشيحات العادية وعن إحصائياتها.']),
     card:ul([
       '<b>متى يطلع ترشيح؟</b> لما يتفق اتجاه '+tfN('1h')+' مع '+tfN('4h')+' ويتحقق واحد من ثلاثة (كلها على شموع مغلقة):<br>'
         +SG_IC.A+' <b>'+SG_NM.A+':</b> السعر يلمس حد قناة '+tfN('15m')+' واضحة ماشية مع الاتجاه + دايفرجنس من '+N(SG.mn)+' مؤشرات أو أكثر.<br>'
@@ -3379,7 +3861,7 @@ function infoTexts(){
       '<b>الخروج:</b> نص الكمية عند هدف 1 وتنقل الستوب للدخول، والباقي عند هدف 2. لو ما فيه مستوى ثاني يصير هدف واحد وتطلع عنده بالكل. أقصى مدة '+N(SG.maxMin/60)+' ساعة.',
       '<b>النسب</b> كلها من حجم الصفقة بدون رافعة. مثال: دخلت بـ '+N('$100')+' ورافعة '+N('10×')+' = حجم '+N('$1000')+'، ونتيجة '+N('+2%')+' = '+N('+$20')+'.',
       '<b>وش أسوي الآن؟</b> السطر الملوّن فوق الأرقام يقول لك الخطوة الجاية، وكل خطوة لها صوت. اضغط «دخلت» وترن لك دايم، أو «ما دخلت» وما نزعجك عنها. ما جاوبت = نعتبرك ما دخلت.',
-      '<b>🚆 فات القطار؟</b> كم تربح وكم تخسر لو دخلت بسعر السوق الآن (رسوم Taker). تصير حمراء لو الهدف الأول صار أقرب من مرة ونص الستوب.',
+      '<b>🚆 فات القطار؟</b> كم تربح وكم تخسر لو دخلت بسعر السوق الآن (رسوم Taker). تصير حمراء لو الهدف صار أقرب من نص مسافة الستوب، أو فات وقت الدخول.',
       '<b>القياس من 2021:</b> '+K(YR_M.n)+' صفقة بنفس القواعد = '+Rr(YR_AVG)+' لكل صفقة بعد الرسوم. يعني القواعد لحالها خسرت، و'+N('2026')+' كانت قريبة من الصفر.',
       '<b>المقاس على 2026 لحالها</b> (12 عملة، '+N(SG.cap)+' صفقات كحد أقصى، بعد الرسوم والانزلاق):<table class="tbl"><tr><th style="width:44%">النموذج</th><th>صفقات</th><th>وصلت هدف 1</th><th>المتوسط</th></tr>'+mr(SG_IC.A+' '+SG_NM.A,M.A)+mr(SG_IC.V+' '+SG_NM.V,M.V)+mr(SG_IC.P+' '+SG_NM.P,M.P)+mr('<b>الكل</b>',M.all)+mr('ديسمبر لحاله',M.dec)+mr('👁️ فوق الحد',M.over)+'</table>المتوسط = صافي كل صفقة من حجمها. القواعد انختارت على يناير–نوفمبر. ديسمبر للتحقق، بس عينته قليلة وقاعدة الأهداف تعدلت بعد ما شفناه، فما يعتبر إثبات.',
       '<b>المخاطر:</b> مع حد '+N(SG.cap)+' صفقات متوسط الربح في '+N('2026')+' صغير وممكن يكون صدفة. أسوأ شهر (مارس) متوسطه '+Rr(M.low)+' للصفقة، وصارت '+N(M.streak)+' خسارة ورا بعض. أسوأ نزول متراكم تقريباً '+dn(M.dd)+' من الرصيد لو مخاطرتك '+N('0.5%')+' بكل صفقة. خلها '+N('0.5%')+' أو أقل.',
@@ -3391,14 +3873,14 @@ function infoTexts(){
     ]),
     radar:ul([
       'كل العملات تنفحص بنفس القواعد مع كل إغلاق شمعة. الترتيب: ينتظر الدخول ← شغالة ← قريبة ← الباقي. اضغط أي بطاقة وتنعرض عملتها.',
-      'أي ترشيح جديد بعملة ثانية: شريط فوق + نقطة ملونة على زر العملة + صوت واهتزاز لو شغلتهم من «🔔 جاهز ينبهك؟».',
+      'أي ترشيح جديد بعملة ثانية: شريط فوق + نقطة ملونة على العملة وتجي أول + صوت واهتزاز لو شغلتهم من «🔔 جاهز ينبهك؟».',
       '📐 '+N('4/5')+' = كم شرط متحقق من شروط ارتداد القناة • 🔥 حركة كبيرة محتملة • ⚡ حركة قوية بحجم عالي آخر نص ساعة • الحيتان والتصفيات في «آخر اللي صار بعملاتك».',
-      '<b>القائمة:</b> الحد '+N(C.maxSyms)+' عملة. تبدّل وحدة: ✏️ تعديل ← × ← ➕ إضافة. BTC ثابتة. القياس على القائمة الأصلية بس — أي عملة ثانية ما انقاست.'
+      '<b>القائمة:</b> الحد '+N(C.maxSyms)+' عملة. تبدّل وحدة: ✏️ فوق جنب العملات ← × ← ➕ إضافة. BTC ثابتة. القياس على القائمة الأصلية بس — أي عملة ثانية ما انقاست.'
     ]),
     rd:ul([
       '✗ = فيه شي يمنع التنبيه، والسطر يقول لك وش هو. أحياناً المتصفح يوقف الصوت لين تلمس الصفحة مرة.',
       '😴 المتصفح يوقف الصفحة لما تنطفي الشاشة أو تروح لتطبيق ثاني، وما ترن وقتها. «☀️ خل الشاشة شغالة» يخليها صاحية طول ما هي قدامك.',
-      'اضغط أي نوع وينشطب = ما يرن، بس يطلع بالصفحة عادي. «🌙 ساكت» يسكّت الترشيحات الجديدة بس.',
+      '<b>وش اللي يرن:</b> كل ضغطة على النوع تبدّله: يرن للجهتين، شراء بس، بيع بس، أو ما يرن (مشطوب). وكلها تطلع بالصفحة عادي. «🌙 ساكت» يسكّت الترشيحات الجديدة بس.',
       '<b>الصفقة اللي قلت عنها «دخلت»</b> ترن دايم (الستوب والهدف والغِ الأمر)، حتى لو الصوت مطفي أو وقت السكوت.'
     ]),
     pt:ul([
@@ -3410,13 +3892,13 @@ function infoTexts(){
     ]),
     mv:ul([
       'كل عملات Binance Futures مقابل USDT (بدون الأسهم والذهب). المعروضة سعرها يتحرك لحظة بلحظة، والباقي نفحصها كل '+N(C.mvMs/1e3)+' ثواني.',
-      '<b>24 ساعة</b> = من نفس الوقت أمس. <b>آخر 5 دقايق</b> = مين يتحرك الحين، وتجمع من وقت ما تفتح القسم.',
-      '⭐ من عملاتك: اضغطها وتنعرض هنا. غيرها تفتح في Binance.',
+      '<b>24 ساعة</b> = من نفس الوقت أمس. <b>آخر 5 دقايق</b> = مين يتحرك الحين، وتجمع من وقت ما تفتح الصفحة.',
+      '⭐ من عملاتك: اضغطها وتنعرض بقسم «الآن». غيرها تفتح في Binance.',
       '<b>للمتابعة، مو ترشيح.</b> جربناها: العملة اللي طلعت '+N('40%')+' بيوم، اليوم اللي بعده كانت أعلى في '+N('34')+' من '+N('100')+' مرة بس.'
     ]),
     ch:ul([
-      '<b>الأسماء:</b> أحمر فوق السعر = مقاومة، أخضر تحته = دعم (من '+tfN('15m')+' و'+tfN('1h')+' و'+tfN('4h')+')، ومعها سعرها وكم تبعد. نكتب أقرب '+N(3)+' من كل جهة. الشريط الأصفر = السعر داخل منطقة قوية.',
-      '<b>المربع الأخضر والأحمر</b> = الصفقة: من الدخول لين الهدف، ومن الدخول لين الستوب. ▲▼ الأصفر = شمعة الترشيح. الوقت تحت السعر = كم باقي على إغلاق الشمعة.',
+      '<b>الأسماء:</b> أحمر فوق السعر = مقاومة، أخضر تحته = دعم (من '+tfN('15m')+' و'+tfN('1h')+' و'+tfN('4h')+')، ومعها سعرها وكم تبعد. نكتب أقرب '+N(3)+' من كل جهة. الشريط الأبيض = السعر داخل منطقة قوية.',
+      '<b>الرسم:</b> اختر خط أو منطقة أو مسطرة واسحب إصبعك. لونق وشورت: المس مكان الدخول ويطلع لك الربح والخسارة من كل '+N('$100')+' بعد الرسوم. الرسم محفوظ لكل عملة.','<b>المربع الأخضر والأحمر</b> = الصفقة: من الدخول لين الهدف، ومن الدخول لين الستوب. ▲▼ الأبيض = شمعة الترشيح. الوقت تحت السعر = كم باقي على إغلاق الشمعة.',
       '<b>تحريك الشارت:</b> اسحب للجنب = شموع أقدم • إصبعين أو + و − = تكبير وتصغير • ⇆ = رجوع لآخر شمعة. ضغطة مطوّلة ثم سحب = تقرأ السعر تحت إصبعك.',
       '<b>🔔 الجرس:</b> المس الشارت (أو اكتب السعر) ثم «نبّهني هنا». يرن لما يوصله السعر والصفحة مفتوحة. لو كانت مقفلة نقول لك متى وصل لما تفتحها. الحد '+N(C.bellMax)+' جرس.',
       'خط الدايفرجنس يظهر إذا '+N(3)+' مؤشرات أو أكثر من '+N(DV_IND.length)+' اختلفت مع السعر: '+DV_IND.map(x=>N(DV_NM[x])).join('، ')+'. متصل = عادي • متقطع = مخفي.',
@@ -3433,7 +3915,7 @@ function infoTexts(){
     lv:ul([
       'كل مستوى له وزن: قمم وقيعان '+tfN('15m')+' = 1 • قمم وقيعان '+tfN('1h')+' لآخر أسبوع = 2 • قمم وقيعان '+tfN('4h')+' لآخر 50 يوم = 3 • قمة وقاع أمس = 2 • أعلى حجم 24 س (POC) = 1 • حدود قناة '+tfN('15m')+' = 2 و'+tfN('1h')+' = 3.',
       'القريبة من بعض تندمج ويزيد وزنها. متوسط = '+N(SG.sw)+' • قوي = '+N(SG.tw)+' أو أكثر.',
-      'حجم التداول بالسعر: أصفر = POC (أعلى حجم) • أزرق = منطقة القيمة (70% من الحجم).',
+      'حجم التداول بالسعر: أبيض = POC (أعلى حجم) • أزرق = منطقة القيمة (70% من الحجم).',
       'مناطق التصفيات <b>تقدير مو بيانات Binance</b>: كل زيادة في العقود المفتوحة نفترضها نص لونق ونص شورت برافعات 10/25/50/100، ونشيل اللي السعر وصله بعدها. معلومة بس.'
     ]),
     tr:ul([
@@ -3493,15 +3975,15 @@ function radarCard(m,s,st){
   const A=st.A,p=st.p;
   if(p){
     const now=p.st==='pend'?null:sgNowR(p,A.price)*sgRk(p);
-    h+=(p.st==='pend'?'<b class="gold">⏳ '+(p.d>0?'شراء':'بيع')+'</b> '+N(fcd(sgEnd(p)-A.sNow)):sideS(p.d)+' '+pTxt(now)+(p.st==='half'?' <span class="green">🎯1 ✓</span>':''))+' <span class="muted">'+SG_IC[p.m]+(p.bk?' 🕐':'')+'</span>';
+    h+=(p.st==='pend'?'⏳ '+sideS(p.d)+' '+N(fcd(sgEnd(p)-A.sNow)):sideS(p.d)+' '+pTxt(now)+(p.st==='half'?' <span class="green">🎯1 ✓</span>':''))+' <span class="muted">'+SG_IC[p.m]+(p.bk?' 🕐':'')+'</span>'+cqNow(p);
     h+='<br><span class="muted">'+(p.st==='pend'?'الدخول '+N(fpx(p.e,edp(p))):p.st==='half'?'هدف 2 '+N(fpx(p.p2,edp(p))):(p.p2==null?'الهدف ':'هدف 1 ')+N(fpx(p.p1,edp(p))))+'</span>';
   }else{
     const c=A.chk;
-    h+=st.k==='calc'?'<span class="muted">جاري الحساب...</span>':st.k==='data'?'<span class="muted">بيانات ناقصة</span>':st.k==='near'?'<span class="gold">قريبة '+(c.d>0?'شراء':'بيع')+'</span>':'<span class="muted">انتظار</span>';
+    h+=st.k==='calc'?'<span class="muted">جاري الحساب...</span>':st.k==='data'?'<span class="muted">بيانات ناقصة</span>':st.k==='near'?'<span class="wa">قريبة '+(c.d>0?'شراء':'بيع')+'</span>':'<span class="muted">انتظار</span>';
     if(A.wpos&&A.wpos.ok===0)h+=' <span class="muted" title="طلعت فرصة وفيه 3 صفقات شغالة — نسجل نتيجتها للدراسة فقط">👁️ فوق الحد</span>';
     if(c)h+='<br>'+tfN('1h')+' '+arrow(c.tr1)+' '+tfN('4h')+' '+arrow(c.tr4)+' <span class="muted">• 📐 '+N(c.np+'/5')+'</span>';
   }
-  const f=[],b=A.boom;
+  const f=[],b=A.boom,gd=gdOf(s);if(gd)f.push('<b class="gold">🏅 ذهبي'+(gd.st==='in'?' شغال':'')+'</b>');
   if(b&&b.hot)f.push('<span title="حركة كبيرة محتملة خلال ساعتين">🔥 '+N(b.p.toFixed(0)+'%')+'</span>');
   if(A.mv)f.push('<span class="'+(A.mv.d>0?'green':'red')+'" title="حركة قوية بحجم عالي">⚡ '+N((A.mv.mv>=0?'+':'')+A.mv.mv.toFixed(1)+' ATR')+'</span>');
   return h+(f.length?'<br>'+f.join(' '):'');
@@ -3509,9 +3991,9 @@ function radarCard(m,s,st){
 function renderRadar(force){
   const now=Date.now();if(!force&&now-G.radarAt<1000)return;G.radarAt=now;
   const syms=allSyms(),sts={};let nPend=0,nRun=0,nUp=0,nDn=0;
-  for(const s of syms){const m=MK.get(s),st=radarState(m),p=st.p;sts[s]=st;setCls('bd_'+s,p&&p.st!=='pend'?(p.d>0?'bd bBuy':'bd bSell'):BADGE[st.k]||'bd');if(m&&m.running)nRun++;if(p){if(p.st==='pend')nPend++;else if(p.d>0)nUp++;else nDn++}}
+  for(const s of syms){const m=MK.get(s),st=radarState(m),p=st.p;sts[s]=st;const gd=gdOf(s);setCls('bd_'+s,gd?'bd bGold':p&&p.st!=='pend'?(p.d>0?'bd bBuy':'bd bSell'):BADGE[st.k]||'bd');tabOrder(s,st.k,!!gd);if(m&&m.running)nRun++;if(p){if(p.st==='pend')nPend++;else if(p.d>0)nUp++;else nDn++}}
   renderAlerts();
-  const box=$('radar');if(!box)return;
+  const box=$('radar');if(!box||!pgHas(box))return;
   if(!G.radar){
     if(radarKey!=='off'){radarKey='off';box.innerHTML=''}
     setHTML('radarNote','الرادار موقف — نراقب العملة المعروضة فقط. شغّله ونراقب الـ'+N(syms.length)+' كلها.');
@@ -3524,12 +4006,12 @@ function renderRadar(force){
   }
   for(const s of syms){
     const m=MK.get(s),st=sts[s];
-    setCls('rr_'+s,'rc'+(s===G.act?' ract':'')+(st.k==='pend'||st.k==='near'?' rpend':st.p?(st.p.d>0?' rbuy':' rsell'):''));
+    setCls('rr_'+s,'rc'+(s===G.act?' ract':'')+(st.k==='pend'||st.k==='near'?' rpend':st.p?(st.p.d>0?' rbuy':' rsell'):'')+(gdOf(s)?' rgold':''));
     const el=$('rr_'+s);if(el){const o=String(radarOrder(st));if(el.style.order!==o)el.style.order=o}
     setHTML('rc_'+s,radarCard(m,s,st));
   }
   const nLive=sgLiveN(),nQ=syms.length-nRun,open=G.wsMkt&&G.wsMkt.readyState===1;
-  setHTML('radarNote','نراقب '+N(nRun)+' من '+N(syms.length)+(nQ?' • بالدور '+N(nQ)+(open?'':' (تنتظر رجوع البث)'):'')+(nPend?' • <span class="gold">تنتظر الدخول '+N(nPend)+'</span>':'')+(nUp+nDn?' • شغالة '+N(nUp+nDn)+' ('+[nUp?'<span class="green">شراء '+N(nUp)+'</span>':'',nDn?'<span class="red">بيع '+N(nDn)+'</span>':''].filter(Boolean).join(' • ')+')':'')+(nLive>=SG.cap?'<br><span class="gold">🔒 وصلنا الحد ('+N(nLive+' / '+SG.cap)+') — ما نرشح جديد لين تنتهي وحدة</span>':''));
+  setHTML('radarNote','نراقب '+N(nRun)+' من '+N(syms.length)+(nQ?' • بالدور '+N(nQ)+(open?'':' (تنتظر رجوع البث)'):'')+(nPend?' • <span class="wa">تنتظر الدخول '+N(nPend)+'</span>':'')+(nUp+nDn?' • شغالة '+N(nUp+nDn)+' ('+[nUp?'<span class="green">شراء '+N(nUp)+'</span>':'',nDn?'<span class="red">بيع '+N(nDn)+'</span>':''].filter(Boolean).join(' • ')+')':'')+(nLive>=SG.cap?'<br><span class="wa">🔒 وصلنا الحد ('+N(nLive+' / '+SG.cap)+') — ما نرشح جديد لين تنتهي وحدة</span>':''));
 }
 
 // ===================== التنبيهات وعنوان الصفحة =====================
@@ -3637,7 +4119,7 @@ async function copyTxt(txt,msg){
 }
 // إصبعك على سطر بالبطاقة أو بالأكثر حركة: ما نبدّله لين ترفعه، عشان الضغطة ما تضيع ولا تروح لغيره
 let tapAt=0;const tapHeld=()=>Date.now()-tapAt<800;
-document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t.closest&&t.closest('#plan,#mvG,#evBar,#alertBar,#secRd'))tapAt=Date.now()},true);
+document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t.closest&&t.closest('#plan,#gdNow,#opA,#opB,#tabs,#secGd,#mvBx,#mvG,#evBar,#alertBar,#secRd'))tapAt=Date.now()},true);
 for(const k of ['pointerup','pointercancel'])document.addEventListener(k,()=>{const a=tapAt;if(a)setTimeout(()=>{if(tapAt===a)tapAt=0},120)},true);
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
 
@@ -3649,10 +4131,8 @@ function switchSym(s){
   syncMarkets();S=actM();dismissAlerts(s);XH=null;$('blIn').value='';
   renderTabs();
   if(S.running&&S.A&&S.A.price!=null)refreshM(S);else placeholders();
-  setBtn();renderRadar(true);renderBells();renderTitle();
+  setBtn();renderRadar(true);tabSee();renderBells();renderTitle();
 }
-function toCard(){toEl($('decCard'))}
-function toEl(el){if(!el)return;const ab=$('alertBar'),off=ab&&ab.style.display!=='none'?ab.offsetHeight+8:8;try{window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-off),behavior:'smooth'})}catch(_){}}
 function goSym(s){if(s!==G.act)switchSym(s);toCard()}
 function reRender(){const m=actM();if(m&&m.A)render(m.A)}
 function addSym(){
@@ -3709,9 +4189,9 @@ function initSettings(){
   if(!JD[G.jdim])G.jdim='m';sel.value=G.jdim;
   sel.addEventListener('change',()=>{const v=sel.value;if(JD[v]&&v!==G.jdim){G.jdim=v;lsSet('kfoo.card.jdim',v);renderJournal(true)}});
   // الأقسام: نحفظ المفتوح والمقفول • القسم المقفول ما ينرسم، وأول ما تفتحه ينرسم فوراً
-  for(const el of document.querySelectorAll('details.sec')){
+  for(const el of document.querySelectorAll('details[data-sec]')){
     const k=el.dataset.sec;if(Object.prototype.hasOwnProperty.call(G.openSec,k))el.open=!!G.openSec[k];
-    el.addEventListener('toggle',()=>{if(!!G.openSec[k]!==el.open||!Object.prototype.hasOwnProperty.call(G.openSec,k)){G.openSec[k]=el.open;lsSet('kfoo.card.open',JSON.stringify(G.openSec))}if(el.open)reRender()});
+    el.addEventListener('toggle',()=>{if(!!G.openSec[k]!==el.open||!Object.prototype.hasOwnProperty.call(G.openSec,k)){G.openSec[k]=el.open;lsSet('kfoo.card.open3',JSON.stringify(G.openSec))}if(el.open)reRender()});
   }
   $('symIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSym()}});
   try{if(G.notif&&!(NTF_OK&&Notification.permission==='granted'))G.notif=false}catch(_){G.notif=false}
@@ -3745,7 +4225,7 @@ function tick(force){
     const cap=Math.max(1,Math.ceil(nBg*C.tickMs/C.bgTickMs));
     for(const m of due.slice(0,cap))inM(m,()=>stepMarket(now,false));
   }
-  capStep(now);whyStep(now);sgOrphans(now);jTick();startNext(now);pruneAlerts(now);bellStep(now);mvStep(now);evStep(now);lateStep();renderTitle();
+  capStep(now);whyStep(now);sgOrphans(now);jTick();startNext(now);pruneAlerts(now);bellStep(now);mvStep(now);evStep(now);lateStep();newStep(now);renderTitle();
   if(now-(G.tTry||0)>(G.tOff==null?3e4:6e5)){G.tTry=now;syncTime()}
   if(!document.hidden||force===true){if(act.A)render(act.A);else renderTrades();renderRadar(force===true);renderEv();if(secOpen('secCh'))renderBells()}
 }
@@ -3756,9 +4236,14 @@ document.addEventListener('click',e=>{
   const cp=t.closest('[data-cp]');if(cp){copyRow(cp);return}
   const mr=t.closest('a.mvR.mine');if(mr&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();goSym(mr.dataset.mv);return}
   const b=t.closest('button');if(!b)return;
+  if(b.dataset.nav){pgShow(b.dataset.nav);return}
   if(b.dataset.alert){tapAt=0;switchSym(b.dataset.alert);toCard();return}
   if(b.dataset.dis){tapAt=0;for(const p of ackDue())if(p.s===b.dataset.dis){p.ak=1;J.need=true}dismissAlerts(b.dataset.dis);renderAlerts();return}
   if(b.dataset.use!=null){useSet(b.dataset.id,b.dataset.use);return}
+  if(b.dataset.mkt){meAdd(b.dataset.mkt);return}
+  if(b.dataset.meak){meAck(b.dataset.meak);return}
+  if(b.dataset.dr){const m=actM();if(m)inM(m,()=>drTool(b.dataset.dr));return}
+  if(b.dataset.mva){tapAt=0;mvPut(b.dataset.mva);return}
   if(b.dataset.ack){ackSet(b.dataset.ack);return}
   if(b.dataset.go2){tapAt=0;goSym(b.dataset.go2);return}
   if(b.dataset.rg){tapAt=0;ringSet(b.dataset.rg);return}
@@ -3777,6 +4262,9 @@ document.addEventListener('click',e=>{
   switch(b.id){
     case 'refreshBtn':{const m=actM();if(m)inM(m,()=>fullLoad(true));break}
     case 'copyBtn':copyCard();break;
+    case 'symBar':toCard();break;
+    case 'drDel':{const m=actM();if(m)inM(m,drDel);break}
+    case 'mvbBtn':tapAt=0;MVB.d=(MVB.d+1)%4;lsSet(MVK,String(MVB.d));ensureAudio();mvRender(Date.now());break;
     case 'blBtn':bellIn();break;
     case 'xhX':xhClear();break;
     case 'zIn':zoomBy(1/1.4);break;
@@ -3788,7 +4276,7 @@ document.addEventListener('click',e=>{
     case 'qBtn':tapAt=0;RG.q=RG.q?0:1;rgSave();renderReady();break;
     case 'wlMore':wlOpen=!wlOpen;reRender();break;
     case 'symAdd':addSym();break;
-    case 'symEdit':G.edit=!G.edit;renderTabs();renderRadar(true);break;
+    case 'symEdit':G.edit=!G.edit;renderTabs();renderRadar(true);if(!G.edit)tabSee();break;
     case 'symDef':defSyms();break;
     case 'jCsv':case 'jCsv2':jCsv();break;
     case 'jClear':jClear();tick(true);break;
@@ -3804,8 +4292,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;c
 function copyRow(el){const t=el.dataset.cp;copyTxt(t,'تم نسخ \u2066'+t+'\u2069 ✓')}
 // صفحة ثانية مفتوحة على نفس المتصفح: الأجراس وحدة بينهم
 window.addEventListener('storage',e=>{if(e.key===BKEY)bellLoad(e.newValue)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick(true);wakeOn()}else jSave()});
-window.addEventListener('pagehide',()=>jSave());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick(true);wakeOn()}else{jSave();if(GD.need)gdSave()}});
+window.addEventListener('pagehide',()=>{jSave();if(GD.need)gdSave()});
 window.HABIB=window.KFOO={get S(){return actM()},G,MK,J,C,JD,inM,actM,allSyms,syncMarkets,wUsed,wOf,serverNow,
   calcRSI,calcATR,atrSeries,emaSeries,closedK,trendOf,calcDMI,calcCCI,calcMACD,calcAroon,kfooOf,calcCVD,calcWhales,whaleLabel,calcBtc,btcAgainst,calcLiq,calcFund,calcOI,
   pickWall,scoreWall,wallDef,wallQ,absorb,updWalls,wClear,wNew,median,analyze,stepMarket,ctxAnalyze,calcVP,calcVWAP,dwLevels,bbwSeries,bbwPctOf,exploOf,marketState,liqEst,srOf,sessInfo,tzNow,
@@ -3813,8 +4301,8 @@ window.HABIB=window.KFOO={get S(){return actM()},G,MK,J,C,JD,inM,actM,allSyms,sy
   regLog,channelOf,chPos,chAll,emaV,dvSeries,pivIdx,divOf,dvNow,dvTxt,DV_IND,DV_Y,CH_TF,flowOf,latInfo,syncTime,renderChart,calcSq,sqTxt,SQ_M,pctBelow,XC,xcEval,xcCheck,xcBase,xcByCands,xcSync,
   SG,SG_NM,SG_M,sgIdx,sgRow,sgAV,sgP,sgLv,sgPlan,sgNew,sgTouch,sgBar,sgRun,sgCheck,sgNet,sgOuts,sgNowR,sgSrc,sgStat,sgStep,sgRR,sgRk,capStep,capFull,capFront,capSort,whyCtx,whyCodes,whyEnd,whyAfter,whyStep,WY,WY_M,WIN_W,whyLine,sgTick,sgSync,sgLoad,sgPos,sgOrphans,BM,BM_M,boomOf,
   jSave,jLoad,jParse,jValid,jStats,ptSummary,ptIn,renderTrades,renderJournal,tick,radarState,radarOrder,LS_OK,DEF_SYMS,cleanSyms,setList,delSym,defSyms,infoTexts,notifySig,switchSym,
-  BL,bellAdd,bellDel,bellStep,bellTrade,bellLoad,bellGo,bellWhen,numIn,MV,mvStep,mvRank,mvSnap,mvPc,mvWin,mvCoin,coinRec,nTrades,posNotes,drawOver,xhSet,cdTxt,renderAlerts,renderPrice,loadInfo,getJSON,sgEnd,xhClear,reRender,LATE,lateStep,sgChanged,doNow,doHTML,trainOf,trainHTML,useSet,ackSet,jU,RG,rings,ringOk,quietNow,SND,sndKey,playSnd,SLP,readyRows,renderReady,EV,evAdd,evRows,evStep,flipOf,renderEv,srBar,ZV,zoomBy,zoomNow,panTo,YR_M,get chG(){return chG},get XH(){return XH}};
-renderInfo();mvInit();chTouch();jLoad();evLoad();readyInit();initSettings();syncMarkets();S=actM();renderTabs();placeholders();bellLoad();bellDrop();showIab();openPub();openMkt();
+  BL,bellAdd,bellDel,bellStep,bellTrade,bellLoad,bellGo,bellWhen,numIn,MV,mvStep,mvRank,mvSnap,mvPc,mvWin,mvCoin,coinRec,nTrades,posNotes,drawOver,xhSet,cdTxt,renderAlerts,renderPrice,loadInfo,getJSON,sgEnd,xhClear,reRender,PG,pgShow,pgHas,secOpen,openRows,cnt,ptAt,ptDay,minTxt,LATE,lateStep,sgChanged,doNow,doHTML,trainOf,trainHTML,useSet,ackSet,jU,RG,rings,ringOk,quietNow,SND,sndKey,playSnd,SLP,GD,GDC,gdRun,gdBar,gdUp,gdVisit,gdMoving,gdOf,gdStep,gdLoad,gdData,renderGold,RC_M,rcSig,rcP,scOf,cqOf,ME,meStep,meAdd,s5Of,MVB,mvBell,BW,bwStep,DR,drNet,drTool,lateDo,readyRows,renderReady,EV,evAdd,evRows,evStep,flipOf,renderEv,srBar,ZV,zoomBy,zoomNow,panTo,YR_M,get chG(){return chG},get XH(){return XH}};
+EV.open=true;renderInfo();mvInit();drInit();chTouch();jLoad();gdLoad();evLoad();readyInit();initSettings();syncMarkets();S=actM();renderTabs();placeholders();bellLoad();bellDrop();showIab();tabSee();openPub();openMkt();
 setInterval(tick,C.tickMs);wakeOn();
 })();
 </script>
